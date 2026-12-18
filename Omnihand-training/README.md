@@ -11,7 +11,7 @@ OmniHand 双手魔方求解、MuJoCo 仿真和真机部署源码。仓库根目�
 将 [OmniHand](OmniHand) 源码覆盖到现有离线运行包的对应目录，保留其 Python 环境、MuJoCo 模型、PPO 权重、快照和轨迹。根据[运行说明](OmniHand/先读我.md)，在本仓库根目录执行：
 
 ```bash
-bash OmniHand/运行.sh solve "B U" --cube-edge-mm 55
+bash Omnihand-training/OmniHand/运行.sh solve "B U" --cube-edge-mm 55
 ```
 
 `--cube-edge-mm` 指魔方的外边长，单位为毫米。运行时会缩放碰撞几何，并重新计算抓握目标。成功后，55 mm 模型、仿真报告和双视角视频保存在对应的 `OmniHand/output/` 运行目录。离线运行包、虚拟环境、模型、权重、快照、轨迹及输出视频由运行环境提供。
