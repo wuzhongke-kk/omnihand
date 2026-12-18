@@ -1,0 +1,106 @@
+1. 60D 观测没有原始 Bridge.obs() 实现
+资产包只给出了 deloy.txt 中的观测定义和伪代码，没有真正的训练源码。当前目录中搜索不到：
+Bridge
+def obs
+def measures
+def nominal_error
+phase_target
+execute_tail
+Mission
+Controller
+Baseline
+run.contacts
+mission.advance
+求解源码/cli.py 主要是离线求解、回放、渲染和资产校验入口，并不是 PPO 训练环境。
+所以以下观测只能确认“字段定义”，不能确认完整语义：
+右臂速度到底来自 qvel 还是滤波差分；
+pads 四个值具体对应哪些手指和单位；
+stable 的时间单位；
+speed_ratio 的真实计算；
+retreat 的参考点；
+nominal reference 的初始化方式；
+魔方整体姿态和操作面坐标系；
+PPO 决策时每个字段的更新时间。
+如果没有训练源码或原始观测记录，我可以实现 60D 结构和接口，但不能证明它和训练输入数值等价。
+2. 魔方整体位姿不等于魔方层状态
+当前 casbot 代码只有 D455 RGB 采集；[a3_rgb_source.py (line 20)](/data/liangyx/casbot_openpi/src/openpi/serving/a3_rgb_source.py:20) 的 RGBFrame 只包含：
+RGB
+frame_id
+时间戳
+相机流信息
+它没有：
+深度图
+相机内参
+相机外参
+魔方 6D 位姿
+魔方 54 个 facelet
+当前转层状态
+而 OmniHand 规则和验证需要区分：
+魔方整体位置/姿态
+魔方内部颜色排列
+哪一层发生了旋转
+当前技能是否成功
+因此我可以新增 CubeTracker 接口，但在没有真实魔方识别器、深度数据和标定参数时，不能实现可信的 cube_grid 和 layer_alignment。不能用假值进入真机模式。
+3. 触觉/接触观测无法直接对齐
+训练观测中有：
+pads / 5
+right_contact
+但当前 ADU ROS2 节点提供的是关节位置、部分手臂速度、腰部状态和命令接口；在 [ros_node.py (line 47)](/data/liangyx/casbot_openpi/adu_patch/deploy/a3/ros_node.py:47) 中能确认的主要状态话题是：
+/motion/control/arm_joint_state
+/motion/control/hand_joint_state
+/motion/control/waist_joint_state
+当前仓库没有确认到：
+指尖触觉
+接触力
+电机电流
+真实力矩
+手指接触事件
+因此不能把四维 pads 或 right_contact 填成零，也不能把仿真接触反馈直接带到真机。缺少这部分时，PPO 观测无法完整对齐，真实执行应该被禁止。
+4. 规则控制器并没有随资产包提供
+deloy.txt 要求移植：
+phase_target()
+plan()
+execute_tail()
+mission.advance()
+run.contacts()
+mission.strength
+但这些函数的实现不在当前仓库，也不在 checkpoint/Omnihand 目录。现在只有：
+求解源码/cli.py
+求解源码/autonomous_signed_solver_r3.py
+其中 autonomous_signed_solver_r3.py 是符号技能搜索，输出的是：
+01+
+01-
+05+
+05-
+它不负责真实机器人 FK、IK、手部抓取、腕部轨迹或接触控制。
+因此我可以实现状态机和接口，但不能凭空重建原规则控制器的物理动作。没有原始规则控制源码时，完整魔方真机动作无法承诺。
+5. 9D PPO 不能直接变成当前 A3 的 37D
+当前 A3 executor 明确要求：
+actions.shape == (50, 37)
+[core.py (line 74)](/data/liangyx/casbot_openpi/adu_patch/deploy/a3/core.py:74) 也固定了：
+14D arm
+20D hand
+3D waist
+而 OmniHand PPO 输出：
+9D residual
+所以必须有：
+规则基础目标
++ 9D PPO 残差
+→ 37D absolute target
+但当前资产包没有提供从 9D residual 到完整 37D target 的真实规则实现。尤其是：
+strength
+不是直接的 SDK 手指位置，也不能直接塞进 37D hand action。
+6. 当前 PI05 WebSocket 协议不能直接承载 PPO 闭环
+当前 [policy_client.py (line 180)](/data/liangyx/casbot_openpi/adu_patch/deploy/a3/policy_client.py:180) 和 [executor.py (line 1265)](/data/liangyx/casbot_openpi/adu_patch/deploy/a3/executor.py:1265) 的协议固定为：
+请求：37D observation
+响应：50×37 actions
+当前协议适合 PI05 的 action chunk。OmniHand PPO 需要：
+读取最新状态
+→ 构建 60D
+→ PPO 输出 9D
+→ 规则控制器更新
+→ 发布短动作
+→ 重新读取反馈
+不能把一个 9D 动作复制 50 次来伪装成 PI05 chunk。这个需要新建 PPO 专用单步或短窗口接口，不能修改原 PI05 文件。
+
+

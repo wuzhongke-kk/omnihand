@@ -1,0 +1,1401 @@
+# 一、部署的本质：在真机上复现训练时的策略推理闭环
+
+你的理解基本正确，但还需要补充一点：
+
+**部署不是仅仅加载训练好的参数，也不是重新运行一次训练，而是加载训练好的网络权重，并在真机上复现训练时的观测构建、动作生成、动作后处理和控制反馈过程。**
+
+尤其是你的 OmniHand PPO，它不是一个完整的端到端控制器，而是依赖原规则控制器的残差策略。因此，只移植 PPO 权重是不够的。
+
+## 1. 训练时的流程
+
+```text
+                 MuJoCo 仿真环境
+                        │
+                        ↓
+                获取仿真物理状态
+                        │
+                        ↓
+                  Bridge.obs()
+                  60维观测向量
+                        │
+                        ↓
+                  PPO Actor 网络
+                   9维残差动作
+                        │
+                        ↓
+                  动作滤波与缩放
+                        │
+      原规则控制器 ──→ 动作修正
+                        │
+                        ↓
+                 MuJoCo 执行动作
+                        │
+            ┌───────────┴───────────┐
+            ↓                       ↓
+        下一时刻状态             计算奖励
+            │                       │
+            └──→ 下一轮推理       PPO参数更新
+```
+
+## 2. 真机部署时的流程
+
+```text
+                    A3 真机
+                        │
+                        ↓
+            ROS2 本体反馈 + RGB-D 相机
+                        │
+                        ↓
+            构建相同语义的60维观测
+                        │
+                        ↓
+              加载已训练的 PPO 权重
+                        │
+                   9维残差动作
+                        │
+                        ↓
+                  动作滤波与缩放
+                        │
+      原规则控制器 ──→ 动作修正
+                        │
+                        ↓
+             关节目标转换 + 安全检查
+                        │
+                        ↓
+              ROS2 + OmniHand SDK
+                        │
+                        ↓
+                   真机执行
+                        │
+                        └──→ 获取新的反馈
+```
+
+**唯一不再需要的是奖励计算和 PPO 参数更新。** 原规则控制器、操作阶段切换、成功条件及必要的安全检测仍然需要保留。
+
+数学上，训练得到的是：
+
+\[
+a_t=\pi_{\theta^*}(o_t)
+\]
+
+其中 \(\theta^*\) 是训练好的网络参数。
+
+真机部署时固定 \(\theta^*\)，不断输入新的真机观测：
+
+\[
+o_t^{real}\rightarrow\pi_{\theta^*}
+\rightarrow a_t\rightarrow u_t
+\rightarrow o_{t+1}^{real}
+\]
+
+关键是保证：
+
+\[
+o_t^{real}\approx o_t^{sim}
+\]
+
+这里的近似指的是**观测定义、单位、坐标系、顺序、缩放及时间关系一致**，不是要求真机的每个观测数值都和仿真完全一样。
+
+---
+
+# 二、为什么基于 IGP-Dex 的部署框架修改？
+
+你需要区分两个部分：
+
+- **IGP-Dex 的策略网络**：用于预测未来关节轨迹，可以替换。
+- **IGP-Dex 的机器人部署基础设施**：用于感知、通信、状态读取以及控制执行，需要保留。
+
+我们要做的是替换中间的策略，而不是重新开发整套真机通信系统。
+
+```text
+原 IGP-Dex 部署框架
+
+感知与状态读取
+       ↓
+IGP-Dex 神经网络      ← 替换这里
+       ↓
+关节动作转换
+       ↓
+真机执行
+```
+
+修改之后：
+
+```text
+IGP-Dex 感知与状态读取
+       ↓
+OmniHand 观测构建
+       ↓
+原规则控制器 + PPO
+       ↓
+IGP-Dex 关节动作转换
+       ↓
+IGP-Dex 真机执行
+```
+
+这是一种策略后端替换，而不是对 IGP-Dex 网络进行微调。
+
+# 三、IGP-Dex 哪些代码保留，哪些代码修改？
+
+你之前发来的 `OnlinePolicyModel` 文件一共有441行。根据这份真实源码，可以明确划分如下。
+
+## 3.1 保留的代码
+
+| 类或函数 | 作用 | 处理方式 |
+|---|---|---|
+| `QposeInitialization` | 定义机器人初始化姿态 | 保留 |
+| `parse_qpose_initialization()` | 读取37维初始化关节角 | 保留，调整配置来源 |
+| `initialization_model_target()` | 按照控制范围生成初始化姿态 | 保留 |
+| `OmniHandConverter` | 灵巧手关节与驱动器指令转换 | 保留 |
+| `state_to_radians()` | 真机执行器状态转换为模型关节角 | 保留 |
+| `actions_to_wire()` | 模型关节角转换为硬件指令 | 保留 |
+| `OnlineObjectTracker` | RGB-D 物体位姿跟踪 | 保留框架，适配魔方 |
+| `begin_session()` | 初始化会话及相机坐标系 | 保留并扩展 |
+| `_require_rgbd()` | 检查 RGB-D 数据 | 保留 |
+| `prepare()` | 初始化物体检测与配准 | 保留并适配 |
+| `initialize()` | 初始化机器人与物体状态 | 保留接口，修改内部逻辑 |
+| ADU Actor | 读取状态、发布关节指令 | 保留底层功能 |
+| ROS2 通信 | 机器人状态与命令传输 | 保留 |
+| 限幅、复位、中止机制 | 真机安全控制 | 保留并补充 |
+
+特别注意 `OmniHandConverter`。
+
+```python
+class OmniHandConverter:
+    ...
+```
+
+它内部调用：
+
+```python
+active_joint_angles_to_actuator_input
+```
+
+和：
+
+```python
+actuator_input_to_active_joint_angles
+```
+
+作用是完成：
+
+```text
+模型空间的手指关节角 rad
+           ↕
+硬件执行器指令 0~4095
+```
+
+这部分不需要为了 PPO 重新开发，因为它是硬件接口，不是学习策略。
+
+## 3.2 替换的代码
+
+### 第一处：模型加载
+
+目前 IGP-Dex 加载的是：
+
+```python
+checkpoint = torch.load(
+    self.checkpoint_path,
+    map_location="cpu",
+    weights_only=False
+)
+```
+
+通过：
+
+```python
+from training.train import make_model
+
+self.model = make_model(...)
+self.model.load_state_dict(state, strict=True)
+self.model.eval()
+```
+
+重建训练时的网络并加载权重。
+
+而你的 OmniHand PPO 是使用 Stable-Baselines3 训练的：
+
+```python
+model = PPO(
+    "MlpPolicy",
+    train,
+    ...
+)
+```
+
+并通过：
+
+```python
+model.save(str(out / "best"))
+```
+
+保存模型。
+
+因此应该改为：
+
+```python
+from stable_baselines3 import PPO
+
+self.ppo = PPO.load(
+    checkpoint_path,
+    device="cpu"
+)
+```
+
+部署时不需要再创建原来的 `gym.Env`，仅进行模型预测可以不传入训练环境。[Stable Baselines3 2.4.0 documentation](https://stable-baselines3.readthedocs.io/en/v2.4.0/modules/ppo.html?utm_source=chatgpt.com)
+
+但是，`PPO.load()` 只是恢复 PPO 模型，并不会恢复你自己编写的规则控制器。
+
+### 第二处：模型输入构建
+
+IGP-Dex 原来的：
+
+```python
+def _batch(self, observation, model_state, object_points):
+```
+
+生成的是一个多模态字典：
+
+```python
+{
+    "x_rgb": ...,
+    "x_qpose": ...,
+    "x_qpose_history": ...,
+    "x_object_points": ...
+}
+```
+
+改为：
+
+```python
+def build_ppo_obs(self, observation):
+    ...
+    return obs_60d
+```
+
+这里要构建与 PPO 训练时完全一致的60维浮点数观测。
+
+### 第三处：模型推理
+
+原来：
+
+```python
+prediction_output = self.model.sample(
+    batch,
+    self.chunk_size,
+    self.inference_steps
+)
+```
+
+改为：
+
+```python
+raw_action, _ = self.ppo.predict(
+    obs_60d,
+    deterministic=True
+)
+```
+
+其输出不再是 `[10,37]`，而是 `[9]`。
+
+### 第四处：动作处理
+
+原来：
+
+```python
+actions_rad = prediction[0].detach().float().cpu().numpy()
+```
+
+改为：
+
+```python
+raw_action = self.ppo.predict(obs_60d, deterministic=True)[0]
+
+applied_action = self.filter_action(raw_action)
+
+target_qpose = self.rule_controller.compute_target(
+    robot_state,
+    applied_action
+)
+```
+
+然后再调用原来的：
+
+```python
+self.hand.actions_to_wire(...)
+```
+
+注意 `compute_target()` 是我们要新增的接口，不是你现有源码中已经存在的函数。
+
+---
+
+# 四、OmniHand 原训练代码中哪些部分需要移植？
+
+你之前提供的 PPO 训练代码包含 `Bridge(gym.Env)`，它既是 Gym 强化学习环境，也是连接规则控制器的桥梁。
+
+不能直接把整个 `Bridge` 放到真机上，因为其内部高度依赖 MuJoCo。
+
+| 原训练代码 | 真机部署处理 |
+|---|---|
+| `Bridge.__init__()` | 提取配置、控制参数和关节映射 |
+| `reset()` | 改为从真机反馈初始化 |
+| `obs()` | 保留数学定义，替换数据来源 |
+| `measures()` | 保留误差计算，替换物体和关节状态来源 |
+| `nominal_error()` | 保留坐标变换及误差计算 |
+| `phase_target()` | **重点移植，保留规则与残差融合逻辑** |
+| `step()` | 重写为真实机器人闭环控制周期 |
+| `plan()` | 保留规划功能，适配真机运动学和碰撞检查 |
+| `execute_tail()` | 改造成可中断的真机操作阶段 |
+| `mission.advance()` | 用真实硬件执行及反馈替代其仿真推进部分 |
+| `mujoco.mj_forward()` | 真机真实状态及 FK；可保留独立仿真模型供计算使用 |
+| `reward.py` | 推理通常不需要，可保留为性能评估工具 |
+| `model.learn()` | 删除 |
+| `BaseCallback`、训练评估 | 不需要 |
+| `model.save()` | 推理不需要 |
+
+**最重要的是 `obs()`、`phase_target()`、`plan()` 和 `execute_tail()`。**
+
+因为 PPO 仅仅负责修正某个衔接阶段。如果遗漏规则控制器和后续操作，即使你正确运行 PPO，机器人也无法完成原本的完整魔方任务。
+
+## 4.1 不要直接导入整个训练脚本
+
+你的代码中有类似：
+
+```python
+cfg = json.loads(Path(sys.argv[1]).read_text())
+```
+
+以及：
+
+```python
+exec(compile(base.read_text().split("\nrun=Baseline()")[0], ...), ns)
+```
+
+还有：
+
+```python
+model.learn(...)
+```
+
+这些都是训练入口或训练环境初始化逻辑。
+
+建议把需要复用的控制功能抽出来，形成独立的模块。
+
+---
+
+# 五、最重要的部分：怎么构建60维 PPO 观测？
+
+这是整个部署过程真正的核心。
+
+你原来的 `Bridge.obs()` 是：
+
+```python
+def obs(self):
+    dx, dr, e, retreat = self.measures()
+
+    q = self.d.qpos[self.arm]
+    lo, hi = self.c.qbounds(self.arm)
+
+    velocities = self.d.qvel[
+        self.m.jnt_dofadr[self.c.armj['r']]
+    ]
+
+    pos, ori = self.nominal_error()
+
+    velocity = np.zeros(6)
+
+    mujoco.mj_objectVelocity(
+        self.m,
+        self.d,
+        mujoco.mjtObj.mjOBJ_BODY,
+        self.run.cube.root,
+        velocity,
+        0
+    )
+
+    return np.r_[
+        q,
+        self.goal_arm - q,
+        velocities * .2,
+        np.minimum(q - lo, hi - q),
+        self.pads / 5.,
+        [
+            dx / 3.,
+            dr / 3.,
+            min(self.run.steps / self.horizon, 1.),
+            retreat / 25.
+        ],
+        pos / .003,
+        ori / np.deg2rad(3.),
+        self.nominal_rot.T @ velocity[3:] / .03,
+        self.nominal_rot.T @ velocity[:3] / .15,
+        [
+            self.run.speed_ratio / .05,
+            min(self.stable / 100., 1.),
+            float(self.right_contact)
+        ],
+        self.applied_action
+    ].astype(np.float32)
+```
+
+不能随便修改其中某个输入。
+
+因为 PPO 在训练过程中已经学习了这60个数各自对应的含义。
+
+## 5.1 完整的观测维度定义
+
+| 索引（从0开始） | 维度 | 观测内容 | 真机获取方式 |
+|---|---:|---|---|
+| 0–6 | 7 | 右臂关节位置 | ROS2 关节反馈 |
+| 7–13 | 7 | 右臂目标误差 | 规则控制器计算 |
+| 14–20 | 7 | 右臂关节速度 × 0.2 | ROS2 速度反馈 |
+| 21–27 | 7 | 距离关节限位的最小距离 | URDF/模型关节限位 |
+| 28–31 | 4 | 四个接触力特征 / 5 | 对应的力觉或接触估计 |
+| 32 | 1 | 魔方中心位置误差（mm）/ 3 | 物体跟踪 |
+| 33 | 1 | 魔方旋转误差（deg）/ 3 | 物体跟踪 |
+| 34 | 1 | 当前阶段进度 | 控制器计时 |
+| 35 | 1 | 右腕撤退距离（mm）/ 25 | FK + 参考姿态 |
+| 36–38 | 3 | 参考坐标系下位置误差 / 0.003 | 位姿变换 |
+| 39–41 | 3 | 参考坐标系下旋转向量误差 | 位姿变换 |
+| 42–44 | 3 | 参考坐标系下物体线速度 / 0.03 | 物体位姿时序估计 |
+| 45–47 | 3 | 参考坐标系下物体角速度 / 0.15 | 物体位姿时序估计 |
+| 48 | 1 | 机器人速度比例 / 0.05 | 按原控制器定义计算 |
+| 49 | 1 | 连续稳定时间特征 | 状态机 |
+| 50 | 1 | 右手是否接触物体 | 接触判断 |
+| 51–59 | 9 | 上一次滤波后的残差动作 | 控制器内部缓存 |
+| **合计** | **60** | | |
+
+这些不是普通的60维视觉特征，而是经过人工设计的、具有明确物理含义的强化学习观测。
+
+## 5.2 关节状态如何获得？
+
+IGP-Dex 当前的机器人状态是：
+
+```python
+observation.state_qpose_37d
+```
+
+先转换到模型空间：
+
+```python
+model_state = self.hand.state_to_radians(
+    observation.state_qpose_37d,
+    observation.active_sides
+)
+```
+
+右臂7维关节位置可以先按当前 IGP-Dex 排列提取：
+
+```python
+q_right = model_state[10:17]
+```
+
+但是必须核对 PPO 仿真中的：
+
+```python
+self.c.armq['r']
+```
+
+对应的关节名称、顺序、正负方向及零位。
+
+**两个数组都是7维，并不代表其物理定义相同。**
+
+因此推荐按机器人关节名称建立映射，而不是单纯使用数组下标。
+
+关节速度则需要额外检查 ADU Actor 是否已经将真实速度反馈传给 Server。你目前提供的 `OnlinePolicyModel` 并没有展示这部分接口。
+
+## 5.3 魔方位姿如何获得？
+
+复用 IGP-Dex：
+
+```python
+tracked = self.object.track(
+    rgb,
+    depth,
+    K,
+    scale
+)
+```
+
+已有结果：
+
+```python
+tracked.diagnostics["object_pose_6d_pelvis"]
+```
+
+我们需要将它转换为：
+
+```python
+cube_position
+cube_rotation_matrix
+```
+
+分别对应原来的：
+
+```python
+xyz, rot = self.mission.cube_pose()
+```
+
+需要特别核对：
+
+- 位姿的旋转表示形式。
+- 物体中心定义。
+- MuJoCo 世界坐标系和 IGP-Dex pelvis 坐标系。
+- 米与毫米。
+- 弧度与角度。
+- 魔方整体旋转与内部层转之间的区别。
+
+例如原代码的旋转误差：
+
+\[
+d_R=
+\left\|
+\operatorname{Log}(RR_{\mathrm{ref}}^T)
+\right\|
+\frac{180}{\pi}
+\]
+
+必须按原始定义计算，而不是直接把两个欧拉角相减。
+
+此外，普通刚体6D位姿跟踪只能提供魔方整体位姿，不能直接告诉你哪一层转动了多少，也不能替代原来的：
+
+```python
+self.run.cube.decode(self.d)
+```
+
+如果要完成整个魔方任务，还需要独立的魔方层状态识别模块。
+
+## 5.4 接触力如何获得？
+
+这是你 Sim2Real 最难的部分之一。
+
+原来：
+
+```python
+self.pads, self.right_contact = self.run.contacts()
+```
+
+由 MuJoCo 直接给出接触状态。
+
+真机不能继续使用仿真接触力冒充真实反馈。
+
+你需要确认 OmniHand 真机是否具备：
+
+1. 指尖触觉传感器。
+2. 接触力反馈。
+3. 电机电流或力矩反馈。
+4. 可利用的手指位置跟踪误差。
+
+而且还需要读取原始 `run.contacts()` 实现，确认4个接触力特征分别代表哪些手指、如何聚合，以及单位是什么。
+
+如果真机没有对应的传感器，可以考虑通过电流、关节跟踪误差等数据估计接触力，但需要校准和验证。若接触观测的定义发生较大变化，应当重新训练或微调 PPO。
+
+**不能简单将4维接触力设置成0，就认为 PPO 完成了真机适配。**
+
+---
+
+# 六、怎么把原规则控制器和 PPO 权重接进去？
+
+建议在现有项目下新增独立的 PPO 部署模块，而不是直接覆盖原 IGP-Dex 的策略文件。
+
+## 6.1 推荐目录结构
+
+```text
+EgoDex/
+└── dexego_server/
+    ├── deploy_dexego_server.sh       # 已有，扩展策略类型
+    ├── online_perception.py          # 已有，适配魔方感知
+    │
+    ├── omnihand_runtime/             # 建议新增
+    │   ├── policy.py                 # PPO 权重加载及推理
+    │   ├── observation.py            # 60维观测构建
+    │   ├── rule_controller.py        # 原规则控制器
+    │   ├── robot_state.py            # 真机状态及坐标映射
+    │   ├── action_processor.py       # 动作滤波及融合
+    │   ├── task_fsm.py               # 魔方操作状态机
+    │   └── safety.py                 # 安全检查
+    │
+    ├── configs/
+    │   └── omnihand_ppo.json
+    │
+    └── checkpoints/
+        └── omnihand/
+            └── best.zip
+```
+
+其中 `omnihand_runtime` 下的文件是建议新增的，并非现有仓库文件。
+
+## 6.2 `policy.py`：加载 PPO 权重
+
+这是改动最简单的一部分。
+
+```python
+import numpy as np
+from stable_baselines3 import PPO
+
+
+class PPOPolicy:
+    def __init__(self, checkpoint_path):
+
+        self.model = PPO.load(
+            checkpoint_path,
+            device="cpu"
+        )
+
+        assert self.model.observation_space.shape == (60,)
+        assert self.model.action_space.shape == (9,)
+
+    def predict(self, observation):
+
+        obs = np.asarray(
+            observation,
+            dtype=np.float32
+        )
+
+        if obs.shape != (60,):
+            raise ValueError("Expected 60D observation")
+
+        if not np.isfinite(obs).all():
+            raise ValueError("Invalid observation")
+
+        action, _ = self.model.predict(
+            obs,
+            deterministic=True
+        )
+
+        action = np.asarray(action, dtype=np.float32)
+
+        if action.shape != (9,) or not np.isfinite(action).all():
+            raise ValueError("Invalid PPO action")
+
+        return np.clip(action, -1.0, 1.0)
+```
+
+这里不需要重新定义 MLP 网络层数，因为 `PPO.load()` 会恢复训练时保存的模型结构和权重。
+
+而且这种60维输入、9维输出的 MLP 推理可以先在 CPU 上测试，不必为了部署 PPO 占用 GPU。
+
+GPU可以继续负责物体检测和识别。
+
+注意：如果你后面选用的是新增左腕通道的 PPO 版本，就必须核对那个 checkpoint 的实际观测和动作维度，不能直接套用上述60→9的代码。
+
+---
+
+## 6.3 `action_processor.py`：保留原动作滤波
+
+原代码：
+
+```python
+self.applied_action = (
+    alpha * case["action_amplitude"] * np.asarray(action)
+    + (1. - alpha) * self.applied_action
+).astype(np.float32)
+```
+
+对应低通滤波：
+
+\[
+\bar a_t
+=
+\alpha k a_t+(1-\alpha)\bar a_{t-1}
+\]
+
+其中：
+
+- \(a_t\)：PPO 网络原始动作。
+- \(k\)：`action_amplitude`。
+- \(\alpha\)：`action_filter_alpha`。
+- \(\bar a_t\)：实际用于控制器的残差动作。
+
+部署中应该保持完全一致：
+
+```python
+import numpy as np
+
+
+class ActionProcessor:
+
+    def __init__(self, alpha, amplitude):
+        self.alpha = alpha
+        self.amplitude = amplitude
+        self.previous_action = np.zeros(
+            9, dtype=np.float32
+        )
+
+    def reset(self):
+        self.previous_action.fill(0.0)
+
+    def update(self, raw_action):
+
+        applied = (
+            self.alpha * self.amplitude * raw_action
+            + (1.0 - self.alpha) * self.previous_action
+        )
+
+        self.previous_action = applied.astype(np.float32)
+
+        return self.previous_action.copy()
+```
+
+这部分不能省略。
+
+因为上一次滤波后的动作还会作为下一轮 PPO 的最后9维观测。
+
+---
+
+## 6.4 `rule_controller.py`：移植原规则控制器
+
+这是工作量最大的一部分。
+
+你的原始规则控制器不是简单地输出37维数组，而是包含：
+
+```python
+self.mission
+self.c
+self.run
+```
+
+这些对象涉及：
+
+- IK 求解。
+- 手指目标位置。
+- 夹持强度。
+- 操作阶段。
+- 基准轨迹。
+- 魔方动作规划。
+- 仿真状态读取和推进。
+
+首先保留原有数学逻辑，把仿真环境依赖替换掉。
+
+| MuJoCo 接口 | 真机部署接口 |
+|---|---|
+| `self.d.qpos` | 真机关节位置 |
+| `self.d.qvel` | 真机关节速度 |
+| `self.mission.cube_pose()` | 魔方跟踪得到的位姿 |
+| `self.mission.wrist()` | 使用 FK 得到手腕位姿 |
+| `self.run.contacts()` | 真机接触感知 |
+| `self.c.arm_ik()` | 复用或适配原来的 IK |
+| `self.run.target` | 真机目标关节命令 |
+| `self.mission.advance()` | 真机执行周期及反馈 |
+| `self.run.cube.decode()` | 真机魔方状态识别 |
+
+这里可以保留 MuJoCo 或 Pinocchio 作为运动学计算和规划工具，但不能继续使用仿真的接触状态替代真实状态。
+
+### 最关键的 `phase_target()`
+
+原代码的动作融合：
+
+```python
+r.target[self.arm] += .035 * action[:7]
+```
+
+数学上：
+
+\[
+q_{\mathrm{arm}}^{target}
+=
+q_{\mathrm{arm}}^{rule}
++
+0.035\bar a_{0:7}
+\]
+
+也就是 PPO 不负责生成整个基本动作，只负责在规则控制器生成的目标上进行修正。
+
+另外两维：
+
+```python
+action[7]
+action[8]
+```
+
+分别影响左右手的抓持强度。
+
+例如非翻转阶段中的部分代码：
+
+```python
+self.mission.strength["l"] = 2. + .45 * action[7]
+self.mission.strength["r"] = 2. + .45 * action[8]
+```
+
+一个仅用于说明动作融合的代码片段：
+
+```python
+target = base_target.copy()
+
+target[right_arm_indices] += 0.035 * action[:7]
+
+left_strength = 2.0 + 0.45 * action[7]
+
+right_strength = 2.0 + 0.45 * action[8]
+```
+
+但是，不能把这几行当作完整规则控制器。
+
+因为你原来的 `phase_target()` 还有三个不同情况：
+
+| 当前阶段 | 控制行为 |
+|---|---|
+| `rule_reference=True` | 执行特定规则参考，右手强度为0，修正右臂和左手抓持 |
+| `flip=True` | 随时间打开右手、撤退右臂、改变双手承重比例 |
+| 普通阶段 | 保持基础抓持，通过 PPO 修正右臂和抓持强度 |
+
+这些分支都要按照原代码移植。
+
+### 抓持强度不能直接转成 SDK 数值
+
+这一点非常重要：
+
+```python
+self.mission.strength["l"] = 2.0
+```
+
+并不代表真机左手应该发送数值2，也不代表发送2 N的力。
+
+它是原规则控制器内部定义的控制量。
+
+因此需要继续追踪 `mission.strength` 在底层是如何转换成手指目标、关节偏置或者控制力的。如果最终依赖 MuJoCo 执行器力矩，而真机只支持位置控制，则这一层必须重新设计。
+
+---
+
+# 七、哪些训练参数需要带到部署端？
+
+你需要的不仅是 `best.zip`。
+
+## 7.1 需要保留
+
+| 参数 | 原因 |
+|---|---|
+| `action_filter_alpha` | 保持动作滤波一致 |
+| `action_amplitude` | 保持动作幅度一致 |
+| `stride` | 决定 PPO 决策周期 |
+| MuJoCo `timestep` | 计算训练时真实控制周期 |
+| 观测缩放系数 | 保证60维输入语义一致 |
+| `action[:7] × 0.035` | 右臂残差比例 |
+| `action[7:9] × 0.45` | 抓持强度残差比例 |
+| `case['edge']` | 确认策略对应的操作阶段 |
+| `case['next_sign']` | 操作目标方向 |
+| `case['rule_reference']` | 规则控制模式 |
+| 初始状态及目标参考 | 重建任务起始条件 |
+| `bridge_ticks`、`horizon` | 阶段进度计算 |
+| 原规则轨迹 `profile` | 生成基准动作 |
+| 原始关节映射 | 对齐仿真与真机 |
+
+你的代码是针对具体魔方操作衔接场景训练的，而且还利用了 `source`、`target` 等仿真快照。
+
+因此部署时需要区分：
+
+- 快照中的参考轨迹、目标姿态等信息可以提取使用。
+- 快照中的物理状态不能直接复制到真实机器人。
+- 原来依靠 `reset()` 瞬间恢复的仿真状态，需要通过真机初始化和状态检查实现。
+
+## 7.2 不需要运行的训练参数
+
+| 参数 | 原因 |
+|---|---|
+| `learning_rate` | 不更新网络 |
+| `n_steps` | 不收集 PPO rollout |
+| `batch_size` | 不进行训练 |
+| `n_epochs` | 不进行梯度更新 |
+| `gamma` | 不计算折扣回报 |
+| `gae_lambda` | 不计算优势函数 |
+| reward 权重 | 推理不需要计算奖励 |
+
+你这版源码直接使用 `Bridge` 训练 PPO，观测归一化主要手动写在 `obs()` 中，没有显示使用 `VecNormalize`。
+
+如果最终选用的其他版本使用了 `VecNormalize`，则还需要恢复其训练时保存的观测归一化统计量。[stable-baselines3.readthedocs.io](https://stable-baselines3.readthedocs.io/_/downloads/en/master/pdf/?utm_source=chatgpt.com#page=26)
+
+---
+
+# 八、如何修改 IGP-Dex 的推理主流程？
+
+建议新建一个与 `OnlinePolicyModel` 具有相同基础接口的类：
+
+```python
+class OmniHandPolicyModel:
+```
+
+而不是把原来的 IGP-Dex 模型删掉。
+
+下面是整体结构示意，其中尚未实现的感知映射、规则控制器和安全接口需要根据原始源码完成。
+
+```python
+class OmniHandPolicyModel:
+
+    def __init__(self, config, checkpoint_path):
+
+        self.config = config
+
+        self.ppo = PPOPolicy(checkpoint_path)
+
+        self.hand = OmniHandConverter()
+
+        self.rule_controller = RuleController(config)
+
+        self.obs_builder = ObservationBuilder(config)
+
+        self.action_processor = ActionProcessor(
+            alpha=config["action_filter_alpha"],
+            amplitude=config["action_amplitude"]
+        )
+
+    def initialize(self, observation):
+
+        state = self.read_robot_state(observation)
+
+        self.rule_controller.reset(state)
+
+        self.action_processor.reset()
+
+        # 返回经过验证的初始化目标及诊断信息
+        ...
+
+    def infer(self, observation):
+
+        # 1. 获取当前真实状态
+        state = self.read_robot_state(observation)
+
+        # 2. 生成与训练一致的观测
+        obs = self.obs_builder.build(
+            state=state,
+            rule=self.rule_controller,
+            previous_action=(
+                self.action_processor.previous_action
+            )
+        )
+
+        # 3. PPO推理
+        raw_action = self.ppo.predict(obs)
+
+        # 4. 动作滤波
+        applied_action = self.action_processor.update(
+            raw_action
+        )
+
+        # 5. 规则控制器与PPO动作融合
+        target = self.rule_controller.compute_target(
+            state,
+            applied_action
+        )
+
+        # 6. 真机安全检查
+        self.check_target(target, state)
+
+        # 7. 37维关节角转换为硬件命令
+        actions = self.hand.actions_to_wire(
+            target[None, :],
+            observation.state_qpose_37d,
+            observation.active_sides,
+            observation.control_waist
+        )
+
+        return actions, {}
+```
+
+输出仍然符合 IGP-Dex 原有的36/37维控制体系中的37维关节接口：
+
+\[
+A_t\in\mathbb{R}^{1\times37}
+\]
+
+这样可以尽可能复用原来的 Server 和 ADU Actor。
+
+但如果抓持强度需要额外的力控或力矩接口，就不能完全依靠现有 `[T,37]` 位置命令协议，还需要扩展协议及硬件控制接口。
+
+---
+
+# 九、实时闭环怎么实现？
+
+这是 IGP-Dex 和 PPO 部署之间最大的执行逻辑区别。
+
+## 9.1 原来的 IGP-Dex
+
+你现在配置的是：
+
+```bash
+--execution-mode chunk
+--chunk-size 10
+--action-hz 30
+```
+
+假设执行端完整执行每个 chunk：
+
+\[
+T_{\mathrm{chunk}}=\frac{10}{30}\approx0.333s
+\]
+
+即：
+
+```text
+获取一次观测
+      ↓
+生成10帧关节轨迹
+      ↓
+执行10帧
+      ↓
+重新获取观测
+```
+
+## 9.2 PPO 不能直接采用同样的执行方式
+
+因为你的 PPO 在训练时每一次决策都依赖当前最新状态。
+
+你的代码：
+
+```python
+for _ in range(stride // 10):
+    self.phase_target(action)
+    self.mission.advance(10)
+```
+
+这说明训练时至少区分了两个频率。
+
+### PPO 决策频率
+
+如果一个 MuJoCo step 对应的实际时间为 \(\Delta t\)，且 `stride` 表示每次决策的物理步数，那么：
+
+\[
+T_{\mathrm{PPO}}
+=
+\mathrm{stride}\cdot\Delta t
+\]
+
+### 规则控制器更新频率
+
+\[
+T_{\mathrm{rule}}
+=
+10\Delta t
+\]
+
+不能直接把 IGP-Dex 的30 Hz 当作 PPO 的控制频率。
+
+例如，仅作计算示例，假设：
+
+```python
+timestep = 0.001
+stride = 40
+```
+
+则 PPO 决策频率为：
+
+\[
+f_{\mathrm{PPO}}=25Hz
+\]
+
+规则控制器更新频率为：
+
+\[
+f_{\mathrm{rule}}=100Hz
+\]
+
+此时相当于每次 PPO 决策生成一个残差动作，在接下来的4次规则控制器更新中保持该残差。
+
+**你的真实参数需要从训练配置文件和 MuJoCo 模型中读取，不能使用上面的假设值直接部署。**
+
+## 9.3 推荐的多频率闭环架构
+
+```text
+视觉感知进程
+RGB-D采集 → 魔方跟踪
+          │
+          ↓ 最新有效物体状态
+┌───────────────────────────┐
+│       PPO 决策循环         │
+│                           │
+│ 获取最新机器人状态         │
+│ 构建60维观测               │
+│ PPO 推理                   │
+│ 更新9维残差动作            │
+└─────────────┬─────────────┘
+              ↓
+┌───────────────────────────┐
+│       规则控制循环         │
+│                           │
+│ 更新时间与阶段             │
+│ 生成基准动作               │
+│ 融合最新残差               │
+│ 检查接触条件与安全状态      │
+└─────────────┬─────────────┘
+              ↓
+       ADU 底层执行循环
+              │
+              ↓
+           A3 真机
+              │
+              └──→ 实时状态反馈
+```
+
+视觉、PPO、规则控制和底层执行不一定是同一个频率。
+
+推荐先测试 IGP-Dex 的 `chunk_size=1` 或逐帧接口能否实现一次请求、一次反馈的工作方式，再测量通信和视觉延迟是否满足训练时的决策周期。
+
+如果 Server 到 ADU 的网络往返延迟不稳定，可以考虑将轻量化 PPO 和高频规则控制部署在 ADU 本地，GPU Server 仅负责视觉跟踪及耗时规划。
+
+同时必须避免在网络阻塞、感知丢失或数据过期时继续执行旧的残差指令，应触发经过验证的硬件安全停止策略。
+
+---
+
+# 十、魔方操作还需要一个状态机
+
+你的 PPO 不是用来执行全部魔方任务的。
+
+从原代码来看，它主要负责两个操作之间的衔接，并在稳定条件满足后调用 `execute_tail()` 完成后续规则动作。
+
+因此需要复现这样的状态机：
+
+```text
+INITIALIZE
+初始化并检查魔方参考状态
+         │
+         ↓
+RULE_PREFIX
+原规则控制器执行前置动作
+         │
+         ↓
+PPO_BRIDGE
+规则动作 + PPO 残差
+         │
+         ↓
+ENTRY_CHECK
+接触、位姿、速度、规划可行性检查
+         │
+   ┌─────┴─────┐
+   │不满足      │满足
+   ↓           ↓
+继续修正     RULE_TAIL
+             执行后续操作
+                 │
+                 ↓
+             验证操作结果
+                 │
+                 ↓
+             NEXT_SKILL
+```
+
+原代码中：
+
+```python
+healthy = (
+    min(self.pads[:2]) >= .5
+    and dx <= 3.
+    and dr <= 3.
+    and self.run.speed_ratio <= .05
+    and grid == self.expected
+)
+```
+
+以及：
+
+```python
+if self.stable >= 100:
+    self.last_plan = self.plan()
+```
+
+这些条件不是奖励函数，它们会直接决定 PPO 何时结束、什么时候进入后续的规则控制阶段。
+
+因此部署时必须保留其逻辑，并验证其真机感知和计时单位，而不能把 PPO 一直运行到底。
+
+---
+
+# 十一、你现在应该从哪个文件开始修改？
+
+先进入：
+
+```bash
+cd /data/liangyx/EgoDex/dexego_server
+```
+
+## 第一步：定位现有策略接口
+
+```bash
+grep -R -n --include="*.py" \
+  'class OnlinePolicyModel' .
+```
+
+查找 Server 在哪里实例化这个模型：
+
+```bash
+grep -R -n --include="*.py" \
+  'OnlinePolicyModel(' .
+```
+
+查找推理调用位置：
+
+```bash
+grep -R -n --include="*.py" \
+  '\.infer(' .
+```
+
+查找动作执行模式：
+
+```bash
+grep -R -n \
+  --include="*.py" \
+  --include="*.sh" \
+  'chunk_size\|execution_mode\|action_hz' .
+```
+
+这四条命令能帮你确定：
+
+- 策略加载入口。
+- Server 推理入口。
+- Action Chunk 返回接口。
+- 控制频率配置位置。
+
+## 第二步：查原规则控制器
+
+在 OmniHand 训练项目目录执行：
+
+```bash
+grep -R -n --include="*.py" \
+  'class Baseline\|def contacts\|def advance' .
+```
+
+```bash
+grep -R -n --include="*.py" \
+  'def arm_ik\|def stroke_path\|def phase_target' .
+```
+
+```bash
+grep -R -n --include="*.py" \
+  'mission.strength\|def cube_pose' .
+```
+
+重点追踪：
+
+```text
+PPO → phase_target
+    → mission.strength
+    → 原控制器
+    → 最终执行器控制量
+```
+
+找出抓持强度最终是怎么作用到手指上的。
+
+## 第三步：单独验证 PPO 权重
+
+先不连接机器人，不发布任何 ROS 控制命令。
+
+```python
+from stable_baselines3 import PPO
+import numpy as np
+
+model = PPO.load("best.zip", device="cpu")
+
+print("Observation:", model.observation_space)
+
+print("Action:", model.action_space)
+
+obs = np.zeros(
+    model.observation_space.shape,
+    dtype=np.float32
+)
+
+action, _ = model.predict(
+    obs,
+    deterministic=True
+)
+
+print("Action:", action)
+```
+
+这只能验证模型能够加载和推理，零向量不能作为实际真机控制观测。
+
+## 第四步：复现训练时的完整推理数据
+
+建议在 MuJoCo 仿真中记录：
+
+```text
+当前物理状态
+60维观测
+9维原始PPO动作
+9维滤波后动作
+原规则控制器基准目标
+最终关节目标
+当前操作阶段
+时间戳
+```
+
+然后把这些记录输入新建的部署模块，比较新旧实现。
+
+\[
+o_{\mathrm{original}}
+\approx
+o_{\mathrm{deploy}}
+\]
+
+\[
+a_{\mathrm{original}}
+\approx
+a_{\mathrm{deploy}}
+\]
+
+\[
+q_{\mathrm{original}}^{target}
+\approx
+q_{\mathrm{deploy}}^{target}
+\]
+
+这个步骤才是你说的**通过训练参数复现一遍推理流程**。
+
+先证明新部署模块在相同输入下能复现原训练代码的行为，再把仿真输入替换成真机输入。
+
+## 第五步：分阶段进行真机测试
+
+| 阶段 | 测试内容 |
+|---|---|
+| 1 | PPO 权重离线加载 |
+| 2 | 仿真与部署观测逐项一致性验证 |
+| 3 | 仿真与部署动作融合一致性验证 |
+| 4 | 真机只读状态，不发送控制命令 |
+| 5 | 真机感知及60维观测实时构建 |
+| 6 | Shadow Mode：实时推理，仅记录动作，不执行 |
+| 7 | 原规则控制器独立验证 |
+| 8 | 安全监督下的低速、受限残差单阶段测试 |
+| 9 | 单个完整操作衔接测试 |
+| 10 | 多阶段魔方操作 |
+
+你之前的：
+
+```json
+{
+  "result": "ok",
+  "execution_mode": "chunk",
+  "initialization_values": 37,
+  "actions": 10
+}
+```
+
+只能说明现有部署框架的自检已经通过，还不能说明 PPO 观测、动作语义及真机闭环已经正确接入。
+
+---
+
+# 十二、最终修改路线
+
+| 优先级 | 工作 | 难度 |
+|---|---|---|
+| 1 | 加载 PPO 权重，实现60维输入、9维输出 | 低 |
+| 2 | 抽离原规则控制器 | 高 |
+| 3 | 复现动作滤波、残差融合 | 低 |
+| 4 | 构建60维真机观测 | 高 |
+| 5 | 将魔方位姿接入 IGP-Dex 跟踪模块 | 较高 |
+| 6 | 获取和校准真实接触力 | 高 |
+| 7 | 将 Chunk 执行改为实时反馈闭环 | 较高 |
+| 8 | 移植魔方操作状态机 | 较高 |
+| 9 | Sim2Real 验证及安全测试 | 高 |
+
+**我建议你现在先不修改 ADU 的底层 ROS2 控制接口，而是在 `dexego_server` 中新增 OmniHand PPO 策略后端，首先实现仿真推理一致性验证。**
+
+目前你已经提供了 `OnlinePolicyModel` 和 PPO 的 `Bridge` 训练源码，因此上述模型接口、60维观测定义及9维残差逻辑可以确定。
+
+但要精确到每个原始文件修改哪几行，并给出真正能够运行的完整部署代码，还需要进一步查看：
+
+1. `dexego_server` 的目录结构及 Server 入口源码。
+2. `Baseline` 原规则控制器源码。
+3. `mission.advance()`、`mission.strength` 和 `run.contacts()` 的实现。
+4. PPO 对应的 JSON 训练配置和 `best.zip` 版本。
+5. ADU Actor 的状态读取、指令发布和实时执行循环。
+
+其中最重要的是第2、3项。**PPO 权重加载不是部署的难点，真正的难点是将仿真中训练好的规则控制与残差控制闭环，在真机上等价地实现出来。**
+
+
