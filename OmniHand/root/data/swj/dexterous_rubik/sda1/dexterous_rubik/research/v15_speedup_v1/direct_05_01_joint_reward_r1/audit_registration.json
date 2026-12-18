@@ -1,0 +1,13 @@
+{
+  "output": "/data/swj/dexterous_rubik/sda1/dexterous_rubik/runs/v15_speedup_v1/direct_05_01_joint_reward_audit001",
+  "actors": {
+    "18000": "/data/swj/dexterous_rubik/sda1/dexterous_rubik/runs/v15_speedup_v1/direct_05_01_long_batch001/direct_05_01_long001/policy_018000.pt",
+    "96000": "/data/swj/dexterous_rubik/sda1/dexterous_rubik/runs/v15_speedup_v1/direct_05_01_long_batch001/direct_05_01_long001/policy_096000.pt"
+  },
+  "identity": {
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/direct_05_01_joint_reward_r1/registration.json": "96f979daf0ea9a0591342c306f8b358b9c3fa9d707dc2c0717655c78df8c4dc6",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/direct_05_01_joint_reward_r1/audit.py": "9431cbd67fd8086f5d36916d51e06c9c09871db80840a68e1cd5ad628c376a86",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/runs/v15_speedup_v1/direct_05_01_long_batch001/direct_05_01_long001/policy_018000.pt": "025cc1bc899fe46cfce694cd89607818bfdc4e35c13ab357b70f28621b6c0d64",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/runs/v15_speedup_v1/direct_05_01_long_batch001/direct_05_01_long001/policy_096000.pt": "ac2666b6b0deb417291a6380dae3bb2fd5f026e070496dae222a09ddb253342d"
+  }
+}

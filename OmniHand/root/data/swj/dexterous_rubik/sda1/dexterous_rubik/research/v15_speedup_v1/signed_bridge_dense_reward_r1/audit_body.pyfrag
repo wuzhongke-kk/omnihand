@@ -1,0 +1,112 @@
+def sample(test, elapsed):
+    data=test.d
+    xyz,rot=test.mission.cube_pose()
+    left,right=map(float,(min(test.pads[:2]),min(test.pads[2:])))
+    left_gap=max(0., .5-left)/.5
+    if flip:
+        right_gap=0. if elapsed<400 else max(
+            min(1.,sum(test.pads[2:])/2.),float(test.right_contact))
+        contact=(left_gap+right_gap)*.5
+    else:
+        contact=max(left_gap,max(0., .5-right)/.5)
+    vel=np.zeros(6)
+    mujoco.mj_objectVelocity(test.m,data,mujoco.mjtObj.mjOBJ_BODY,test.run.cube.root,vel,0)
+    motion=max(np.linalg.norm(vel[3:])/.03,np.linalg.norm(vel[:3])/.15,
+               test.run.speed_ratio/.05)
+    grid,layer=test.run.cube.decode(data)
+    return dict(ms=int(elapsed),
+        angle_deg=float(Rotation.from_matrix(rot@test.nominal_rot.T).magnitude()*180/np.pi),
+        position_mm=float(np.linalg.norm(xyz-test.nominal_xyz)*1000),
+        contact_deficit=float(contact),motion_error=float(motion),path_error=test.dense_path,
+        left_pad_n=left,right_pad_n=right,stable_ms=test.stable,
+        linear_mps=float(np.linalg.norm(vel[3:])),angular_radps=float(np.linalg.norm(vel[:3])),
+        layer_alignment_deg=float(layer),grid_valid=grid==test.expected)
+
+
+def early_probe(test):
+    try:
+        test.plan()
+        score,reason=0.,None
+    except ns['PlanningFailure'] as err:
+        reason=str(err)
+        score=1.-reward.score_geometry(reason)
+    test.dense_path=score
+    test.probes.append(dict(ms=test.run.steps,path_error=score,reason=reason))
+
+
+def advance_dense_audit(test):
+    if test.run.steps in test.probe_ticks:
+        early_probe(test)
+    test.trace.append(sample(test,test.run.steps))
+
+
+def command_for(test,mode):
+    if mode=='zero':
+        return np.zeros(9,dtype=np.float32)
+    side=1 if mode=='correct' else -1
+    if flip:
+        j=np.clip((test.goal_arm-test.d.qpos[test.arm])/.035,-1.,1.)
+        return np.r_[side*j,.25*side,-.25*side].astype(np.float32)
+    pos,rot=test.mission.cube_pose()
+    angular=Rotation.from_matrix(test.nominal_rot@rot.T).as_rotvec()
+    dx=test.nominal_xyz-pos
+    jx=np.zeros((3,test.m.nv))
+    jw=np.zeros_like(jx)
+    mujoco.mj_jacBody(test.m,test.d,jx,jw,test.m.body('r_wrist').id)
+    indices=test.m.jnt_dofadr[test.c.armj['r']]
+    jac=np.vstack([jx[:,indices],.06*jw[:,indices]])
+    wanted=np.r_[np.clip(dx,-.002,.002),.06*np.clip(angular,-.025,.025)]
+    j=jac.T@np.linalg.solve(jac@jac.T+.0003*np.eye(6),wanted)
+    return np.r_[side*np.clip(j/.035,-.5,.5),.15*side,.15*side].astype(np.float32)
+
+
+def audit(test,mode,variant):
+    test.reset(options={'nominal':True,'variant':variant})
+    test.trace=[]
+    test.probes=[]
+    test.probe_ticks={40,80,200,800}
+    if test.horizon>2000:
+        test.probe_ticks.add(int(test.bridge_ticks)//10*10)
+    test.dense_path=None
+    test.trace.append(sample(test,0))
+    terms={}
+    old_return=0.
+    new_return=0.
+    discount=1.
+    result={}
+    done=False
+    while not done and not stopped():
+        before=len(test.trace)
+        _,old,done,_,result=test.step(command_for(test,mode))
+        dense_terms={}
+        for row in test.trace[before:]:
+            measurement=dense.Measurements(**{key:row[key] for key in dense.Measurements.__annotations__})
+            for name,value in dense.process_terms(case['edge'],measurement,10,test.horizon).items():
+                dense_terms[name]=dense_terms.get(name,0.)+value
+        if result['terminal_label']:
+            dense_terms.update(dense.terminal_terms(result['terminal_label'],result['time_ms']/test.horizon,
+                                                  test.action_cost/test.action_count))
+        if stopped():
+            break
+        for name,value in dense_terms.items():terms[name]=terms.get(name,0.)+value
+        old_return+=discount*old
+        new_return+=discount*sum(dense_terms.values())
+        discount*=dense.GAMMA
+    return dict(mode=mode,variant=variant,old_discounted=old_return,new_discounted=new_return,
+                dense_terms=terms,probes=test.probes,series=test.trace,result=result,horizon_ms=test.horizon)
+
+
+test=Bridge(out/'eval_native')
+rows=[]
+for variant in (None,0):
+    for mode in ('zero','correct','opposite'):
+        if stopped():break
+        row=audit(test,mode,variant)
+        label='nominal' if variant is None else 'perturbed'
+        trace_file=f'{label}_{mode}.json'
+        write(trace_file,row)
+        rows.append({**{key:value for key,value in row.items() if key!='series'},'trace':trace_file})
+        write('status.json',dict(state='running',rows=rows,bridge_physics=test.physical,
+            tail_physics=test.tail_physical,wall_seconds=time.monotonic()-start))
+write('status.json',dict(state='stopped' if stopped() else 'complete',rows=rows,bridge_physics=test.physical,
+    tail_physics=test.tail_physical,wall_seconds=time.monotonic()-start,ppo_steps=0))

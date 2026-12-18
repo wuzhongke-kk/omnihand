@@ -1,0 +1,668 @@
+{
+  "B_contact_audit": true,
+  "B_empty_arm_command_rate": 1.7,
+  "B_hold_live_regrasp": true,
+  "B_initial_retreat_height_m": 0.0,
+  "B_initial_thumb_separation_m": 0.034,
+  "B_left_carry_options": [
+    [
+      0,
+      0.045,
+      0.4,
+      0.085,
+      0.025
+    ],
+    [
+      0,
+      0.06,
+      0.32,
+      0.08,
+      0.03
+    ],
+    [
+      0,
+      0.055,
+      0.32,
+      -0.075,
+      0.025
+    ],
+    [
+      10,
+      0.065,
+      0.3,
+      0.08,
+      0.03
+    ],
+    [
+      -12,
+      0.06,
+      0.32,
+      0.07,
+      0.03
+    ]
+  ],
+  "B_left_pre_carry_retreat_s": 0.4,
+  "B_left_preserve_pad_trim": true,
+  "B_left_receive_feedback": true,
+  "B_left_receive_path_options": [
+    [
+      0,
+      0,
+      0
+    ]
+  ],
+  "B_left_thumb_inward_m": 0.0025,
+  "B_loaded_arm_command_rate": 1.78,
+  "B_release_outgoing_start_N": 3.55,
+  "B_release_realignment_gain": 0.57,
+  "B_release_support_pressure_N": 3.4,
+  "B_support_thumb_audit": true,
+  "B_terminal_support_target_N": 2.45,
+  "B_turn_clearance_m": 0.0,
+  "B_turn_preserve_support": true,
+  "D_bearer_end_pinch_N": 4.7,
+  "D_carry_neighbor_trim_gain": 0.42,
+  "D_left_carry_options": [
+    [
+      0,
+      0.04,
+      0.28,
+      0.055,
+      0.015
+    ]
+  ],
+  "D_left_retreat_lead_s": 0.85,
+  "D_loaded_transfer_bearer_rate": 1.82,
+  "D_loaded_transfer_empty_arm_rate": 1.7,
+  "D_overlap_candidates": [
+    [
+      0,
+      0.045,
+      0.32,
+      0.06,
+      0.015
+    ]
+  ],
+  "D_overlap_retreat_lead_s": 0.55,
+  "D_prime_stroke_command_rate": 1.73,
+  "F_after_L2_options": [
+    [
+      0,
+      0.045,
+      0.26,
+      0.05,
+      0.025,
+      0.0
+    ],
+    [
+      0,
+      0.045,
+      0.26,
+      0.05,
+      0.025,
+      0.14
+    ],
+    [
+      0,
+      0.045,
+      0.26,
+      0.05,
+      0.025,
+      0.26
+    ]
+  ],
+  "F_empty_arm_command_rate": 1.7,
+  "F_joint_staging": false,
+  "F_keep_bearer_through_receive": true,
+  "F_live_pad_fit": true,
+  "F_receive_free_rate": 1.65,
+  "F_receive_hold_support": true,
+  "F_release_fit_small_separations": true,
+  "F_release_residual_index_retreat": true,
+  "F_release_thumb_fraction": 1.0,
+  "F_right_open_finger_reference_tick": 102200,
+  "F_right_preserve_pad_trim": true,
+  "F_right_receive_alignment": true,
+  "F_right_receive_bias_after_approach": true,
+  "F_right_receive_path_options": [
+    [
+      0.025,
+      0.065,
+      0.2
+    ],
+    [
+      0.025,
+      0.06,
+      0.24
+    ],
+    [
+      0.025,
+      0.07,
+      0.2
+    ],
+    [
+      0.036,
+      0.052,
+      0.14
+    ],
+    [
+      0.032,
+      0.078,
+      0.18
+    ],
+    [
+      0.05,
+      0.072,
+      0.22
+    ]
+  ],
+  "F_right_receive_position_bias_m": [
+    -0.0024,
+    0.0007,
+    0.001
+  ],
+  "F_second_serial_carry": true,
+  "F_second_transfer_options": [
+    [
+      0,
+      0.022,
+      0.52,
+      0.044,
+      0.02
+    ]
+  ],
+  "F_serial_holder_command_rate": 1.82,
+  "F_serial_native_park_timing": true,
+  "F_serial_overlap_after_parking": false,
+  "F_serial_park_offsets": [
+    [
+      0.07,
+      -0.035,
+      -0.045
+    ]
+  ],
+  "F_serial_vertical_clearance_m": 0.03,
+  "F_stroke_command_rate": 1.72,
+  "L2_carry_pinch_N": 6.0,
+  "L2_clearance_m": 0.012,
+  "L2_overlap_right_preposition": false,
+  "L2_same_grip_quarters": true,
+  "L2_support_pinch_N": 3.0,
+  "L2_support_recovery_seconds": 3.0,
+  "L2_terminal_relax_fraction": 0.017777777777777778,
+  "L2_turn_pinch_N": 4.5,
+  "L_collision_checked_pregrasp": true,
+  "L_fast_quarters": true,
+  "L_fast_turn_clearance_m": 0.006,
+  "L_free_arm_command_rate": 2.0,
+  "L_left_open_finger_reference_tick": 82800,
+  "L_overlap_candidates": [
+    [
+      0,
+      0.045,
+      0.32,
+      0.06,
+      0.015,
+      0.0
+    ],
+    [
+      0,
+      0.045,
+      0.32,
+      0.06,
+      0.015,
+      0.14
+    ],
+    [
+      0,
+      0.045,
+      0.32,
+      0.06,
+      0.015,
+      0.26
+    ]
+  ],
+  "L_overlap_retreat_lead_s": 0.75,
+  "L_right_open_finger_reference_tick": 87500,
+  "L_second_preserve_grip": true,
+  "R_early_empty_arm_command_rate": 1.7,
+  "R_early_first_retreat_lead_s": 0.65,
+  "R_early_loaded_arm_command_rate": 1.55,
+  "R_early_stroke_command_rate": 1.55,
+  "R_prime_stroke_command_rate": 1.78,
+  "R_tail_empty_arm_command_rate": 1.7,
+  "R_tail_hold_solved_grip": true,
+  "R_tail_keep_left_grip": true,
+  "R_tail_left_carry_options": [
+    [
+      0,
+      0.045,
+      0.35,
+      0,
+      0.025
+    ]
+  ],
+  "R_tail_left_retreat_lead_s": 0.85,
+  "R_tail_open_finger_reference_tick": 132800,
+  "R_tail_overlap_candidates": [
+    [
+      0,
+      0.045,
+      0.32,
+      0.06,
+      0.015
+    ]
+  ],
+  "R_tail_overlap_retreat_lead_s": 0.85,
+  "U_empty_arm_command_rate": 1.7,
+  "U_keep_left_grip": true,
+  "U_left_carry_options": [
+    [
+      15,
+      0.05,
+      0.4,
+      0.085,
+      0.05
+    ]
+  ],
+  "U_left_open_finger_reference_tick": 116500,
+  "U_left_preserve_pad_trim": true,
+  "U_left_receive_feedback": true,
+  "U_left_stage_clearance_m": 0.0,
+  "U_left_thumb_hold_fraction": 0.45,
+  "U_left_thumb_shift_m": 0.0045,
+  "U_overlap_candidates": [
+    [
+      0,
+      0.055,
+      0.4,
+      -0.085,
+      0.035
+    ],
+    [
+      0,
+      0.075,
+      0.46,
+      -0.08,
+      0.035
+    ],
+    [
+      10,
+      0.055,
+      0.42,
+      -0.075,
+      0.025
+    ],
+    [
+      -10,
+      0.055,
+      0.42,
+      -0.075,
+      0.035
+    ],
+    [
+      20,
+      0.065,
+      0.45,
+      -0.065,
+      0.035
+    ],
+    [
+      15,
+      0.07,
+      0.47,
+      0,
+      0.04
+    ],
+    [
+      0,
+      0.055,
+      0.56,
+      -0.085,
+      0.04
+    ],
+    [
+      0,
+      0.045,
+      0.32,
+      -0.07,
+      0.05
+    ]
+  ],
+  "U_overlap_retreat_lead_s": 0.85,
+  "U_prime_stroke_command_rate": 1.78,
+  "U_thumb_radial_open_m": 0.0012,
+  "acceptance": {
+    "continuous_time0_no_state_restore": false,
+    "final_54_facelets_and_10_tokens": false,
+    "local_window_limit_s": 6.6715,
+    "local_window_limit_steps": 6671,
+    "original_per_interval_milestone_checks_retained": true,
+    "original_safety_limits_unchanged": true,
+    "zero_residual_equivalence_required": true
+  },
+  "attempt": "fgrasp_rl_capture018_f55",
+  "authorization": "Run with locally approved resources using this portable bundle.",
+  "backend": "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue",
+  "baseline_raw": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/p0_baseline/rollouts/diagnostic_001/raw.npz",
+  "baseline_terminal": {
+    "physical_s": 98.273,
+    "physics_steps": 98273,
+    "result": "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/baseline_all_occurrences018/result.json",
+    "result_sha256": "2005b993c3a95e826f1bf64fce5b1a02e55cffcdf65f55b1657c0be04f281157",
+    "run": "baseline_all_occurrences018",
+    "trace": "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/baseline_all_occurrences018/trace.npz",
+    "trace_sha256": "4e64ce3609333e7f52e4ec414ff48152f927511d91380bc1c68d65effcb73f49"
+  },
+  "blend_late_incoming": true,
+  "brake_guard_ticks": 200,
+  "budget": {
+    "cpu_threads": 1,
+    "free_floor_bytes": 2147483648,
+    "gpu_bytes": 0,
+    "host_memory_bytes": 3221225472,
+    "new_physics_steps": 140000,
+    "new_wall_seconds": 1800.0,
+    "output_max_bytes": 67108864,
+    "training_steps": 0
+  },
+  "carry_tracking_patch": null,
+  "compact_delivery_trace": true,
+  "compact_diagnostic_keyframes": false,
+  "control_revision": "Keep the checked 017 time-zero assembly and apply only the two physically qualified F grip changes: fit actual pads and retain the carrying hand through the original grip gate.",
+  "created_at": "2026-11-20T03:44:57.585666+00:00",
+  "cumulative_engineering_cap": {
+    "gpu_bytes": 0,
+    "output_bytes": 4294967296,
+    "physics_steps": 1000000,
+    "training_steps": 0,
+    "wall_seconds": 72000
+  },
+  "diagnostic_metrics_only": false,
+  "diagnostic_pose_stride_steps": 40,
+  "diagnostic_snapshot_interval": null,
+  "diagnostic_speed_envelope": {
+    "max_continuous_seconds": 0.0,
+    "max_ratio": 1.0,
+    "original_exceedance_logged": true,
+    "original_native_speed_compliance_reported_separately": true
+  },
+  "dynamic_launch_allowed": true,
+  "early_loaded_retime_factors": {
+    "10": 1.38,
+    "11": 1.3,
+    "15": 1.24,
+    "18": 1.24
+  },
+  "enable_retime": true,
+  "end_tick": 136760,
+  "experiment": "v15_fgrasp_residual_rl",
+  "finite_resource_note": "Physics steps and execution time have no ceiling. Output, CPU, memory and storage floor guards retained. Safe boundary stop remains available.",
+  "frozen_entry": {
+    "path": "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_integration_r192/all_occurrences.py",
+    "sha256": "d95d3f50ef3f0717a031b02c0771211a3457449eb828cb3a37ca868a8f8cfce0"
+  },
+  "frozen_runner": {
+    "note": "逐行复制 all_occurrences.py，仅增加 snapshot 钩子；行为等价由连续对照复验。",
+    "path": "/data/sda1/dexterous_rubik/research/v15_speedup_v1/fgrasp_residual_rl_v1/frozen_local_runner.py",
+    "sha256": "b21cac2c776eeea5bc7b44c3b245fe8dd54495edccef4462d157c5dbd55af7c6"
+  },
+  "full_qualification": {
+    "F_result": "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/baseline_sub100_F_from_full017_live_pad003/result.json",
+    "F_result_sha256": "6469eda1b482f498ce091308991bfdc5ce84fd0425b8d368cfdc46cc0536f782",
+    "matched_segment_seconds": 98.351,
+    "tail_result": "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/baseline_sub100_F_from_full017_tail001/result.json",
+    "tail_result_sha256": "2bbcf94c9ec4948cc1cbfbfa0228ba99e852228791429ab0fa2b34528d6d3c75",
+    "timezero_prefix_s": 70.726,
+    "timezero_source": "baseline_all_occurrences017"
+  },
+  "gate_audit": "Original successful recording passes extra proposed100ms pose/twist gate at29/40 endpoints;11 fail including interval7. The extra universal criterion was introduced by integration runner and is removed, not an original physical success/safety criterion. All original milestone results preserved; first registered staged goals and final facelets remain mandatory.",
+  "identity": {
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/baseline_all_occurrences_mapping_v2.json": "229f7aab94b0aada04711ff94d2b22379541c7fdb910db061b4029b6e4c6739c",
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/baseline_first_transfer_turn001_qualification.json": "d847be232012a4d05cceabaf049914fa95c0bd8b62482aa5ac0b2e060a1f5c20",
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/baseline_recorded_servo_prefix001_qualification.json": "0e085fa4aed6e7f8ca2b1181d4b3b58fc78bf8aec84931e17f9721e0a3f5f7ec",
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/contact_fixed_sweep_registration.json": "6dd7af5b804ac7de931881aa051414ae23381f7e632b559ef676c47789213506",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/assets/calibration/middle-layer-brace.npz": "e581ae5837179ee3b4010e00144c8fca759010a73215e7e022c2f28922585c31",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/assets/motion/smooth-arm-handover.npz": "9d3d3e5a302bbe476632f912793cf5828acf6f4d6c0e0d62ccf1d93f2204c214",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/build/manifest.json": "1f81e3c990c5ab0626ada242a348aa90d1d5d8f401a564865b0bfc9230236593",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/config/robot.json": "e75cd6f143e9c2a055e233581f6d20408cb7823ef3c92f35e734427395724ba4",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/config/solve.json": "2237f26644b89bcdb14f8a9d562e47701ab52ebf02be27242be111cb2d9ea95a",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/__init__.py": "cc8963b1f4243693cf67da0a4ba1390a9bc694100f0e9980fdd1b028eae79407",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/arm_tracking.py": "c5be92ae5801d60be272f0e977dc75d349dbbec8669061d1dc8b911f9f45df0e",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/calibrate.py": "be9b13252cc97da2cd4630fdab71104a5034f137ef0c40371f9091b5578afc45",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/chest.py": "be3d4e5128fee2a46ea98207ec1ba72b4b53de1f60a8dc3d2ea29c20c1d6d712",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/cli.py": "159914211464af00b08f58716c9ea122eb0cc2bc703a8eabf5f31f70c9023b7e",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/contact_transfer.py": "74aedb958a451853a40969a4ff0c4b518dc2fe61ed39bb6d7d0e44cadbfdf309",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/control.py": "ab665cec2ea0ba30e1ff1bca7ddbffcf5bb7a6607a3260eb3780adf4aeb0d848",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/cube.py": "25a4d19c6f40196f88b8ec9fac31aad58a9318bd9c78968ed099721a74b18354",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/fast.py": "0d274eab1a10483736e56f336d093163fc4c5c83fafcd7ff95ba4829cbb8ee28",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/mission.py": "7d7c8af85bb608e43831a86117dd0e1788538a610530bca37e13bc49a73659fc",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/model.py": "f301cc7288e5ca11afadee9c7e1d8cefec9810ca37d633f6c9bf2a02061bdfc5",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/passive.py": "c8768cb2b2de0b29ccdeeb32bba2ceae86c8c582c315551542f626a99c9da1cd",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/planning.py": "4f98eff0527ec07c5c0c8436a79513463d366ab0f5213157406f23a78a4d1b75",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/posture.py": "d3865c379738851c3bb2c444cc032b341867b1379716c50d0f387ce2cfd6938e",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/posture_audit.py": "7f3287154b44a7266bf55449f6c68c4988d16c709e0fa5f74a6fefd4b1932f8b",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/render.py": "19c0aaf3548d1db8f0071d505819c012ef3230b0989809ad95159c88d1ceaa4f",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/simulation.py": "55c9f8fcbe4cb58169f5b0ca3b11d4e594f3a2d3e4f19892ce3f2f406520044a",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/slices.py": "7b35e4e5eb81e61943a8104232d28ae9e48d9cf983c04d1919897ecbc5691792",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_integration_r192/all_occurrences.py": "d95d3f50ef3f0717a031b02c0771211a3457449eb828cb3a37ca868a8f8cfce0",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_integration_r192/audit_delivery.py": "cd31d255eeb3f9e7cffd668ecb1e8a887d8b02b659952642a9f2cb4740c2d0ae",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_integration_r192/b_terminal.py": "a484f9eee94c0e4d54a7833e4b8c609d7416821ff8b1f4fa4b209022cadcc0f4",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_integration_r192/cartesian.py": "ac719307f3c49e241e6aa504ab133ea1a26428c01a4d7651337e778065ea1605",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_integration_r192/check_L2_grasp.py": "485b38d8cd707dc7688db4a8325c307b7e9d8fb908ee9b19bb889429e355b387",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_integration_r192/compact_trace.py": "379189ce6e1b8fcc580d537a254183d0cf618c10b6ed7a2183caa37479a3946d",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_integration_r192/learn_release48.py": "86131998bd32899b1caeb76e2c33424d1517d995730aadd389ec73500cfd0ef2",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_integration_r192/queue_release48.py": "7c3b5395b2db7cd397b0b1a15fd59c5cb2385ebcfa3f4bd53b7b0fdf888b7532",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_integration_r192/receiver_hold.py": "b9cf3955ed8e58e2bdc81934c655d28cbbff28a391abe2297fa1c78328176676",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_integration_r192/release48.py": "f599cd1ecc5fd0fd515f6752eadb046e358a4ba185710c97eb6cacb64bb2ff93",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/contact_fixed_screen_r1/environment_base.py": "b0f633e3065a034524341446a99d7bc5158e46686fe8db29c9bad2d5b08f4e02",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/baseline_integration001/original_trace.npz": "e3dfb3892ff48cd65655fa13543d86e8d5fa631b0ce0e25e47c7ec70793c21d4",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/baseline_integration003/integrated_fast_trace.npz": "6b83307f7455b878b73b63cabd5dd7dc30bfd5eaebe0475fd52b7d2c35eca620",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/p0_baseline/rollouts/diagnostic_001/model.mjb": "9c042391ff27b3e07b5c97344cd48fdeb61ce9dd31dd5623f60dc1ccb3b11047",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/p0_baseline/rollouts/diagnostic_001/motion.json": "2237f26644b89bcdb14f8a9d562e47701ab52ebf02be27242be111cb2d9ea95a",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/p0_baseline/rollouts/diagnostic_001/raw.npz": "3729ea4b134d05deefa7e8c13540c9ed1d6d93ee33dd6c024e8ab43e3c0992b9",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/p0_baseline/rollouts/diagnostic_001/report.json": "669c3d1f68ecc4e3247dd533ce697dfc6d0640d9cf081aa51f2d9bf94a865a59",
+    "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/baseline_B_ik_audit001/result.json": "dbea2482d677e1b3398d437b79c99df293a7cecbec8791f25272d919534d4ba2",
+    "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/baseline_B_ik_audit002/result.json": "0f78d5ea2731592525e2137a10094204e2b2ecc97594c039d97636b4d5e3ea6d",
+    "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/baseline_D_local003/result.json": "437743e27d88aa4cc58e720460b50340358ee9b295c2bdaa0efe2b0d56e1cf1d",
+    "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/baseline_all_occurrences013/trace.npz": "dcef4717763019bbed0ea7f4cda4c35f8f431e08aa2cb663e38024438cbe03c3",
+    "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/baseline_all_occurrences014/trace.npz": "72fd9170c22a6e1536c51ffa30d5cbd2cb27c5582e5acf10d276cfbfb1bb358b",
+    "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/baseline_carry_local001/result.json": "2d3ba9deee263548139b2da7dc0de155520e897e16c954da28da3f794377d098",
+    "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/baseline_first_transfer_turn001/trace.npz": "75125e176018d3260fd5e68ed507644582d65b663335a6780368f6da7025500e",
+    "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/baseline_goal_gate_audit001/result.json": "825e46e5efdd702a9026b9674dc73b16798f10348193713d78861f99ff8457e2",
+    "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/baseline_recorded_servo_prefix001/trace.npz": "f836eb451afe9df574fdac6b4374e883b0a42348c1b3ad40587a955571729721"
+  },
+  "initial": "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/assets/calibration/middle-layer-brace.npz",
+  "kernel_source": "/data/sda1/dexterous_rubik/research/v15_speedup_v1/contact_fixed_screen_r1/environment_base.py",
+  "loaded_workspace_y_hard": 0.13,
+  "local_qualification": {
+    "diagnostic": {
+      "angle_deg": 0.2630052619012945,
+      "angular_radps": 0.12361772417866247,
+      "linear_mps": 0.007953948978634499,
+      "position_m": 0.0007386820583023982
+    },
+    "failure": null,
+    "final_pinch_contacts_n": [
+      [
+        1.9788233401644346,
+        0.7897094960979096
+      ],
+      [
+        1.5185757355513307,
+        2.1845512862567418
+      ]
+    ],
+    "native_speed_peak": 0.1372240195189179,
+    "output_bytes": 5790120,
+    "passed": true,
+    "physics_steps": 4594,
+    "prefix_54_match": true,
+    "prefix_max_angle_deg": 2.711818374672919,
+    "reference_tick": 81000.0,
+    "registration": "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/baseline_L_pressure_local011_registration.json",
+    "result": "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/baseline_L_pressure_local011/result.json",
+    "result_sha256": "6b9ee40c958385a29fe28a950e5b214d08f4cba62f519035e74bf74932fc56df",
+    "run": "baseline_L_pressure_local011",
+    "wall_seconds": 82.11763280499872
+  },
+  "mandatory_stage_gates": [
+    5,
+    6
+  ],
+  "mapping": "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/baseline_all_occurrences_mapping_v2.json",
+  "maximum_settle_seconds": 2.0,
+  "middle_loaded_arm_command_rate": 1.86,
+  "model": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/p0_baseline/rollouts/diagnostic_001/model.mjb",
+  "motion": "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/assets/motion/smooth-arm-handover.npz",
+  "native_timed_parking_phases": [
+    30,
+    62
+  ],
+  "output": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/fgrasp_residual_rl_v1/capture018_f55",
+  "overlap_B_candidates": [
+    [
+      0,
+      0.04,
+      0.4,
+      -0.07,
+      0.025
+    ],
+    [
+      0,
+      0.05,
+      0.34,
+      -0.075,
+      0.027
+    ],
+    [
+      0,
+      0.045,
+      0.37,
+      0.08,
+      0.025
+    ],
+    [
+      15,
+      0.035,
+      0.4,
+      -0.055,
+      0.025
+    ],
+    [
+      -12,
+      0.045,
+      0.32,
+      -0.065,
+      0.022
+    ],
+    [
+      25,
+      0.055,
+      0.42,
+      -0.04,
+      0.015
+    ]
+  ],
+  "overlap_B_lead_s": 0.8,
+  "overlap_B_outgoing": true,
+  "overlap_B_outward_bow_m": 0.09,
+  "overlap_B_pair": true,
+  "overlap_B_phase_delay": 0.2,
+  "overlap_B_yaw_deg": 0,
+  "overlap_R_outward_bow_m": 0.025,
+  "overlap_R_pair": true,
+  "overlap_R_second_pair": true,
+  "overlap_end_yaw_deg": 0.0,
+  "overlap_l2_carry": true,
+  "overlap_l2_receive": true,
+  "overlap_pregrasp_clearance_m": 0.035,
+  "overlap_rate_ceiling": 1.2,
+  "overlap_rate_fraction": 0.86,
+  "overlap_retreat_lead_s": 0.75,
+  "overlap_second_lead_s": 0.65,
+  "overlap_second_outward_bow_m": 0.065,
+  "overlap_second_pair": true,
+  "overlap_second_phase_delay": 0.2,
+  "overlap_second_yaw_deg": 25.0,
+  "prior": {
+    "output_bytes": 11624425,
+    "physics_steps": 2752082,
+    "wall_seconds": 32635.94466269601
+  },
+  "purpose": "连续复跑 018 到 70,726 步并在边界抓取无损快照；到边界即停。",
+  "qualification_sources": [
+    {
+      "result": "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/baseline_sub100_prefix_U2_retime001/result.json",
+      "result_sha256": "dfeb43eadea6ece8fdee2b8d4be82f33b6f3ad57c95357f1b85d97a4fcdefc28",
+      "run": "baseline_sub100_prefix_U2_retime001"
+    },
+    {
+      "result": "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/baseline_sub100_prefix_R_link001/result.json",
+      "result_sha256": "0915493ac24c593707b00fc7d355c336705a2d916813d7fbbdf4f071415654ad",
+      "run": "baseline_sub100_prefix_R_link001"
+    },
+    {
+      "result": "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/baseline_sub100_linked_R_to_D_fast001/result.json",
+      "result_sha256": "beed0f6284932f3fdfe253efe607325de396a80779b637b04473d78c44d5e514",
+      "run": "baseline_sub100_linked_R_to_D_fast001"
+    },
+    {
+      "result": "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/baseline_sub100_F_native_park001/result.json",
+      "result_sha256": "b891b0454ce34992945699c31d9a1fc3ea1f8b2f411d83be191ede77dcf8d93d",
+      "run": "baseline_sub100_F_native_park001"
+    },
+    {
+      "result": "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/baseline_sub100_native_park_tail001/result.json",
+      "result_sha256": "5870010e621bd442b310de35c3ac144628e6bbba358e7d9a966b53516bfbefe9",
+      "run": "baseline_sub100_native_park_tail001"
+    }
+  ],
+  "reference_speed_margin": 0.9,
+  "release_opening_time_scales": {
+    "29": 0.84,
+    "38": 0.84,
+    "58": 0.8,
+    "61": 0.8,
+    "66": 0.8,
+    "70": 0.8
+  },
+  "resource_revision": "User approved deterministic_delivery001 batch and set accelerated full original solve video as minimum goal; after minimum continue non-RL other phases. Batch addition400000physics/3600wall/1GiB, no RL/GPU or new sequence.",
+  "retreat_trigger_phases": [
+    35,
+    39,
+    42,
+    52,
+    55,
+    59,
+    67,
+    71
+  ],
+  "run": "fgrasp_rl_capture018_f55",
+  "screen_transfer_endpoints": true,
+  "snapshot_contract": {
+    "capture_rule": "精确步号边界，先于该步控制；不允许在控制计划激活时抓取",
+    "format": "npz(integration=mjSTATE_INTEGRATION, command, tip_forces, chest/cartesian/support frames, local accumulators)",
+    "restore_rule": "mj_setState+mj_forward+mj_setState 刷新派生接触，不拼接位姿/速度/接触"
+  },
+  "state_triggered_retreat": true,
+  "status": "registered",
+  "storage_check": "/data/sda1/dexterous_rubik/manifests/check_storage.py",
+  "storage_partition_override": "用户 2026-11-19 指示：本轮运行产物写在 sda1 对应位置，避免 sda4 5 GiB 保护线；历史 018 证据仍按原 sda4 路径只读引用。",
+  "sub100_timezero_chain": true,
+  "supplemental_dependency_audit": {
+    "note": "Previously omitted separate runtime dependency identity. Recorded after run; do not claim prelaunch freeze for this file. File mtime2026-11-11 and physical detent.02/guide.2 match frozen robot.json. Include prelaunch in all subsequent attempts.",
+    "path": "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/build/manifest.json",
+    "sha256": "1f81e3c990c5ab0626ada242a348aa90d1d5d8f401a564865b0bfc9230236593"
+  },
+  "tail_loaded_arm_command_rate": 2.0,
+  "tail_native_stroke_timing": true,
+  "trace_storage_policy": "All per-step float64 controls preserved bit-for-bit with lossless integer prediction, all exact milestones and 25 Hz poses. Reserve video room.",
+  "tracking_position_gain": 0.5,
+  "tracking_velocity_gain": 0.5,
+  "verification_correction": "Frozen firstD/F-prime prefix9811 integrated steps must match qualified trace qpos/qvel/ctrl; supersedes older5926/6126 scope notes preserved in authorization_history.",
+  "verified_prefix": {
+    "steps": 9811,
+    "trace": "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/baseline_first_transfer_turn001/trace.npz"
+  }
+}

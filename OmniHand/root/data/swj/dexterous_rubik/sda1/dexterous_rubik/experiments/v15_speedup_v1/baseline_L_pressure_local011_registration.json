@@ -1,0 +1,181 @@
+{
+  "backend": "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue",
+  "kernel_source": "/data/sda1/dexterous_rubik/research/v15_speedup_v1/contact_fixed_screen_r1/environment_base.py",
+  "storage_check": "/data/sda1/dexterous_rubik/manifests/check_storage.py",
+  "model": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/p0_baseline/rollouts/diagnostic_001/model.mjb",
+  "baseline_raw": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/p0_baseline/rollouts/diagnostic_001/raw.npz",
+  "initial": "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/assets/calibration/middle-layer-brace.npz",
+  "motion": "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/assets/motion/smooth-arm-handover.npz",
+  "experiment": "baseline_L_pressure_validation",
+  "run": "baseline_L_pressure_local011",
+  "attempt": 25,
+  "status": "passed_local_only",
+  "authorization": "Run with locally approved resources using this portable bundle.",
+  "output": "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/baseline_L_pressure_local011",
+  "mapping": "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/baseline_all_occurrences_mapping_v2.json",
+  "brake_guard_ticks": 200,
+  "maximum_settle_seconds": 2.0,
+  "prior": {
+    "physics_steps": 693131,
+    "wall_seconds": 6008.690643388002,
+    "output_bytes": 1254771043
+  },
+  "budget": {
+    "new_physics_steps": null,
+    "new_wall_seconds": 120,
+    "output_max_bytes": 33554432,
+    "free_floor_bytes": 5368709120,
+    "cpu_threads": 1,
+    "host_memory_bytes": 3221225472,
+    "gpu_bytes": 0,
+    "training_steps": 0
+  },
+  "acceptance": {
+    "original_safety_limits_unchanged": false,
+    "each_regrasp_and_release_goal_relative_pose_and_twist": false,
+    "continuous_stable_seconds": 0.1,
+    "continuous_time0_no_state_restore": false,
+    "final_54_facelets_and_10_tokens": false,
+    "independent_replay_not_yet_performed": true,
+    "original_per_interval_milestone_checks_retained": true,
+    "staged100ms_gate_only_previously_registered_contexts": [
+      5,
+      6
+    ],
+    "position_collision_workspace_drop_unchanged": true,
+    "extra_receive_geometry_warning_continuation": true
+  },
+  "finite_resource_note": "No physics step limit. Existing wall, output and host guards retained.",
+  "identity": {
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/p0_baseline/rollouts/diagnostic_001/model.mjb": "9c042391ff27b3e07b5c97344cd48fdeb61ce9dd31dd5623f60dc1ccb3b11047",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/p0_baseline/rollouts/diagnostic_001/raw.npz": "3729ea4b134d05deefa7e8c13540c9ed1d6d93ee33dd6c024e8ab43e3c0992b9",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/p0_baseline/rollouts/diagnostic_001/report.json": "669c3d1f68ecc4e3247dd533ce697dfc6d0640d9cf081aa51f2d9bf94a865a59",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/p0_baseline/rollouts/diagnostic_001/motion.json": "2237f26644b89bcdb14f8a9d562e47701ab52ebf02be27242be111cb2d9ea95a",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/assets/calibration/middle-layer-brace.npz": "e581ae5837179ee3b4010e00144c8fca759010a73215e7e022c2f28922585c31",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/assets/motion/smooth-arm-handover.npz": "9d3d3e5a302bbe476632f912793cf5828acf6f4d6c0e0d62ccf1d93f2204c214",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/config/solve.json": "2237f26644b89bcdb14f8a9d562e47701ab52ebf02be27242be111cb2d9ea95a",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/config/robot.json": "e75cd6f143e9c2a055e233581f6d20408cb7823ef3c92f35e734427395724ba4",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/contact_fixed_screen_r1/environment_base.py": "b0f633e3065a034524341446a99d7bc5158e46686fe8db29c9bad2d5b08f4e02",
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/contact_fixed_sweep_registration.json": "6dd7af5b804ac7de931881aa051414ae23381f7e632b559ef676c47789213506",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/model.py": "f301cc7288e5ca11afadee9c7e1d8cefec9810ca37d633f6c9bf2a02061bdfc5",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/posture_audit.py": "7f3287154b44a7266bf55449f6c68c4988d16c709e0fa5f74a6fefd4b1932f8b",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/simulation.py": "55c9f8fcbe4cb58169f5b0ca3b11d4e594f3a2d3e4f19892ce3f2f406520044a",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/render.py": "19c0aaf3548d1db8f0071d505819c012ef3230b0989809ad95159c88d1ceaa4f",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/control.py": "ab665cec2ea0ba30e1ff1bca7ddbffcf5bb7a6607a3260eb3780adf4aeb0d848",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/slices.py": "7b35e4e5eb81e61943a8104232d28ae9e48d9cf983c04d1919897ecbc5691792",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/chest.py": "be3d4e5128fee2a46ea98207ec1ba72b4b53de1f60a8dc3d2ea29c20c1d6d712",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/calibrate.py": "be9b13252cc97da2cd4630fdab71104a5034f137ef0c40371f9091b5578afc45",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/__init__.py": "cc8963b1f4243693cf67da0a4ba1390a9bc694100f0e9980fdd1b028eae79407",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/fast.py": "0d274eab1a10483736e56f336d093163fc4c5c83fafcd7ff95ba4829cbb8ee28",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/passive.py": "c8768cb2b2de0b29ccdeeb32bba2ceae86c8c582c315551542f626a99c9da1cd",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/mission.py": "7d7c8af85bb608e43831a86117dd0e1788538a610530bca37e13bc49a73659fc",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/posture.py": "d3865c379738851c3bb2c444cc032b341867b1379716c50d0f387ce2cfd6938e",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/cli.py": "159914211464af00b08f58716c9ea122eb0cc2bc703a8eabf5f31f70c9023b7e",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/arm_tracking.py": "c5be92ae5801d60be272f0e977dc75d349dbbec8669061d1dc8b911f9f45df0e",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/contact_transfer.py": "74aedb958a451853a40969a4ff0c4b518dc2fe61ed39bb6d7d0e44cadbfdf309",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/planning.py": "4f98eff0527ec07c5c0c8436a79513463d366ab0f5213157406f23a78a4d1b75",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/cube.py": "25a4d19c6f40196f88b8ec9fac31aad58a9318bd9c78968ed099721a74b18354",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/baseline_integration001/original_trace.npz": "e3dfb3892ff48cd65655fa13543d86e8d5fa631b0ce0e25e47c7ec70793c21d4",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/baseline_integration003/integrated_fast_trace.npz": "6b83307f7455b878b73b63cabd5dd7dc30bfd5eaebe0475fd52b7d2c35eca620",
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/baseline_recorded_servo_prefix001_qualification.json": "0e085fa4aed6e7f8ca2b1181d4b3b58fc78bf8aec84931e17f9721e0a3f5f7ec",
+    "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/baseline_recorded_servo_prefix001/trace.npz": "f836eb451afe9df574fdac6b4374e883b0a42348c1b3ad40587a955571729721",
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/baseline_all_occurrences_mapping_v2.json": "229f7aab94b0aada04711ff94d2b22379541c7fdb910db061b4029b6e4c6739c",
+    "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/baseline_goal_gate_audit001/result.json": "825e46e5efdd702a9026b9674dc73b16798f10348193713d78861f99ff8457e2",
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/baseline_first_transfer_turn001_qualification.json": "d847be232012a4d05cceabaf049914fa95c0bd8b62482aa5ac0b2e060a1f5c20",
+    "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/baseline_first_transfer_turn001/trace.npz": "75125e176018d3260fd5e68ed507644582d65b663335a6780368f6da7025500e",
+    "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/baseline_B_ik_audit001/result.json": "dbea2482d677e1b3398d437b79c99df293a7cecbec8791f25272d919534d4ba2",
+    "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/baseline_B_ik_audit002/result.json": "0f78d5ea2731592525e2137a10094204e2b2ecc97594c039d97636b4d5e3ea6d",
+    "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/baseline_all_occurrences013/trace.npz": "dcef4717763019bbed0ea7f4cda4c35f8f431e08aa2cb663e38024438cbe03c3",
+    "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/baseline_carry_local001/result.json": "2d3ba9deee263548139b2da7dc0de155520e897e16c954da28da3f794377d098",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/build/manifest.json": "1f81e3c990c5ab0626ada242a348aa90d1d5d8f401a564865b0bfc9230236593",
+    "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/baseline_all_occurrences014/trace.npz": "72fd9170c22a6e1536c51ffa30d5cbd2cb27c5582e5acf10d276cfbfb1bb358b",
+    "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/baseline_D_local003/result.json": "437743e27d88aa4cc58e720460b50340358ee9b295c2bdaa0efe2b0d56e1cf1d",
+    "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/baseline_all_occurrences015/trace.npz": "38b3e948f4f9b21a00162ef87352cff4176a6008c64133b060a106ffde071459",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_integration_r33/cartesian.py": "ac719307f3c49e241e6aa504ab133ea1a26428c01a4d7651337e778065ea1605",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_integration_r33/all_occurrences.py": "052f79097c88cedfaf1ac7ecef391adf295548d3137bf73333c6b6ee35cc8226"
+  },
+  "enable_retime": true,
+  "end_tick": 81000,
+  "tracking_position_gain": 0.5,
+  "tracking_velocity_gain": 0.5,
+  "reference_speed_margin": 0.9,
+  "verified_prefix": {
+    "trace": "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/baseline_first_transfer_turn001/trace.npz",
+    "steps": 9811
+  },
+  "control_revision": "Start from r30. While left still supports L interval44, smoothly move cube-world reference toward original by bounded16mm and8deg over1400 reference ticks. Keep finger pressure controller. Zero physical validation.",
+  "verification_correction": "Frozen firstD/F-prime prefix9811 integrated steps must match qualified trace qpos/qvel/ctrl; supersedes older5926/6126 scope notes preserved in authorization_history.",
+  "mandatory_stage_gates": [
+    5,
+    6
+  ],
+  "cumulative_engineering_cap": {
+    "physics_steps": null,
+    "wall_seconds": 7200,
+    "output_bytes": 2147483648,
+    "training_steps": 0,
+    "gpu_bytes": 0
+  },
+  "resource_revision": "User approved deterministic_delivery001 batch and set accelerated full original solve video as minimum goal; after minimum continue non-RL other phases. Batch addition400000physics/3600wall/1GiB, no RL/GPU or new sequence.",
+  "gate_audit": "Original successful recording passes extra proposed100ms pose/twist gate at29/40 endpoints;11 fail including interval7. The extra universal criterion was introduced by integration runner and is removed, not an original physical success/safety criterion. All original milestone results preserved; first registered staged goals and final facelets remain mandatory.",
+  "dynamic_launch_allowed": false,
+  "diagnostic_speed_envelope": {
+    "max_ratio": 1.25,
+    "max_continuous_seconds": 0.005,
+    "original_exceedance_logged": true,
+    "original_native_speed_compliance_reported_separately": true
+  },
+  "created_at": "2026-11-18T02:23:07.667005+00:00",
+  "trace_storage_policy": "Simulation entirely float64; preserve ctrl and initial/final qpos/qvel float64 for physical replay, intermediate saved qpos/qvel float32 to stay within unchanged1GiB cumulative output. Report maximum rounding, never claim intermediate trace bitwise equivalence. Old full-precision evidence unchanged.",
+  "supplemental_dependency_audit": {
+    "path": "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/build/manifest.json",
+    "sha256": "1f81e3c990c5ab0626ada242a348aa90d1d5d8f401a564865b0bfc9230236593",
+    "note": "Previously omitted separate runtime dependency identity. Recorded after run; do not claim prelaunch freeze for this file. File mtime2026-11-11 and physical detent.02/guide.2 match frozen robot.json. Include prelaunch in all subsequent attempts."
+  },
+  "carry_tracking_patch": {
+    "trace": "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/baseline_all_occurrences013/trace.npz",
+    "source_steps": [
+      49611,
+      54241
+    ],
+    "reference_ticks": [
+      57330,
+      61960
+    ],
+    "end_hold_seconds": 0.2,
+    "before_turn_history": "R U F' L2 D B R' U2 F D' D F' U2 R",
+    "scope": "Robot qpos/qvel/ctrl references only; never assign template cube or robot states to actual integration. This segment retains nominal1x to match diagnosed candidate."
+  },
+  "blend_late_incoming": true,
+  "loaded_workspace_y_hard": 0.13,
+  "diagnostic_seed": {
+    "trace": "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/baseline_all_occurrences015/trace.npz",
+    "step": 69751,
+    "reference_tick": 77270,
+    "interval": 44,
+    "support_anchor_step": 69751,
+    "support_anchor_reference": 77270,
+    "history": "R U F' L2 D B R' U2 F D' D F' U2 R B' D'",
+    "completed_moves": [
+      "D",
+      "F'",
+      "U2",
+      "R",
+      "B'",
+      "D'"
+    ],
+    "support_hand": 0
+  },
+  "contact_diagnostic_columns": [
+    "physical_s",
+    "reference_tick",
+    "left_thumb_n",
+    "left_index_n",
+    "right_thumb_n",
+    "right_index_n",
+    "incoming_wrist_m",
+    "incoming_wrist_deg",
+    "left_pressure_request_n",
+    "right_pressure_request_n"
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "a3_model": "models/A3_T2/mjcf/a3_ultra_t2d0.xml",
+  "a3_urdf": "models/A3_T2/urdf/model.urdf",
+  "omnihand_assets": "models/OmniHand_T2_1/assets",
+  "mounts": {
+    "left": {
+      "pos": [
+        0.048,
+        0,
+        0
+      ],
+      "quat": [
+        0.5,
+        -0.5,
+        0.5,
+        -0.5
+      ]
+    },
+    "right": {
+      "pos": [
+        0.048,
+        0,
+        0
+      ],
+      "quat": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "mount_status": "simulation assumption; separate A3 and OmniHand models do not define an assembled adapter",
+  "coupling": "linear URDF mimic from the supplied OmniHand T2_1 xacro",
+  "fixed_base": true,
+  "fixed_waist_head_legs": true,
+  "timestep": 0.001,
+  "cube_center": [
+    0.4,
+    0,
+    1.43
+  ],
+  "initial_cube_quaternion": [
+    0,
+    0,
+    1,
+    0
+  ],
+  "arm_kp": [
+    500,
+    500,
+    350,
+    350,
+    160,
+    120,
+    120
+  ],
+  "arm_kv": [
+    35,
+    35,
+    25,
+    25,
+    12,
+    8,
+    8
+  ],
+  "arm_command_speed": 1.2,
+  "hand_kp": 30.0,
+  "hand_kv": 0.25,
+  "finger_friction": [
+    1.5,
+    0.004,
+    0.002
+  ],
+  "passive_detent": 0.02,
+  "passive_axis_guide": 0.2,
+  "mimic_solref": [
+    0.002,
+    1
+  ],
+  "mimic_solimp": [
+    0.99,
+    0.99,
+    0.001,
+    0.5,
+    2
+  ],
+  "exact_constraint_diagonal": true
+}

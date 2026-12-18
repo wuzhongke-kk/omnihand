@@ -1,0 +1,61 @@
+{
+  "experiment": "signed_01_retiming_fixed_ports",
+  "run": "signed_flip_timing003",
+  "attempt": 1,
+  "arms": {
+    "01+": {
+      "face": "U",
+      "source": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/direct_01_entry_cont100k001/deterministic_entry_100000.npz",
+      "output": "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/signed_flip_timing003/plus",
+      "max_steps": 26000,
+      "history": "R U F' L2 D B R' U2 F D' D"
+    },
+    "01-": {
+      "face": "F",
+      "source": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/direct_01_carry_validate002/carry_end_snapshot.npz",
+      "output": "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/signed_flip_timing003/minus",
+      "max_steps": 26000,
+      "history": "R U F' L2 D B R' U2 F D' D"
+    }
+  },
+  "budget": {
+    "new_training_decisions": 0,
+    "cpu_workers": 2,
+    "gpu_count": 0,
+    "max_physics_steps": 52000
+  },
+  "physical_acceptance": "Same fixed shared rule on both signs, 54-grid and stable hand contacts, unchanged inherited native safety limits. Flip also verifies signed measured target and full regrasp. Each arm restores one actual integration snapshot before its first step.",
+  "identity": {
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_01_05_ports_freeze001_registration.json": "b73bc5f3e16691f3a042c8af85c7b69ae09bdee773500a234651d9f2d5a038ac",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_01_05_ports_r1/probe.py": "4d306904bbf5c277b10e0f00958fc92afdf1a0ed3c35c7d26f10a9ee1e90566f",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/standard_01_05_chain_r1/baseline.py": "09c75092ae8b6a1e940c74530e8197625bd194225b14e2f62ed0997e5c4658f4",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/standard_01_05_chain_r1/registration.json": "4e513942d4c33b129fa5095bfd87b4cc783b2fc8c74c6285df8bb5dfb88f04ad",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/direct_01_carry_validate002/carry_end_snapshot.npz": "f054532ef129d3a459f74b8b03f767cc6946bcfc9681e01e3fe2580655c73182",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/direct_01_entry_cont100k001/deterministic_entry_100000.npz": "70bcc56fa843cb788baaeee39b583106ea4c9c0c81099854fe5ec6993ccec548",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/standard_01_05_rule_baseline001/00_05_entrance.npz": "f7564b3440d138fc8e37a2a1a9895020c517014b51befd46ad1f40bc8f68ad74",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_01_05_ports_r1/probe_closed_reference.py": "67e817a0e615470d6f956ac71f28ac82b3dbd74a37f6c82c0608cf4281e5050a",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/direct_01_entry_r7_cont100k001/skill01_exit_F_snapshot.npz": "6fef442e46b8695110c457ba4d8a70c2e09a7aa9c47a9812024062cd2e1aab83",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/direct_01_entry_r7_cont100k001/skill01_exit_U_snapshot.npz": "ce39aa316fc490f43ed5d208ae6bb899ca476af18084c890f3f548d39be1c448",
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_ports_probe003_registration.json": "e3fe775a9a0e76a21dac9a7f862aae23be0663b99b72079076e3a4f3cdc0e079",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_01_fast_r1/probe.py": "709d34dc30cb58d6cbfe2072ffcf84af211aaf8de047e508aa97b670e2c377ef",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_01_fast_r1/retime.py": "f745a5a1c8e1906638bab25f81192e616e9cf462343c6479a5c0f70ee98fc842",
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_01_05_ports_freeze001_outcome.json": "313dfefc771de35e8d368b1e2cd9663983de6d28a790701ba8a7616c40109596",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_01_fast001_plus/result.json": "6f9ee7772e892f5544cddeca9b6836def27b04fc343bf97e76a15c4f1cdef631",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_01_fast001_minus/result.json": "6f6ab719c3b0d051f06a152212ee6ae0e6aba629d79c7e3035a1818049d539b5",
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_01_fast001_registration.json": "bbd73859d0a749c3f6648216459258b6edbeaa72672d49de8ca2a1f208a7fe10",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_01_fast_r2/probe.py": "709d34dc30cb58d6cbfe2072ffcf84af211aaf8de047e508aa97b670e2c377ef",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_01_fast_r2/retime.py": "1c85362c68c3a5d6178a7dabe4675f6eab5aeb6a817c94aec8f80acbf3f6909d"
+  },
+  "change": "Faster time law only; same saved incoming grasps, centers, target rotations, 3mm/3deg and native safety.",
+  "current_stage_previous_physics_steps": 82982,
+  "reason": "Retime both signs from the frozen actual input. Keep the native geometry, speeds limits, controller rate, grids, and stable exit gate.",
+  "retiming": {
+    "speed_fraction": 0.94,
+    "minimum_scale": 0.2,
+    "hold_scale": 0.36,
+    "arm_settle_s": 0.1,
+    "finger_settle_s": 0.1,
+    "arm_ramp_fraction": 0.16
+  },
+  "previous_reference": "signed_01_fast002"
+}

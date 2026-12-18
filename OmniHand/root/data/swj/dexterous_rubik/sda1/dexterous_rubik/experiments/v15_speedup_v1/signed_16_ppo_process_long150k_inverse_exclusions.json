@@ -1,0 +1,106 @@
+{
+  "excluded": [
+    "01-01-pm",
+    "01-01-mp",
+    "05-05-pm",
+    "05-05-mp"
+  ],
+  "active_scope": [
+    "01-01-mm",
+    "01-01-pp",
+    "01-05-mm",
+    "01-05-mp",
+    "01-05-pm",
+    "01-05-pp",
+    "05-01-mm",
+    "05-01-mp",
+    "05-01-pm",
+    "05-01-pp",
+    "05-05-mm",
+    "05-05-pp"
+  ],
+  "decision_cap_per_remaining_group": 150000,
+  "active_group_target_total": 1800000,
+  "observed": {
+    "01-01-pm": {
+      "phase1": {
+        "unit": "v15-signed16-process-long001-01-01-pm",
+        "MainPID": "0",
+        "ActiveState": "inactive",
+        "decisions": 9375,
+        "ppo_rollouts": 75,
+        "state": "short_complete"
+      },
+      "continuation": {
+        "unit": "v15-signed16-process-long150k-01-01-pm",
+        "MainPID": "1706290",
+        "ActiveState": "active",
+        "decisions": 11648,
+        "ppo_rollouts": 93,
+        "state": "running",
+        "safe_stop_requested": true
+      },
+      "queued": false
+    },
+    "01-01-mp": {
+      "phase1": {
+        "unit": "v15-signed16-process-long001-01-01-mp",
+        "MainPID": "1002021",
+        "ActiveState": "active",
+        "decisions": 2432,
+        "ppo_rollouts": 19,
+        "state": "running",
+        "safe_stop_requested": true
+      },
+      "continuation": {
+        "unit": "v15-signed16-process-long150k-01-01-mp",
+        "MainPID": "0",
+        "ActiveState": "inactive",
+        "decisions": null,
+        "ppo_rollouts": null,
+        "state": null
+      },
+      "queued": true
+    },
+    "05-05-pm": {
+      "phase1": {
+        "unit": "v15-signed16-process-long001-05-05-pm",
+        "MainPID": "0",
+        "ActiveState": "inactive",
+        "decisions": 9375,
+        "ppo_rollouts": 75,
+        "state": "short_complete"
+      },
+      "continuation": {
+        "unit": "v15-signed16-process-long150k-05-05-pm",
+        "MainPID": "1706366",
+        "ActiveState": "active",
+        "decisions": 11392,
+        "ppo_rollouts": 91,
+        "state": "running",
+        "safe_stop_requested": true
+      },
+      "queued": false
+    },
+    "05-05-mp": {
+      "phase1": {
+        "unit": "v15-signed16-process-long001-05-05-mp",
+        "MainPID": "0",
+        "ActiveState": "inactive",
+        "decisions": 9375,
+        "ppo_rollouts": 75,
+        "state": "short_complete"
+      },
+      "continuation": {
+        "unit": "v15-signed16-process-long150k-05-05-mp",
+        "MainPID": "1706357",
+        "ActiveState": "active",
+        "decisions": 11456,
+        "ppo_rollouts": 91,
+        "state": "running",
+        "safe_stop_requested": true
+      },
+      "queued": false
+    }
+  }
+}

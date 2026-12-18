@@ -1,0 +1,56 @@
+{
+  "skill": "01\u00b1 retimed native flip",
+  "scope": "Same F/U input qualification. Reusable retiming, independent of reference face names. Downstream policy compatibility is tested separately.",
+  "parameters": {
+    "speed_fraction": 0.9,
+    "minimum_scale": 0.24,
+    "hold_scale": 0.36,
+    "arm_settle_s": 0.1,
+    "finger_settle_s": 0.1,
+    "arm_ramp_fraction": 0.22
+  },
+  "retiming_source": "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_01_fast_r2/retime.py",
+  "qualified": {
+    "plus": {
+      "result": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_01_fast002_plus/result.json",
+      "source": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_01_fast002_plus/00_01_entrance.npz",
+      "exit": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_01_fast002_plus/01_01_exit.npz",
+      "physics": 9280,
+      "peak_native_speed_ratio": 0.5088369543702929,
+      "peak_robot_penetration_mm": 0.0,
+      "terminal_geometry": {
+        "stage": "regrasp",
+        "position_mm": 0.7108729773427701,
+        "angle_deg": 1.3792102357663143,
+        "step": 9280
+      },
+      "min_exit_pad_n": 1.244066796046766
+    },
+    "minus": {
+      "result": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_01_fast002_minus/result.json",
+      "source": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_01_fast002_minus/00_01_entrance.npz",
+      "exit": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_01_fast002_minus/01_01_exit.npz",
+      "physics": 8000,
+      "peak_native_speed_ratio": 0.5083595020725219,
+      "peak_robot_penetration_mm": 0.0,
+      "terminal_geometry": {
+        "stage": "regrasp",
+        "position_mm": 1.721738931475436,
+        "angle_deg": 1.4018444681845554,
+        "step": 8000
+      },
+      "min_exit_pad_n": 1.6011162062112763
+    }
+  },
+  "identity": {
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_01_fast002_registration.json": "ecbdb1fff48960fa29ab817f424bb0794cff7ecb9201877f4829d7016ce61a9b",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_01_fast_r2/retime.py": "1c85362c68c3a5d6178a7dabe4675f6eab5aeb6a817c94aec8f80acbf3f6909d",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_01_fast_r2/probe.py": "709d34dc30cb58d6cbfe2072ffcf84af211aaf8de047e508aa97b670e2c377ef",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_01_fast002_plus/result.json": "3b2f0685381a6d634e7a3ebd45e06f24ea5a1ba8123e4e2f2b56b196694074dd",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_01_fast002_plus/00_01_entrance.npz": "fca26636cf79186dc8f3ab78a7d0b30e3de3b2955b17dca054a57b5bb8fdcde3",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_01_fast002_plus/01_01_exit.npz": "6ce85b72719c8e8613d14b30a6832c10ac584808230a84aacc9bd1e003055797",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_01_fast002_minus/result.json": "f0315c1a2e8369112e92a11a9f7413db9e596a440e0a256cf9d730acd9ca15ea",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_01_fast002_minus/00_01_entrance.npz": "74034f9894507ee365ab22bfa75691a4fdd244cec12cb7a3b36933babd736b25",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_01_fast002_minus/01_01_exit.npz": "837d149f8318a0f68ed7ce91aa05327339908fc698d26a45674ab97295e19cde"
+  }
+}

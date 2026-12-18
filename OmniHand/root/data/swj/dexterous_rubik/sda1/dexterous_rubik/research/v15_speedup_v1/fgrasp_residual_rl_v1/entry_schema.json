@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "v15 F-grasp residual-RL entry manifest record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "entry_id", "group", "parent_trace", "kind", "disturbance", "seed",
+    "source", "snapshot", "actual", "controller", "rule_screen"
+  ],
+  "properties": {
+    "entry_id": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+$"},
+    "group": {
+      "type": "string",
+      "enum": ["base", "disturbance_smoke", "train", "monitor", "holdout", "extrapolation"]
+    },
+    "parent_entry": {"type": ["string", "null"]},
+    "parent_trace": {"type": "string"},
+    "kind": {
+      "type": ["string", "null"],
+      "enum": [null, "wrist_translation", "wrist_rotation", "left_load", "combined"]
+    },
+    "disturbance": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "required": ["entry_id", "kind", "duration_ms"],
+          "properties": {
+            "entry_id": {"type": "string"},
+            "kind": {"type": "string"},
+            "duration_ms": {"type": "number", "exclusiveMinimum": 0}
+          }
+        }
+      ]
+    },
+    "seed": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "required": ["step", "reference_tick", "interval", "trace"],
+          "properties": {
+            "step": {"type": "integer", "minimum": 0},
+            "reference_tick": {"type": "number", "minimum": 0},
+            "interval": {"type": "integer", "minimum": 0},
+            "trace": {"type": "string"}
+          }
+        }
+      ]
+    },
+    "source": {
+      "type": "object",
+      "required": ["physics_step", "reference_tick", "completed_moves"],
+      "properties": {
+        "physics_step": {"type": "integer", "minimum": 0},
+        "reference_tick": {"type": "number", "minimum": 0},
+        "completed_moves": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "snapshot": {
+      "type": "object",
+      "required": ["path", "sha256", "source_step", "source_physics_time"],
+      "properties": {
+        "path": {"type": "string"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "parent_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "source_step": {"type": "integer", "minimum": 0},
+        "source_physics_time": {"type": "number", "minimum": 0}
+      }
+    },
+    "actual": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "required": [
+            "wrist_local_delta_mm", "wrist_local_velocity_mps",
+            "cube_displacement_mm", "cube_rotation_deg",
+            "cube_linear_velocity_mps", "cube_angular_velocity_radps",
+            "loads_before", "loads_after", "load_order", "requested_mm",
+            "controller_state"
+          ],
+          "properties": {
+            "wrist_local_delta_mm": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+            "wrist_local_velocity_mps": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+            "cube_displacement_mm": {"type": "number", "minimum": 0},
+            "cube_rotation_deg": {"type": "number", "minimum": 0},
+            "cube_linear_velocity_mps": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+            "cube_angular_velocity_radps": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+            "loads_before": {
+              "type": "array", "minItems": 2, "maxItems": 2,
+              "items": {"type": "array", "items": {"type": "number", "minimum": 0}, "minItems": 2, "maxItems": 2}
+            },
+            "loads_after": {
+              "type": "array", "minItems": 2, "maxItems": 2,
+              "items": {"type": "array", "items": {"type": "number", "minimum": 0}, "minItems": 2, "maxItems": 2}
+            },
+            "load_order": {
+              "type": "array", "minItems": 2, "maxItems": 2,
+              "items": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2}
+            },
+            "requested_mm": {"type": "number", "minimum": 0},
+            "load_fraction": {"type": ["number", "null"]},
+            "load_command_offset_max": {"type": ["number", "null"]},
+            "max_arm_command_delta": {"type": "number", "minimum": 0},
+            "controller_state": {
+              "type": "object",
+              "required": ["command_source", "command_sha256", "ctrl_sha256"],
+              "properties": {
+                "command_source": {"type": "string"},
+                "command_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                "ctrl_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                "tip_force_names": {"type": "array", "items": {"type": "string"}}
+              }
+            }
+          }
+        }
+      ]
+    },
+    "controller": {
+      "type": "object",
+      "required": ["command_source", "mode", "steps"],
+      "properties": {
+        "command_source": {"type": "string"},
+        "mode": {"type": "string"},
+        "steps": {"type": "integer", "minimum": 0}
+      }
+    },
+    "rule_screen": {
+      "type": "object",
+      "required": [
+        "status", "passed", "failure_class", "failures", "stages",
+        "window_s", "steps", "within_time_gate", "all_events_passed"
+      ],
+      "properties": {
+        "status": {"type": ["string", "null"]},
+        "passed": {"type": "boolean"},
+        "failure_class": {
+          "type": "string",
+          "enum": [
+            "passed", "timeout", "grasp_failure", "turn_failure", "unload_failure",
+            "event_failure", "runtime_failure", "generation_protection"
+          ]
+        },
+        "failures": {"type": "integer", "minimum": 0},
+        "stages": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+        "window_s": {"type": "number", "minimum": 0},
+        "steps": {"type": "integer", "minimum": 0},
+        "within_time_gate": {"type": "boolean"},
+        "all_events_passed": {"type": "boolean"},
+        "failure": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

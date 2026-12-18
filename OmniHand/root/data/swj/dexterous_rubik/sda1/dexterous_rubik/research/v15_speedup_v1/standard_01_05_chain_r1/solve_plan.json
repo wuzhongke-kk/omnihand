@@ -1,0 +1,27 @@
+{
+  "scramble": "B2 D' R2",
+  "solution": "R2 D B2",
+  "shortest_htm": 3,
+  "shortest_candidates": [
+    "R2 D B2"
+  ],
+  "expanded": [
+    "R'",
+    "R'",
+    "D",
+    "B",
+    "B"
+  ],
+  "final_work_face": "L",
+  "start_facelets": "DDUUUUUUUBBBLRRLRRFFRFFBRRBDDDDDUDDURLLRLLFFFLBBFBBFLL",
+  "steps_facelets": [
+    "DDFUUFUULBRRBRRBLLFFUFFURRUDDRDDBDDBRLLRLLFFFUBBUBBDLL",
+    "DDDUUUUUURRLRRLBBBFFFFFFRRLDDUDDUDDURLLRLLFFFBBBBBBRLL",
+    "DDDUUUUUURRLRRLRRLFFFFFFFFFDDDDDDUUURLLRLLRLLBBBBBBBBB",
+    "LLLUUUUUURRURRURRUFFFFFFFFFDDDDDDRRRDLLDLLDLLBBBBBBBBB",
+    "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB"
+  ],
+  "goal_facelets": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB",
+  "mechanical_initial_source": "six_face_r1_P08_Rprime_002",
+  "half_turn_realization": "R prime twice matches R2"
+}

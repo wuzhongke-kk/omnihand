@@ -1,0 +1,11 @@
+{
+  "name": "low-workspace-side-grasp-development",
+  "duration_limit": 180.0,
+  "arm_path_speed": 1.6,
+  "arm_acceleration": 6.0,
+  "finger_path_speed": 1.4,
+  "natural_ik": false,
+  "operator_phase": 270.0,
+  "grasps": "build/low_h4_L2.json",
+  "arm_command_speed": 1.7
+}

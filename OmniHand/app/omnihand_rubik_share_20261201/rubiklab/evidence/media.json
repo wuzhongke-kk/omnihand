@@ -1,0 +1,15 @@
+{
+  "v15": "01_original_v15.mp4",
+  "018": "02_rule_018.mp4",
+  "ppo": "03_PPO_dual_87.258s.mp4",
+  "flip-turn": "04_flip_to_turn_PPO.mp4",
+  "turn-flip": "05_turn_to_flip_PPO.mp4",
+  "slow-comparison": "06_PPO_step_comparison_0.2x.mp4",
+  "01+": "skill_01_plus.mp4",
+  "01-": "skill_01_minus.mp4",
+  "05+": "skill_05_plus.mp4",
+  "05-": "skill_05_minus.mp4",
+  "solver-short": "04_solver_short_3.mp4",
+  "solver-14": "05_solver_medium_14.mp4",
+  "solver-21": "06_solver_long_21.mp4"
+}

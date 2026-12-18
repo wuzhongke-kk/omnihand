@@ -1,0 +1,62 @@
+    def step(self,action):
+        before=self.potential()
+        reason=None
+        bridge_pass=False
+        old=self.run.steps
+        self.action_cost+=float(np.square(action).mean())
+        self.action_count+=1
+        for _ in range(stride//10):
+            if stopped():reason='stop_requested';break
+            self.phase_target(action)
+            try:self.mission.advance(10)
+            except (RuntimeError,ns['ExperimentStop']) as err:
+                reason=str(err);break
+            self.pads,self.right_contact=self.run.contacts()
+            grid=self.run.cube.decode(self.d)[0]
+            if grid is not None and grid!=self.expected:
+                reason='unintended_grid_change';break
+            dx,dr,e,retreat=self.measures()
+            healthy=min(self.pads[:2])>=.5 and dx<=3. and dr<=3. and self.run.speed_ratio<=.05 and grid==self.expected
+            ready=(not self.right_contact and retreat>=20.) if flip else (min(self.pads[2:])>=.5 and e<=.12)
+            self.stable=self.stable+10 if healthy and ready else 0
+            if self.stable>=100 and self.run.steps-self.last_plan_step>=200:
+                self.last_plan_step=self.run.steps
+                try:
+                    self.last_plan=self.plan()
+                    self.geometry=1.
+                    bridge_pass=True;reason='entry_passed';break
+                except ns['PlanningFailure'] as ex:
+                    self.safe_reason=str(ex)
+                    self.geometry=reward.score_geometry(self.safe_reason)
+        spent=self.run.steps-old
+        self.physical+=spent
+        if reason is None and self.run.steps>=self.horizon:reason='timeout'
+        dx,dr,e,retreat=self.measures()
+        entered_at=self.run.steps
+        obs=self.obs()
+        final_reason=reason
+        tail_error=None
+        tail_start=self.run.steps
+        full=False
+        if bridge_pass and not stopped():
+            try:
+                self.execute_tail()
+                full=True
+            except (RuntimeError,ValueError,ns['PlanningFailure'],ns['ExperimentStop']) as err:
+                tail_error=str(err)
+                final_reason=tail_error
+        tail=self.run.steps-tail_start
+        self.tail_physical+=tail
+        interrupted=stopped() or final_reason=='stop_requested'
+        unsafe=any(key in (final_reason or '') for key in ('native_joint_limit','robot_penetration','workspace','unintended_grid_change'))
+        if self.run.cube.decode(self.d)[0] not in (None,self.expected) and not bridge_pass:
+            unsafe=True
+        term='passed' if full else 'unsafe' if unsafe else 'failed' if reason is not None else None
+        values=reward.terms(before,self.potential(),term,entered_at/self.horizon,self.action_cost/self.action_count)
+        if interrupted:
+            values={name:0. for name in values}
+        return obs,sum(values.values()),reason is not None or interrupted,False,dict(reason=reason,bridge_pass=bridge_pass,
+            full_skill_pass=full,tail_error=tail_error,tail_physics=tail,time_ms=entered_at,physical=spent,
+            position_mm=dx,rotation_deg=dr,wrist_error_rad=e,stable_ms=self.stable,retreat_mm=retreat,
+            plan_error=self.safe_reason,terms=values,terminal_label=None if interrupted else term)
+

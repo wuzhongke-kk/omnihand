@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omnihand-rubik-lab"
+version = "0.1.0"
+description = "OmniHand solver, PPO bridge and reproducibility entry points"
+requires-python = ">=3.10"
+
+[project.scripts]
+rubiklab = "rubiklab.cli:main"
+
+[tool.setuptools]
+packages = ["rubiklab"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+rubiklab = ["configs/*.json", "evidence/*.json", "vendor/**/*"]

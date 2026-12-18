@@ -1,0 +1,99 @@
+"""Independent timing replays from saved, real 05 entry states."""
+import json
+from pathlib import Path
+import sys
+
+import mujoco
+import numpy as np
+from scipy.spatial.transform import Rotation
+
+configuration = json.loads(Path(sys.argv[1]).read_text())
+entry = configuration['entries'][sys.argv[2]]
+root = Path(configuration['output'])
+baseline = Path(configuration['baseline'])
+ns = {'__file__':str(baseline)}
+exec(compile(baseline.read_text().split('\nrun=Baseline()')[0], str(baseline), 'exec'), ns)
+from a3_rubik.cube import move_rotation
+with np.load(entry['snapshot'], allow_pickle=False) as archive:
+    snapshot={k:archive[k] for k in archive.files}
+metadata=json.loads(snapshot['metadata'].item())
+face=metadata['face']
+clockwise=metadata['clockwise']
+token=face if clockwise else face+"'"
+expected=ns['stickers'](metadata['history']+' '+token)
+result=[]
+for seconds in configuration['requested_seconds']:
+    if (root/'stop_requested.json').exists(): break
+    output=root/f"{sys.argv[2]}_{seconds:.2f}"
+    ns['cfg']={**ns['cfg'],'output':str(output),'budget':{'physics_cap':15000}}
+    native=ns['Baseline']()
+    mission=native.mission
+    ns['refresh'](native.m,native.d,snapshot['integration'])
+    native.c.command[:]=snapshot['command']
+    native.target[:]=snapshot['target']
+    for name in ('history','closed','strength','weight','right_face','right_spin','top'):
+        setattr(mission,name,metadata[name])
+    mission.station=snapshot['station'].copy()
+    mission.closed_hand={'l':snapshot['close_l'].copy(),'r':snapshot['close_r'].copy()}
+    native.active_stage='05_timing'
+    mujoco.mj_forward(native.m,native.d)
+    start=native.cube.decode(native.d,tolerance_deg=5.)[0]
+    if start!=ns['stickers'](metadata['history']):
+        raise RuntimeError('Snapshot facelets differ from recorded entry history')
+    native_execute=mission.execute
+    native_expect=mission.expect
+    native_advance=native.advance
+    def advance(n):
+        if (root/'stop_requested.json').exists():raise ns['ExperimentStop']('stop_requested')
+        native_advance(n)
+    mission.ctx.advance=advance
+    def execute(path,moving,seconds_requested=3.,**kw):
+        return native_execute(path,moving,seconds if moving==['r'] and seconds_requested==6. else seconds_requested,**kw)
+    def expect(label,history=None,seconds=1.5):
+        if not metadata['relaxed_exit'] or not label.startswith('layer '):
+            return native_expect(label,history=history,seconds=seconds)
+        deadline=native.d.time+seconds
+        while True:
+            grid,angle=native.cube.decode(native.d,tolerance_deg=5.)
+            if grid==expected:return
+            if native.d.time>=deadline:raise RuntimeError(f'{label}: relative exit check failed at {angle:.3f} deg')
+            mission.hold(.1)
+    mission.execute=execute
+    mission.expect=expect
+    mission.stroke_path=lambda *_args,**_kwargs:snapshot['planned_path']
+    def relative_cubies():
+        root_rot=native.d.xmat[native.cube.root].reshape(3,3)
+        return np.asarray([root_rot.T@native.d.xmat[b].reshape(3,3) for b,_ in native.cube.items])
+    start_rot=relative_cubies()
+    axis, req=move_rotation(token)
+    coords=np.asarray([c for _,c in native.cube.items])
+    active=((start_rot@coords[:,:,None])[:,:,0]@axis) > .5
+    entry_root=native.d.xpos[native.cube.root].copy()
+    error=None
+    try:
+        mission.quarter(face,clockwise)
+        if not metadata['relaxed_exit']: native.stable(expected)
+    except (ns['ExperimentStop'],ns['PlanningFailure'],RuntimeError,ValueError) as exc:
+        error=str(exc)
+    relative=relative_cubies()@start_rot.transpose(0,2,1)
+    target_relative=relative.copy()
+    target_relative[active]=relative[active]@req.T
+    err_by_cube=np.degrees(Rotation.from_matrix(target_relative).magnitude())
+    grid,angle=native.cube.decode(native.d,tolerance_deg=5. if metadata['relaxed_exit'] else 3.)
+    strict=native.cube.decode(native.d)[0]==expected
+    actual_arc=[x['duration'] for x in native.events if x.get('kind')=='motor trajectory']
+    row=dict(requested_seconds=seconds,actual_arc_sec=actual_arc[0] if actual_arc else None,
+             pass_original=error is None and grid==expected,strict_grid=strict,
+             alignment_deg=angle,target_layer_max_error_deg=float(err_by_cube[active].max()),
+             stationary_layers_max_rotation_deg=float(err_by_cube[~active].max()),
+             physics=native.steps,peak_speed_ratio=native.peak_speed,
+             peak_robot_penetration_mm=native.peak_penetration*1000,
+             final_pads_n=native.contacts()[0].tolist(),
+             cube_center_mm=(1000*native.d.xpos[native.cube.root]).tolist(),
+             cube_drift_mm=float(np.linalg.norm(native.d.xpos[native.cube.root]-entry_root)*1000),
+             error=error)
+    result.append(row)
+    tmp=root/f'{sys.argv[2]}.partial.json'
+    tmp.write_text(json.dumps(result,indent=2)+'\n')
+    tmp.replace(root/f'{sys.argv[2]}.json')
+    print(sys.argv[2],row,flush=True)

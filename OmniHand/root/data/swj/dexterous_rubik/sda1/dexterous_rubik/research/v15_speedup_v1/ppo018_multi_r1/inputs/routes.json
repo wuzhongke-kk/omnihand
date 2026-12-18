@@ -1,0 +1,122 @@
+[
+  {
+    "source_interval": 1,
+    "source_step": 1855,
+    "turn_interval": 8,
+    "end_tick": 11835,
+    "baseline_steps": 6546,
+    "expected_before": "DRDRUDRLBRLLRRFBDLFBUFFURULBBUDDFFFFLBUULUDBDBDFLBLURR",
+    "expected_after": "DRDRUDRRBULLBRFBDLUULBFUFFRUUDDDFFFFLBBULLDBRBDFLBLURR",
+    "turn": "F'",
+    "source": "018_turn_01_snapshot.npz",
+    "entry": "entry_08.npz"
+  },
+  {
+    "source_interval": 8,
+    "source_step": 9811,
+    "turn_interval": 15,
+    "end_tick": 21910,
+    "baseline_steps": 5093,
+    "expected_before": "DRDRUDRRBULLBRFBDLUULBFUFFRUUDDDFFFFLBBULLDBRBDFLBLURR",
+    "expected_after": "RRDRURBDDBDFBRFBDLULLBFUFFRUUDDDFFFFUULULLDBRLBBLBLURR",
+    "turn": "U",
+    "source": "018_turn_08_snapshot.npz",
+    "entry": "entry_15.npz"
+  },
+  {
+    "source_interval": 15,
+    "source_step": 16209,
+    "turn_interval": 18,
+    "end_tick": 27520,
+    "baseline_steps": 1904,
+    "expected_before": "RRDRURBDDBDFBRFBDLULLBFUFFRUUDDDFFFFUULULLDBRLBBLBLURR",
+    "expected_after": "BRRDURDRDLBBBRFBDLBDFBFUFFRUUDDDFFFFULLULLDBRUULLBLURR",
+    "turn": "U",
+    "source": "018_turn_15_snapshot.npz",
+    "entry": "entry_18.npz"
+  },
+  {
+    "source_interval": 18,
+    "source_step": 19325,
+    "turn_interval": 25,
+    "end_tick": 42340,
+    "baseline_steps": 7991,
+    "expected_before": "BRRDURDRDLBBBRFBDLBDFBFUFFRUUDDDFFFFULLULLDBRUULLBLURR",
+    "expected_after": "BRFDUUDRRBBLDRBLFBBDDBFFFFFUUUDDLFFUULLULLDBRDULRBLRRR",
+    "turn": "R",
+    "source": "018_turn_18_snapshot.npz",
+    "entry": "entry_25.npz"
+  },
+  {
+    "source_interval": 25,
+    "source_step": 30529,
+    "turn_interval": 33,
+    "end_tick": 57330,
+    "baseline_steps": 9557,
+    "expected_before": "BRFDUUDRRBBLDRBLFBBDDBFFFFFUUUDDLFFUULLULLDBRDULRBLRRR",
+    "expected_after": "DUUDUUDRRBBBDRRLFFBDDBFFFFFUUUDDLBBLFLLFLLUBRLLRUBRDRR",
+    "turn": "B'",
+    "source": "018_turn_25_snapshot.npz",
+    "entry": "entry_33.npz"
+  },
+  {
+    "source_interval": 33,
+    "source_step": 41949,
+    "turn_interval": 40,
+    "end_tick": 73025,
+    "baseline_steps": 8947,
+    "expected_before": "DUUDUUDRRBBBDRRLFFBDDBFFFFFUUUDDLBBLFLLFLLUBRLLRUBRDRR",
+    "expected_after": "DUUDUUDRRBBBDRRDRRBDDBFFLFFULLUDBUDBFLLFLLFFFLLRUBRUBR",
+    "turn": "D'",
+    "source": "018_turn_33_snapshot.npz",
+    "entry": "entry_40.npz"
+  },
+  {
+    "source_interval": 40,
+    "source_step": 52230,
+    "turn_interval": 47,
+    "end_tick": 85400,
+    "baseline_steps": 6692,
+    "expected_before": "DUUDUUDRRBBBDRRDRRBDDBFFLFFULLUDBUDBFLLFLLFFFLLRUBRUBR",
+    "expected_after": "RUURUURRRBBBDRRDRRDDDDFFDFFBLLBDBLDBFFFFLLFLLLLUUBUUBU",
+    "turn": "L",
+    "source": "018_turn_40_snapshot.npz",
+    "entry": "entry_47.npz"
+  },
+  {
+    "source_interval": 50,
+    "source_step": 62966,
+    "turn_interval": 57,
+    "end_tick": 105645,
+    "baseline_steps": 11482,
+    "expected_before": "UUUUUUURRBBBDRRDRRRDDRFFRFFDLLDDBDDBFFFLLFLLFLLLUBBUBB",
+    "expected_after": "UUUUUUFFFUBBRRRRRRRRRFFDFFDDDBDDBDDBFFDLLLLLLLLLUBBUBB",
+    "turn": "F",
+    "source": "018_turn_50_snapshot.npz",
+    "entry": "entry_57.npz"
+  },
+  {
+    "source_interval": 57,
+    "source_step": 75971,
+    "turn_interval": 65,
+    "end_tick": 121625,
+    "baseline_steps": 10179,
+    "expected_before": "UUUUUUFFFUBBRRRRRRRRRFFDFFDDDBDDBDDBFFDLLLLLLLLLUBBUBB",
+    "expected_after": "UUFUUFUUFRRRRRRRRRFFDFFDFFDDDBDDBDDBLLLLLLLLLUBBUBBUBB",
+    "turn": "U'",
+    "source": "018_turn_57_snapshot.npz",
+    "entry": "entry_65.npz"
+  },
+  {
+    "source_interval": 65,
+    "source_step": 88102,
+    "turn_interval": 72,
+    "end_tick": 136610,
+    "baseline_steps": 8717,
+    "expected_before": "UUFUUFUUFRRRRRRRRRFFDFFDFFDDDBDDBDDBLLLLLLLLLUBBUBBUBB",
+    "expected_after": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB",
+    "turn": "R'",
+    "source": "018_turn_65_snapshot.npz",
+    "entry": "entry_72.npz"
+  }
+]

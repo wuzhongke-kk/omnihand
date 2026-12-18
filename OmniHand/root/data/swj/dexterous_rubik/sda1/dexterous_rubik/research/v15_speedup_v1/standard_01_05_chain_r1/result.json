@@ -1,0 +1,896 @@
+{
+  "status": "stopped_for_diagnosis",
+  "pid": 37806,
+  "training_steps": 0,
+  "prior": {
+    "physics_steps": 218179,
+    "wall_seconds": 2398.4863254960146,
+    "output_bytes": 59620
+  },
+  "new_physics_steps": 19313,
+  "scope": "all20 regrasp/all20 release intervals",
+  "state_resets_after_time0": 0,
+  "diagnostic_seeded": false,
+  "safety_limits_changed": false,
+  "native_speed_compliant": true,
+  "controller_debug": [
+    {
+      "actual_target_angle_error_deg": 0.6357384662644714,
+      "actual_target_position_error_m": 0.0025334896934411737,
+      "mode": "support",
+      "requested_joint_offset_absmax": 0.35879309894287953,
+      "side": "l"
+    }
+  ],
+  "snapshot_restore": {
+    "path": "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/p08_original_control001/p08_snapshot.npz",
+    "source_step": 75971,
+    "source_physics_time": 75.9709999999987
+  },
+  "reference_tracking_warning_seconds": 7.132000000000716,
+  "reference_position_error_peak_m": 0.05437918089757709,
+  "reference_angle_error_peak_deg": 39.96827129718678,
+  "F_release_fit_trials": [
+    {
+      "requested_m": 0.014,
+      "fit_error_m": 1.755442813815312e-05,
+      "gap_increase_m": 0.013984760499692224
+    }
+  ],
+  "cartesian_joint_limit_seconds": 19.31300000000062,
+  "cartesian_joint_delta_absmax": 0.5,
+  "native_speed_excess_joint_seconds": {},
+  "native_speed_excess_streak_peak_s": 0.0,
+  "new_wall_seconds": 181.07822803399904,
+  "reference_tick": 136610.0,
+  "physical_s": 95.28400000009091,
+  "completed_moves": [
+    "D",
+    "F'",
+    "U2",
+    "R",
+    "B'",
+    "D'",
+    "L2",
+    "F",
+    "R'"
+  ],
+  "interval": 72,
+  "pending_settle": false,
+  "F_release_residual_retreat": {
+    "start_s": 0.592,
+    "distance_m": 0.01
+  },
+  "planned_release_endpoints": {
+    "58": {
+      "angle_error_deg": 0.7534427759347198,
+      "stable_s": 0.10000000000000007,
+      "tip_loads_n": [
+        [
+          4.49211055422651,
+          4.257484963789337
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "61": {
+      "angle_error_deg": 0.7071823655781189,
+      "stable_s": 0.10000000000000007,
+      "tip_loads_n": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          4.193463295182905,
+          4.816275867701651
+        ]
+      ]
+    },
+    "66": {
+      "angle_error_deg": 0.9842640500932188,
+      "stable_s": 0.10000000000000007,
+      "tip_loads_n": [
+        [
+          4.84596042833323,
+          4.561237460710869
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "70": {
+      "angle_error_deg": 0.5573646652578575,
+      "stable_s": 0.10000000000000007,
+      "tip_loads_n": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          4.441624899339862,
+          4.321097135481148
+        ]
+      ]
+    }
+  },
+  "U_carry_path_screen": [
+    {
+      "yaw_deg": 0,
+      "bow_m": 0.055,
+      "delay": 0.4,
+      "lift_m": -0.085,
+      "extra_clearance_m": 0.035,
+      "rejected": "unloaded hand in cube carry path: R_index_dip, 1.27 mm"
+    },
+    {
+      "yaw_deg": 0,
+      "bow_m": 0.075,
+      "delay": 0.46,
+      "lift_m": -0.08,
+      "extra_clearance_m": 0.035,
+      "planned_s": 1.9227934644189402,
+      "receive_preview_s": 0.0,
+      "stroke_preview_s": 0.0,
+      "score_s": 1.9227934644189402
+    },
+    {
+      "yaw_deg": 10,
+      "bow_m": 0.055,
+      "delay": 0.42,
+      "lift_m": -0.075,
+      "extra_clearance_m": 0.025,
+      "rejected": "unloaded hand in cube carry path: R_index_dip, 2.46 mm"
+    },
+    {
+      "yaw_deg": -10,
+      "bow_m": 0.055,
+      "delay": 0.42,
+      "lift_m": -0.075,
+      "extra_clearance_m": 0.035,
+      "rejected": "unloaded hand in cube carry path: R_index_dip, 2.66 mm"
+    },
+    {
+      "yaw_deg": 20,
+      "bow_m": 0.065,
+      "delay": 0.45,
+      "lift_m": -0.065,
+      "extra_clearance_m": 0.035,
+      "rejected": "unloaded hand in cube carry path: R_index_dip, 2.91 mm"
+    },
+    {
+      "yaw_deg": 15,
+      "bow_m": 0.07,
+      "delay": 0.47,
+      "lift_m": 0,
+      "extra_clearance_m": 0.04,
+      "rejected": "unloaded hand in cube carry path: R_index_dip, -0.39 mm"
+    },
+    {
+      "yaw_deg": 0,
+      "bow_m": 0.055,
+      "delay": 0.56,
+      "lift_m": -0.085,
+      "extra_clearance_m": 0.04,
+      "rejected": "unloaded hand in cube carry path: R_index_dip, 1.27 mm"
+    },
+    {
+      "yaw_deg": 0,
+      "bow_m": 0.045,
+      "delay": 0.32,
+      "lift_m": -0.07,
+      "extra_clearance_m": 0.05,
+      "rejected": "unloaded hand in cube carry path: R_index_dip, 1.90 mm"
+    }
+  ],
+  "U_selected_carry": {
+    "yaw_deg": 0,
+    "bow_m": 0.075,
+    "delay": 0.46,
+    "lift_m": -0.08,
+    "extra_clearance_m": 0.035
+  },
+  "retreat_activation": {
+    "59": {
+      "actual_s": 0.379,
+      "fixed_s": 0.85,
+      "early_geometry_verified": true,
+      "early_plan_rejected": false
+    },
+    "67": {
+      "actual_s": 0.379,
+      "fixed_s": 0.85,
+      "early_geometry_verified": true,
+      "early_plan_rejected": false
+    },
+    "71": {
+      "actual_s": 0.6990000000000001,
+      "fixed_s": 0.85,
+      "early_geometry_verified": true,
+      "early_plan_rejected": false
+    }
+  },
+  "overlap_carry_plan": {
+    "nodes": 41,
+    "planned_s": 1.5241328357020643,
+    "head_start_s": 0.85,
+    "pregrasp_clearance_m": 0.035
+  },
+  "carry_endpoints": {
+    "59": {
+      "angle_error_deg": 0.8172320444167964,
+      "stable_s": 0.10000000000000007,
+      "tip_loads_n": [
+        [
+          5.904596328022129,
+          5.382300923042789
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "62": {
+      "angle_error_deg": 0.8011648333435801,
+      "stable_s": 0.10000000000000007,
+      "tip_loads_n": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          4.2749509175298375,
+          4.909351582740704
+        ]
+      ]
+    },
+    "67": {
+      "angle_error_deg": 0.8154827106130471,
+      "stable_s": 0.10000000000000007,
+      "tip_loads_n": [
+        [
+          6.170105171874961,
+          6.051730870648278
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ]
+    }
+  },
+  "overlap_receive_plan": {
+    "approach_s": 0.38365624760531714,
+    "close_s": 0.5,
+    "nodes": 97,
+    "wrist_travel_m": 0.06051629812695176
+  },
+  "next_layer_two_hand_contact_ready": true,
+  "overlap_receive_endpoint": {
+    "angle_error_deg": 0.5452670792176009,
+    "stable_s": 0.10400000000000008,
+    "tip_loads_n": [
+      [
+        2.4323599348764082,
+        2.551459480572108
+      ],
+      [
+        6.096416276812622,
+        6.420040575310864
+      ]
+    ],
+    "pose": {
+      "position_m": 0.0011791880401743526,
+      "angle_deg": 0.46809368916346183,
+      "linear_mps": 0.0008655950112424861,
+      "angular_radps": 0.006728878072901463
+    }
+  },
+  "parking_timing": {
+    "62": {
+      "duration_s": 0.347044445142714,
+      "nodes": 31
+    }
+  },
+  "U_left_carry_path_screen": [
+    {
+      "yaw_deg": 15,
+      "bow_m": 0.05,
+      "delay": 0.4,
+      "lift_m": 0.085,
+      "extra_clearance_m": 0.05,
+      "planned_s": 2.1199327936511647,
+      "receive_preview_s": 0.0,
+      "stroke_preview_s": 0.0,
+      "score_s": 2.1199327936511647
+    }
+  ],
+  "U_left_selected_carry": {
+    "yaw_deg": 15,
+    "bow_m": 0.05,
+    "delay": 0.4,
+    "lift_m": 0.085,
+    "extra_clearance_m": 0.05
+  },
+  "U_left_pregrasp_carry_endpoint": {
+    "angle_error_deg": 2.2787267450968827,
+    "stable_s": 0.10000000000000007,
+    "tip_loads_n": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        5.876924298337757,
+        5.694091026208332
+      ]
+    ],
+    "physical_s": 83.35800000003397
+  },
+  "U_left_feedback": {
+    "position_error_mm": 1.265781182623565,
+    "correction_rad": 0.005728356711571445
+  },
+  "intermediate_park_completed": {
+    "step": 10177,
+    "facelets": "UUUUUUFFFUBBRRRRRRRRRFFDFFDDDBDDBDDBFFDLLLLLLLLLUBBUBB",
+    "release_interval": 66
+  },
+  "fast_branch_start": {
+    "physics_step": 10997,
+    "facelets": "UUUUUUFFFUBBRRRRRRRRRFFDFFDDDBDDBDDBFFDLLLLLLLLLUBBUBB"
+  },
+  "R_tail_carry_path_screen": [
+    {
+      "yaw_deg": 0,
+      "bow_m": 0.045,
+      "delay": 0.32,
+      "lift_m": 0.06,
+      "extra_clearance_m": 0.015,
+      "planned_s": 1.150377170122745,
+      "receive_preview_s": 0.0,
+      "stroke_preview_s": 0.0,
+      "score_s": 1.150377170122745
+    }
+  ],
+  "R_tail_selected_carry": {
+    "yaw_deg": 0,
+    "bow_m": 0.045,
+    "delay": 0.32,
+    "lift_m": 0.06,
+    "extra_clearance_m": 0.015
+  },
+  "R_tail_left_carry_path_screen": [
+    {
+      "yaw_deg": 0,
+      "bow_m": 0.045,
+      "delay": 0.35,
+      "lift_m": 0,
+      "extra_clearance_m": 0.025,
+      "planned_s": 1.5241328357020643,
+      "receive_preview_s": 0.0,
+      "stroke_preview_s": 0.0,
+      "score_s": 1.5241328357020643
+    }
+  ],
+  "R_tail_left_selected_carry": {
+    "yaw_deg": 0,
+    "bow_m": 0.045,
+    "delay": 0.35,
+    "lift_m": 0,
+    "extra_clearance_m": 0.025
+  },
+  "R_tail_left_pregrasp_carry_endpoint": {
+    "angle_error_deg": 0.5616788338142966,
+    "stable_s": 0.10000000000000007,
+    "tip_loads_n": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        5.941017615323565,
+        6.091221684918331
+      ]
+    ],
+    "physical_s": 92.80000000007905
+  },
+  "planned_strokes": {
+    "72": {
+      "nodes": 97,
+      "duration_s": 1.0696367933551618,
+      "clearance_m": 0.0
+    }
+  },
+  "planned_turn_endpoints": {
+    "72": {
+      "angle_error_deg": 0.9434758457708193,
+      "stable_s": 0.10000000000000007,
+      "tip_loads_n": [
+        [
+          3.0680566562853446,
+          2.678879900452153
+        ],
+        [
+          3.725899826488173,
+          3.325986734635604
+        ]
+      ]
+    }
+  },
+  "zero_retime_equivalence": null,
+  "failure": null,
+  "final_state": "UUUUUUFFLBRRBRRURRRRUFFUFFFDDRDDDDDDFFDLLLLLLBLLBBBBBB",
+  "physical_full_solve": false,
+  "boundaries": [
+    {
+      "interval": 58,
+      "reference_tick": 106055,
+      "physics_step": 820,
+      "physical_s": 76.79100000000261,
+      "extra_settle_s": 0.0,
+      "stable_s": 0.0,
+      "diagnostic": {
+        "position_m": 0.014218935914347045,
+        "angle_deg": 6.1034608532641705,
+        "linear_mps": 9.555469343750899e-05,
+        "angular_radps": 0.0009480897261188487
+      },
+      "contact_force_n": [
+        8.749595518015846,
+        0.0
+      ],
+      "accelerated_segments": [
+        {
+          "name": "handover",
+          "start": 105645,
+          "end": 106055,
+          "multiplier": 2.6
+        }
+      ]
+    },
+    {
+      "interval": 59,
+      "reference_tick": 108415,
+      "physics_step": 3221,
+      "physical_s": 79.19200000001408,
+      "extra_settle_s": 0.0,
+      "stable_s": 0.0,
+      "diagnostic": null,
+      "contact_force_n": [
+        11.286897251064918,
+        0.0
+      ],
+      "accelerated_segments": []
+    },
+    {
+      "interval": 60,
+      "reference_tick": 111600,
+      "physics_step": 3900,
+      "physical_s": 79.87100000001732,
+      "extra_settle_s": 0.0,
+      "stable_s": 0.23700000000000018,
+      "diagnostic": {
+        "position_m": 0.0009229769887165167,
+        "angle_deg": 0.201020235469897,
+        "linear_mps": 0.005375431903084756,
+        "angular_radps": 0.05001452570309971
+      },
+      "contact_force_n": [
+        11.645708797905861,
+        5.019597972984203
+      ],
+      "accelerated_segments": [
+        {
+          "name": "approach",
+          "start": 108415,
+          "end": 110510,
+          "multiplier": 3.2
+        },
+        {
+          "name": "grasp",
+          "start": 110510,
+          "end": 111600,
+          "multiplier": 2.8
+        }
+      ]
+    },
+    {
+      "interval": 61,
+      "reference_tick": 112010,
+      "physics_step": 4720,
+      "physical_s": 80.69100000002123,
+      "extra_settle_s": 0.0,
+      "stable_s": 0.0,
+      "diagnostic": {
+        "position_m": 0.012789561811687826,
+        "angle_deg": 4.562936774864117,
+        "linear_mps": 0.0007228586705535795,
+        "angular_radps": 0.002213307737768502
+      },
+      "contact_force_n": [
+        0.0,
+        9.009739162884557
+      ],
+      "accelerated_segments": [
+        {
+          "name": "handover",
+          "start": 111600,
+          "end": 112010,
+          "multiplier": 2.6
+        }
+      ]
+    },
+    {
+      "interval": 62,
+      "reference_tick": 113360,
+      "physics_step": 5168,
+      "physical_s": 81.13900000002337,
+      "extra_settle_s": 0.0,
+      "stable_s": 0.0,
+      "diagnostic": null,
+      "contact_force_n": [
+        0.0,
+        9.18430250027054
+      ],
+      "accelerated_segments": []
+    },
+    {
+      "interval": 63,
+      "reference_tick": 117265,
+      "physics_step": 8917,
+      "physical_s": 84.88800000004127,
+      "extra_settle_s": 0.0,
+      "stable_s": 0.09900000000000007,
+      "diagnostic": {
+        "position_m": 0.0024143428657933236,
+        "angle_deg": 0.8059287380825538,
+        "linear_mps": 0.0004056162950464112,
+        "angular_radps": 0.0029125113645122078
+      },
+      "contact_force_n": [
+        5.495477844646239,
+        11.592084196500776
+      ],
+      "accelerated_segments": [
+        {
+          "name": "approach",
+          "start": 113360,
+          "end": 117060,
+          "multiplier": 3.2
+        },
+        {
+          "name": "grasp",
+          "start": 117060,
+          "end": 117265,
+          "multiplier": 2.8
+        }
+      ]
+    },
+    {
+      "interval": 64,
+      "reference_tick": 118525,
+      "physics_step": 10177,
+      "physical_s": 86.14800000004729,
+      "extra_settle_s": 0.0,
+      "stable_s": 0.0,
+      "diagnostic": null,
+      "contact_force_n": [
+        5.268608151699073,
+        11.631048802071287
+      ],
+      "accelerated_segments": []
+    },
+    {
+      "interval": 66,
+      "reference_tick": 122035,
+      "physics_step": 10997,
+      "physical_s": 86.9680000000512,
+      "extra_settle_s": 0.0,
+      "stable_s": 0.0,
+      "diagnostic": {
+        "position_m": 0.018525541378277045,
+        "angle_deg": 8.37857302604325,
+        "linear_mps": 0.0004644364732353159,
+        "angular_radps": 0.003487343342878755
+      },
+      "contact_force_n": [
+        9.4071978890441,
+        0.0
+      ],
+      "accelerated_segments": [
+        {
+          "name": "handover",
+          "start": 121625,
+          "end": 122035,
+          "multiplier": 2.6
+        }
+      ]
+    },
+    {
+      "interval": 67,
+      "reference_tick": 126255,
+      "physics_step": 12626,
+      "physical_s": 88.59700000005898,
+      "extra_settle_s": 0.0,
+      "stable_s": 0.0,
+      "diagnostic": null,
+      "contact_force_n": [
+        12.22183604252324,
+        0.0
+      ],
+      "accelerated_segments": []
+    },
+    {
+      "interval": 68,
+      "reference_tick": 126725,
+      "physics_step": 13096,
+      "physical_s": 89.06700000006123,
+      "extra_settle_s": 0.0,
+      "stable_s": 0.0,
+      "diagnostic": null,
+      "contact_force_n": [
+        12.335192660109337,
+        0.0
+      ],
+      "accelerated_segments": []
+    },
+    {
+      "interval": 69,
+      "reference_tick": 130415,
+      "physics_step": 13686,
+      "physical_s": 89.65700000006404,
+      "extra_settle_s": 0.0,
+      "stable_s": 0.22900000000000018,
+      "diagnostic": {
+        "position_m": 0.0009976841574236006,
+        "angle_deg": 0.015357470869361473,
+        "linear_mps": 0.0005783856402988246,
+        "angular_radps": 0.014363252937916864
+      },
+      "contact_force_n": [
+        12.7709394294979,
+        5.365792825019942
+      ],
+      "accelerated_segments": [
+        {
+          "name": "approach",
+          "start": 126725,
+          "end": 129870,
+          "multiplier": 3.2
+        },
+        {
+          "name": "grasp",
+          "start": 129870,
+          "end": 130415,
+          "multiplier": 2.8
+        }
+      ]
+    },
+    {
+      "interval": 70,
+      "reference_tick": 130825,
+      "physics_step": 14506,
+      "physical_s": 90.47700000006796,
+      "extra_settle_s": 0.0,
+      "stable_s": 0.0,
+      "diagnostic": {
+        "position_m": 0.004806696756736423,
+        "angle_deg": 1.3652164985596489,
+        "linear_mps": 0.00011858780284012539,
+        "angular_radps": 0.0010834170463064987
+      },
+      "contact_force_n": [
+        0.0,
+        8.76272203482101
+      ],
+      "accelerated_segments": [
+        {
+          "name": "handover",
+          "start": 130415,
+          "end": 130825,
+          "multiplier": 2.6
+        }
+      ]
+    },
+    {
+      "interval": 71,
+      "reference_tick": 135060,
+      "physics_step": 18064,
+      "physical_s": 94.03500000008495,
+      "extra_settle_s": 0.0,
+      "stable_s": 0.4110000000000003,
+      "diagnostic": {
+        "position_m": 0.0011791880401743526,
+        "angle_deg": 0.46809368916346183,
+        "linear_mps": 0.0008655950112424861,
+        "angular_radps": 0.006728878072901463
+      },
+      "contact_force_n": [
+        4.983819415448516,
+        12.516456852123486
+      ],
+      "accelerated_segments": [
+        {
+          "name": "approach",
+          "start": 130825,
+          "end": 131300,
+          "multiplier": 3.2
+        },
+        {
+          "name": "grasp",
+          "start": 131300,
+          "end": 135060,
+          "multiplier": 2.8
+        }
+      ]
+    },
+    {
+      "interval": 72,
+      "reference_tick": 136610,
+      "physics_step": 19313,
+      "physical_s": 95.28400000009091,
+      "extra_settle_s": 0.0,
+      "stable_s": 0.0,
+      "diagnostic": null,
+      "contact_force_n": [
+        5.746936556737498,
+        7.051886561123776
+      ],
+      "accelerated_segments": []
+    }
+  ],
+  "original_events": [
+    {
+      "t": 76.79100000000261,
+      "kind": "state preserved during release",
+      "expected": "UUUUUUFFFUBBRRRRRRRRRFFDFFDDDBDDBDDBFFDLLLLLLLLLUBBUBB",
+      "actual": "UUUUUUFFFUBBRRRRRRRRRFFDFFDDDBDDBDDBFFDLLLLLLLLLUBBUBB",
+      "angle_error_deg": 0.7534427759347198,
+      "passed": true
+    },
+    {
+      "t": 79.19200000001408,
+      "kind": "inclined handover carry",
+      "expected": "UUUUUUFFFUBBRRRRRRRRRFFDFFDDDBDDBDDBFFDLLLLLLLLLUBBUBB",
+      "actual": "UUUUUUFFFUBBRRRRRRRRRFFDFFDDDBDDBDDBFFDLLLLLLLLLUBBUBB",
+      "angle_error_deg": 0.8172320444167964,
+      "passed": true
+    },
+    {
+      "t": 79.87100000001732,
+      "kind": "regrasp",
+      "expected": "UUUUUUFFFUBBRRRRRRRRRFFDFFDDDBDDBDDBFFDLLLLLLLLLUBBUBB",
+      "actual": "UUUUUUFFFUBBRRRRRRRRRFFDFFDDDBDDBDDBFFDLLLLLLLLLUBBUBB",
+      "angle_error_deg": 0.8568484294727999,
+      "passed": true
+    },
+    {
+      "t": 80.69100000002123,
+      "kind": "state preserved during release",
+      "expected": "UUUUUUFFFUBBRRRRRRRRRFFDFFDDDBDDBDDBFFDLLLLLLLLLUBBUBB",
+      "actual": "UUUUUUFFFUBBRRRRRRRRRFFDFFDDDBDDBDDBFFDLLLLLLLLLUBBUBB",
+      "angle_error_deg": 0.7071823655781189,
+      "passed": true
+    },
+    {
+      "t": 81.13900000002337,
+      "kind": "state preserved during arm parking",
+      "expected": "UUUUUUFFFUBBRRRRRRRRRFFDFFDDDBDDBDDBFFDLLLLLLLLLUBBUBB",
+      "actual": "UUUUUUFFFUBBRRRRRRRRRFFDFFDDDBDDBDDBFFDLLLLLLLLLUBBUBB",
+      "angle_error_deg": 0.8011648333435801,
+      "passed": true
+    },
+    {
+      "t": 84.88800000004127,
+      "kind": "regrasp",
+      "expected": "UUUUUUFFFUBBRRRRRRRRRFFDFFDDDBDDBDDBFFDLLLLLLLLLUBBUBB",
+      "actual": "UUUUUUFFFUBBRRRRRRRRRFFDFFDDDBDDBDDBFFDLLLLLLLLLUBBUBB",
+      "angle_error_deg": 2.602739462552549,
+      "passed": true
+    },
+    {
+      "t": 86.14800000004729,
+      "kind": "state preserved during wrist positioning",
+      "expected": "UUUUUUFFFUBBRRRRRRRRRFFDFFDDDBDDBDDBFFDLLLLLLLLLUBBUBB",
+      "actual": "UUUUUUFFFUBBRRRRRRRRRFFDFFDDDBDDBDDBFFDLLLLLLLLLUBBUBB",
+      "angle_error_deg": 2.58945589335282,
+      "passed": true
+    },
+    {
+      "t": 86.9680000000512,
+      "kind": "state preserved during release",
+      "expected": "UUUUUUFFFUBBRRRRRRRRRFFDFFDDDBDDBDDBFFDLLLLLLLLLUBBUBB",
+      "actual": "UUUUUUFFFUBBRRRRRRRRRFFDFFDDDBDDBDDBFFDLLLLLLLLLUBBUBB",
+      "angle_error_deg": 0.9842640500932188,
+      "passed": true
+    },
+    {
+      "t": 88.59700000005898,
+      "kind": "whole-cube carry",
+      "expected": "UUUUUUFFFUBBRRRRRRRRRFFDFFDDDBDDBDDBFFDLLLLLLLLLUBBUBB",
+      "actual": "UUUUUUFFFUBBRRRRRRRRRFFDFFDDDBDDBDDBFFDLLLLLLLLLUBBUBB",
+      "angle_error_deg": 0.8154827106130471,
+      "passed": true
+    },
+    {
+      "t": 89.06700000006123,
+      "kind": "feedback-corrected whole-cube carry",
+      "expected": "UUUUUUFFFUBBRRRRRRRRRFFDFFDDDBDDBDDBFFDLLLLLLLLLUBBUBB",
+      "actual": "UUUUUUFFFUBBRRRRRRRRRFFDFFDDDBDDBDDBFFDLLLLLLLLLUBBUBB",
+      "angle_error_deg": 0.8291760069270193,
+      "passed": true
+    },
+    {
+      "t": 89.65700000006404,
+      "kind": "regrasp",
+      "expected": "UUUUUUFFFUBBRRRRRRRRRFFDFFDDDBDDBDDBFFDLLLLLLLLLUBBUBB",
+      "actual": "UUUUUUFFFUBBRRRRRRRRRFFDFFDDDBDDBDDBFFDLLLLLLLLLUBBUBB",
+      "angle_error_deg": 0.8083889186940096,
+      "passed": true
+    },
+    {
+      "t": 90.47700000006796,
+      "kind": "state preserved during release",
+      "expected": "UUUUUUFFFUBBRRRRRRRRRFFDFFDDDBDDBDDBFFDLLLLLLLLLUBBUBB",
+      "actual": "UUUUUUFFFUBBRRRRRRRRRFFDFFDDDBDDBDDBFFDLLLLLLLLLUBBUBB",
+      "angle_error_deg": 0.5573646652578575,
+      "passed": true
+    },
+    {
+      "t": 94.03500000008495,
+      "kind": "regrasp",
+      "expected": "UUUUUUFFFUBBRRRRRRRRRFFDFFDDDBDDBDDBFFDLLLLLLLLLUBBUBB",
+      "actual": "UUUUUUFFFUBBRRRRRRRRRFFDFFDDDBDDBDDBFFDLLLLLLLLLUBBUBB",
+      "angle_error_deg": 0.5452670792176009,
+      "passed": true
+    },
+    {
+      "t": 95.28400000009091,
+      "kind": "layer R'",
+      "expected": "UUUUUUFFLBRRBRRURRRRUFFUFFFDDRDDDDDDFFDLLLLLLBLLBBBBBB",
+      "actual": "UUUUUUFFLBRRBRRURRRRUFFUFFFDDRDDDDDDFFDLLLLLLBLLBBBBBB",
+      "angle_error_deg": 0.9434758457708193,
+      "passed": true
+    }
+  ],
+  "original_event_failures": 0,
+  "native_speed_peak": 0.9070035095908828,
+  "robot_penetration_peak_m": 0.00030602714590204625,
+  "strict_acceptance": "not claimed before independent replay and layer audit",
+  "final_diagnostic": null,
+  "final_pinch_contacts_n": [
+    [
+      3.0680566562853446,
+      2.678879900452153
+    ],
+    [
+      3.725899826488173,
+      3.325986734635604
+    ]
+  ],
+  "saved_seconds": null,
+  "trace_state_precision": "summary and exact branch snapshot",
+  "trace_max_abs_rounding": {
+    "qpos": 2.3839188312280157e-07,
+    "qvel": 2.382581083537616e-07
+  },
+  "skill_contract": {
+    "ready_step": 18064,
+    "turn_end_step": 19313,
+    "entry": "turn_entry_snapshot.npz",
+    "plan": "turn_plan.npz",
+    "executed": "turn_executed_trace.npz",
+    "exit": "turn_exit_snapshot.npz"
+  },
+  "end_state_digest": "d0b1adb1fc778151ec67497ad1ada5f554e28b4fae69e6b9824149c45c79555f",
+  "output_bytes": 3589410,
+  "cumulative_physics_steps": 237492,
+  "cumulative_wall_seconds": 2579.5645535300137
+}

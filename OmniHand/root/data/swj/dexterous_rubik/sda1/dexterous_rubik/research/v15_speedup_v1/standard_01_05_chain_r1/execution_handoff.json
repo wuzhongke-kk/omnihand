@@ -1,0 +1,46 @@
+{
+  "goal": "05-05-01-05-01-05-05-01",
+  "status": "quota_paused",
+  "fixed_pose": "R prime measured live-ready snapshot",
+  "primary_attempt": "standard_01_05_rule_baseline001",
+  "primary_prelude": "R2 solved two quarters and release reached 01 entrance",
+  "first_block": "R-D native carry geometry; strict workspace repaired the carry but left release could not retreat after D receive",
+  "per_attempt_closed_physical": {
+    "standard_01_05_rule_baseline001": 55980,
+    "standard_05_01_transfer001": 6000,
+    "standard_01_R_to_D_physical001": 12099,
+    "standard_01_R_to_D_physical002": 53880,
+    "standard_01_05_rule_fallback001": 56020,
+    "standard_01_R_to_D_physical003": 80380,
+    "standard_01_to_05_D_rule001": 0,
+    "standard_01_to_05_D_rule002": 6384
+  },
+  "closed_physical": 270743,
+  "new_training_decisions": 0,
+  "contract_main_ppo_budget": 308192,
+  "active_unit": "v15-standard-01-to-05-d-rule002",
+  "active_run": "standard_01_to_05_D_rule002",
+  "active_scramble": "D2 B R2",
+  "active_shortest": "R2 B prime D2",
+  "active_registration": "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/standard_01_geometry_r1/D_regrasp_registration.json",
+  "transfer": "Frozen 78k on archived R,D,B outlets: 0/3 complete; D carries hit clearance, R and B pose errors. No fresh 05-01 retrain authorized.",
+  "next_dependency": "Check actual D regrasp and D turn outcome; if passed, integrate exact native rule changes into one new continuous baseline. Keep PPO budget 0 used and do not restart old jobs.",
+  "latest": "Original R2-D/B2/Fallback R2-Bprime/D2 pattern not fully verified. R-to-D live carry plus regrasp qualified under workspace and 18mm upward left escape. Current D bridge 0deg had no stroke; 7/8 alternative spins pass endpoint/arc static, dynamic right regrasp ongoing. B backup 36-node geometry only.",
+  "quota_paused": true,
+  "quota_used_percent": 96,
+  "quota_resets_at": 1795814245,
+  "observed_unit": {
+    "MainPID": "4028642",
+    "Result": "success",
+    "ActiveState": "active"
+  },
+  "safe_stop_requested": true,
+  "latest_terminal_evidence": {
+    "state": "failed",
+    "active_stage": "01_to_05_D",
+    "active_native": "approach r D grasp 180",
+    "physics": 6384,
+    "reason": "stop_requested",
+    "gates": []
+  }
+}

@@ -1,0 +1,10 @@
+mujoco==3.17.0
+numpy==2.5.4
+scipy==1.18.1
+stable-baselines3==2.9.2
+torch==2.8.0+cu126
+gymnasium==1.2.3
+Pillow==13.0.0
+PyOpenGL==3.1.10
+imageio==2.38.1
+imageio-ffmpeg==0.8.1

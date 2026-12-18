@@ -1,0 +1,888 @@
+{
+  "experiment": "signed_eight_skill_live_acceptance",
+  "run": "signed_live_chain_eight002",
+  "attempt": 2,
+  "output": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_live_chain_eight002",
+  "signed_ports": "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_01_05_ports_freeze001_registration.json",
+  "baseline": "/data/sda1/dexterous_rubik/research/v15_speedup_v1/standard_01_05_chain_r1/baseline.py",
+  "relative_module": "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_bridges_short_r1",
+  "gpu_uuid": "",
+  "decisions_per_case": 150000,
+  "stride": 40,
+  "cases": {
+    "05-05-pp": {
+      "source": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_05_arc_probe003/01_05_exit.npz",
+      "edge": "05_to_05",
+      "face": "R",
+      "next_sign": "+",
+      "previous_sign": "+",
+      "seed": 20261139,
+      "variants": [
+        "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/perturbations/05p/pose/00_perturbed_source.npz",
+        "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/perturbations/05p/load/00_perturbed_source.npz"
+      ],
+      "target": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/05_to_05/pp/01_05_entrance.npz",
+      "bridge_ticks": 16120,
+      "profile": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/05_to_05/pp/trace.npz",
+      "fixed_rule_outcome": "failed",
+      "action_filter_alpha": 0.25,
+      "action_amplitude": 0.35,
+      "controlled_lead_ms": 2100,
+      "prior_billed_decisions": 0,
+      "prior_optimized_decisions": 0,
+      "remaining_decisions": 150000,
+      "verification_checkpoint": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_gpu7_002/05-05-pp/policy_000000.zip",
+      "verification_decisions": 0,
+      "verification_kind": "zero_residual",
+      "next_skill": "05+"
+    },
+    "05-01-pm": {
+      "source": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_05_arc_probe003/01_05_exit.npz",
+      "edge": "05_to_01",
+      "face": "R",
+      "next_sign": "-",
+      "previous_sign": "+",
+      "seed": 20261136,
+      "variants": [
+        "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/perturbations/05p/pose/00_perturbed_source.npz",
+        "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/perturbations/05p/load/00_perturbed_source.npz"
+      ],
+      "action_filter_alpha": 1.0,
+      "action_amplitude": 1.0,
+      "prior_billed_decisions": 294,
+      "prior_optimized_decisions": 250,
+      "remaining_decisions": 149500,
+      "resume_model": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_gpu7_001/05-01-pm/latest.zip",
+      "verification_checkpoint": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_gpu7_002/05-01-pm/policy_030000.zip",
+      "verification_decisions": 30000,
+      "verification_kind": "trained_full_pass",
+      "next_skill": "01-"
+    },
+    "01-05-mm": {
+      "source": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_01_fast002_minus/01_01_exit.npz",
+      "edge": "01_to_05",
+      "face": "F",
+      "next_sign": "-",
+      "previous_sign": "-",
+      "seed": 20261134,
+      "variants": [
+        "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_perturb001/01m/pose_plus/00_perturbed_source.npz",
+        "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_perturb001/01m/pose_minus/00_perturbed_source.npz"
+      ],
+      "target": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_next05_ports001/01_to_05/mm/01_05_entrance.npz",
+      "bridge_ticks": 0,
+      "profile": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_next05_ports001/01_to_05/mm/trace.npz",
+      "fixed_rule_outcome": "passed",
+      "action_filter_alpha": 0.25,
+      "action_amplitude": 1.0,
+      "prior_billed_decisions": 116,
+      "prior_optimized_decisions": 0,
+      "remaining_decisions": 149750,
+      "verification_checkpoint": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_gpu7_002/01-05-mm/latest.zip",
+      "verification_decisions": 3500,
+      "verification_kind": "stopped_latest_needs_validation",
+      "next_skill": "05-"
+    },
+    "05-01-mp": {
+      "source": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_ports_probe001_05_minus/01_05_exit.npz",
+      "edge": "05_to_01",
+      "face": "R",
+      "next_sign": "+",
+      "previous_sign": "-",
+      "seed": 20261137,
+      "variants": [
+        "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/perturbations/05m/pose/00_perturbed_source.npz"
+      ],
+      "action_filter_alpha": 0.25,
+      "action_amplitude": 0.35,
+      "rule_reference": true,
+      "prior_billed_decisions": 8,
+      "prior_optimized_decisions": 0,
+      "remaining_decisions": 149750,
+      "verification_checkpoint": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_gpu7_002/05-01-mp/policy_000000.zip",
+      "verification_decisions": 0,
+      "verification_kind": "zero_residual",
+      "next_skill": "01+"
+    },
+    "01-05-pm": {
+      "source": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_01_fast002_plus/01_01_exit.npz",
+      "edge": "01_to_05",
+      "face": "U",
+      "next_sign": "-",
+      "previous_sign": "+",
+      "seed": 20261132,
+      "variants": [
+        "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_perturb001/01p/pose_plus/00_perturbed_source.npz",
+        "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_perturb001/01p/pose_minus/00_perturbed_source.npz"
+      ],
+      "target": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_next05_ports001/01_to_05/pm/01_05_entrance.npz",
+      "bridge_ticks": 0,
+      "profile": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_next05_ports001/01_to_05/pm/trace.npz",
+      "fixed_rule_outcome": "passed",
+      "action_filter_alpha": 0.25,
+      "action_amplitude": 1.0,
+      "prior_billed_decisions": 216,
+      "prior_optimized_decisions": 0,
+      "remaining_decisions": 149750,
+      "verification_checkpoint": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_gpu7_002/01-05-pm/policy_020000.zip",
+      "verification_decisions": 20000,
+      "verification_kind": "trained_full_pass",
+      "next_skill": "05-"
+    },
+    "05-05-mm": {
+      "source": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_ports_probe001_05_minus/01_05_exit.npz",
+      "edge": "05_to_05",
+      "face": "R",
+      "next_sign": "-",
+      "previous_sign": "-",
+      "seed": 20261142,
+      "variants": [
+        "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/perturbations/05m/pose/00_perturbed_source.npz",
+        "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/perturbations/05m/load/00_perturbed_source.npz"
+      ],
+      "target": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/05_to_05/mm/01_05_entrance.npz",
+      "bridge_ticks": 15840,
+      "profile": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/05_to_05/mm/trace.npz",
+      "fixed_rule_outcome": "passed",
+      "action_filter_alpha": 0.25,
+      "action_amplitude": 0.35,
+      "controlled_lead_ms": 2100,
+      "prior_billed_decisions": 0,
+      "prior_optimized_decisions": 0,
+      "remaining_decisions": 150000,
+      "verification_checkpoint": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_gpu7_002/05-05-mm/policy_000000.zip",
+      "verification_decisions": 0,
+      "verification_kind": "zero_residual",
+      "next_skill": "05-"
+    }
+  },
+  "budget": {
+    "cpu_workers": 1,
+    "gpu": 0,
+    "training_decisions": 0,
+    "physics_cap": 200000
+  },
+  "reward_definition": "Bounded edge potentials, actual physical tail terminal, failure margin limited to .20 on timeout with a planner witness, unchanged 9-action interface.",
+  "identity": {
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_16_ppo_short_r1/train.py": "0be76737fd86db307ec507486813fc6ec7e7b4f05f628e7248cbc0a4f4804ace",
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_bridges_short001_registration.json": "e3c93fe7e15fa9cf130b9a7e1dfc88ea0f9cf683068883a9d748e09e126aba90",
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_01_05_ports_freeze001_registration.json": "b73bc5f3e16691f3a042c8af85c7b69ae09bdee773500a234651d9f2d5a038ac",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_bridges_short_r1/relative_target.py": "267cab5b0fb1e40d34343c608193c42218ab32af1c2318500cbbf6bc0a8ab020",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/standard_01_05_chain_r1/baseline.py": "09c75092ae8b6a1e940c74530e8197625bd194225b14e2f62ed0997e5c4658f4",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/standard_01_05_chain_r1/registration.json": "4e513942d4c33b129fa5095bfd87b4cc783b2fc8c74c6285df8bb5dfb88f04ad",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_ports_probe003_01_plus/01_01_exit.npz": "d0f3483cdd695569c0dfc82d71de81ac3a11ce46ebde9992550f18e62ec33ce3",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/perturbations/01p/pose/00_perturbed_source.npz": "885da7921d5bdb29fcb7abf52bcf16d4ed9c65cdce28aa77d4bd4b742cbc26e9",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/perturbations/01p/load/00_perturbed_source.npz": "349eda42c422ae3928f1cb0405c831033756f60d2c614ff87ad6cf022f8a5dcf",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_ports_probe003_01_minus/01_01_exit.npz": "5f4c8144473c48d8bb4bdbf8d56a7c148686383ed5afec27e8eb1fb900f9fea4",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/perturbations/01m/pose/00_perturbed_source.npz": "17a1a243360505ae620e9369e55791290acca98460edee324e9168e06cfaf017",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/perturbations/01m/load/00_perturbed_source.npz": "107c6169b737c5fc42228645a184cf365b9f5865458d74878547d038132c8f33",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/01_to_05/pp/result.json": "9e60c4598e466feb30ac19df8e638e08604f966e75d24ee852f768bbbea4cbcc",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/01_to_05/pp/01_05_entrance.npz": "a36ce2e70a6cb09d44b630039db0680b184c5ee249b18ee22fd6e8c11490c2ee",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/01_to_05/pp/trace.npz": "2c04d95df0ecd78eed598a36837cdaa44b51e8a507473837c4fbeec7f1ba873f",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/01_to_05/pm/result.json": "0b2e1930d3e5a1be31d033ed2df437c422804da2b788998f1f846abd6416c39c",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/01_to_05/pm/01_05_entrance.npz": "3d5e1be5476d35cd64222685d78a4f6773e47bc6fd11870941300652afb47979",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/01_to_05/pm/trace.npz": "0feef79187ce584329910802f7abe9961dec779c72878de0c975dfc5593f858b",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/01_to_05/mp/result.json": "8b3b197590b01a75c014c7437975be7f8ec6e6c8af8b01a46e54ddc7ffeba300",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/01_to_05/mp/01_05_entrance.npz": "88311b85575a315553d04bd8b0c8087b841114ed99ef07eba818183c2b8a4a3a",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/01_to_05/mp/trace.npz": "264cab1f309f72d767469af6b05490d6e56b207a01a90411c2d1576301cfcca1",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/01_to_05/mm/result.json": "871243f4b1642bfe17a5eabc9289c83f166250063809ae24ea0afa9c6df5477d",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/01_to_05/mm/01_05_entrance.npz": "98b4dfe15a3b20394d7c588ce47088d1f93ed23a79acbea3f9e956379b74d7c5",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/01_to_05/mm/trace.npz": "fdb9d8d7d38d367a9d58dbaca7c5545414c58b9e0cbb4cacff89fb737c8a56e2",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_05_arc_probe003/01_05_exit.npz": "dfd1c6edc53d0d4ee49ebb6b5b4c4992c89e4fec73435cf48bf4817dfaddb6a6",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/perturbations/05p/pose/00_perturbed_source.npz": "a32c67881e7f1c525c216659250e6477012b7bc9e91c1d803abc9f68ecaae2f8",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/perturbations/05p/load/00_perturbed_source.npz": "5c4c839cce1ee351939b72a93aa1b46a43fd50a3e7af492c65fdbe93a9727ce7",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_ports_probe001_05_minus/01_05_exit.npz": "47309ff7b24de05f4a31305537d69d6866c79fcb54c37921744f1297fa5fb837",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/perturbations/05m/pose/00_perturbed_source.npz": "14ca3d9864ce5f9c48d10af19e472effb4579f8708bf842fd2da8ab82187339d",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/perturbations/05m/load/00_perturbed_source.npz": "373808b85e259cf84eee860d622ca719ad01ca063ca26d09ef2e4a9b678cd9d9",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/05_to_05/pp/result.json": "eb8703277cf988752c006c53bea43a196d0b80d938fa0eba99388e45351a6fe4",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/05_to_05/pp/01_05_entrance.npz": "a5d34ef2c3b16c6ac396d433f147b42fad4e2cdee1e92a2c2f81617edef4fd51",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/05_to_05/pp/trace.npz": "0ec7adcf34897db80e33f3a238301db11b112ba32254a2400ab7e4d5568d4e44",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/05_to_05/pm/result.json": "99030e985562b46f13ee04174a806cd1f06d01205ccfe3b988133b658e660cea",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/05_to_05/pm/01_05_entrance.npz": "711df7f38d0a23156da2e9df8b9eed1fe866de053a93d5eb1c14b589f83723f6",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/05_to_05/pm/trace.npz": "9512b14bb68e084307e884cb01ee674a0f4b7ce45f8c3a5e625340b9d1bf744c",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/05_to_05/mp/result.json": "4e670a4ed135cec950cfd4674117f631651fa6149da099b93d97e15272a451bf",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/05_to_05/mp/01_05_entrance.npz": "8e3b9cc49c82d528cea756da4c1535510e60676e612ec470c56cb0a1b1ed8add",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/05_to_05/mp/trace.npz": "41b4e6c5e0833734fdd19adc1c7b84a5965747e728c2e25b84e36955f3422fd8",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/05_to_05/mm/result.json": "732a761fcfb610dda91d6fd7b8a413aa16311e5c1d39bf38766174ad94a8a0d9",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/05_to_05/mm/01_05_entrance.npz": "d8fb4079d6ebd181461e7fb5a93d91229b07a7ee859f875422a0f80bff746a48",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/05_to_05/mm/trace.npz": "d503e393c56df7764c2b0485a8ddd5147b08b4964820b9c152f198c906187083",
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_16_ppo_short001_registration.json": "c135d5bae1149ba630287aafc5debb1c4f0e19f70ca000394cd2a156a232d5d6",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_16_ppo_short_r2/train.py": "fee5bec441c126d5b72612fb753b108fba407334fbb970b56c2ccee9c4326ec2",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_16_ppo_short_r2/reward.py": "d7342c5c052f5476f75a251ca4ae092623baffe0e987c734b0494869fa352ccf",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_16_ppo_short_r2/step.pyfrag": "e45e48175417a35bf5214ed43a44edc98efd25a2b3a351af99c05226e9f711bd",
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_16_reward_audit002_registration.json": "624d92ff42630fa7f48d5738afeedb5120be69fc23ac6b3e4c7b2541743ce084",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_16_ppo_short_r3/train.py": "b130bcc40877370984316ba1a4c20fc13c257fc00d2db77672083e59803cda44",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_16_ppo_short_r3/reward.py": "c24c4d84decb9ffe07441d7356ffecafeeed3f188530602bb70953ec41257304",
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_01_05_perturb_audit002_registration.json": "52d19f78b0bd315984a8ff51f865691041f3397d14e4288db3e2f893593ef7d3",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_01_05_perturb_audit002/01-05-pp/reward_direction.json": "b65b6ba936f7b962ef7be88d2377a3711d909202f8b30c7c70d04f53e2c4fba2",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_01_05_perturb002/01p/pose_plus/00_perturbed_source.npz": "063a29d82a24fb586e6b95772565bf6e069ea7b3c5ac39489d9ae0a188e74ae9",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_01_05_perturb002/01p/pose_minus/00_perturbed_source.npz": "6c8bc1b64ca78a0dae3259816c346cfab48f54a162e9e985069792f06954ba4d",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_01_05_perturb_audit002/01-05-pm/reward_direction.json": "f01bd0cf3fec9298b43b812e35c2c1ece57fb5a63326f0b61cb2afb7d420f96c",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_01_05_perturb_audit002/01-05-mp/reward_direction.json": "9fc416f28557857f8c9a036815d9b56a43e336a3232df41fe406d56c6d6411bd",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_01_05_perturb002/01m/pose_plus/00_perturbed_source.npz": "682b5c36f3a035f3640e088f93f1bb0383ff23e426d133bd49026ba12cee12c7",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_01_05_perturb002/01m/pose_minus/00_perturbed_source.npz": "9d2494e01ab78f411c8f2159647d18f2a8c2da9e2946ec71b8f26b17064641aa",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_01_05_perturb_audit002/01-05-mm/reward_direction.json": "9fc416f28557857f8c9a036815d9b56a43e336a3232df41fe406d56c6d6411bd",
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_16_ppo_short002_registration.json": "1177d4c04e11e2ec0b9f0afb6b43d2e7e0cb4891da5b37fa926db52eb06792c0",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_16_ppo_short_r4/train.py": "93fdb049a7a72be340cbccf0f08e49061dc15db69131594a44bae79ae26658bc",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_16_ppo_short_r4/reward.py": "c24c4d84decb9ffe07441d7356ffecafeeed3f188530602bb70953ec41257304",
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_16_ppo_short003_registration.json": "12e2a72ff2f9ea58192a895d92d49ac37b2b8aa13a01fc22473e9c5f9244661d",
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_process_reward_audit001_registration.json": "a52be9222fb1ab55dcf1d667c69ab0c7987b2b547f15fd2dfe9c674a9d07ee4a",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_16_ppo_long_r1/train.py": "0b7c41386d057ac98171baf4d1cfdd345fe3b840d8544da8c45e051027b1ed3c",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_16_ppo_long_r1/reward.py": "cf419ffa4fce8f5c5a09b32f2151147be1710e09448728c950f596abbb602dfa",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_16_ppo_short_r5/train.py": "707ad2bbbf8a0737af419cbaa2e1e3ca41899aa09819bd2c207727fb21f9604f",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_16_ppo_short_r5/reward.py": "cf419ffa4fce8f5c5a09b32f2151147be1710e09448728c950f596abbb602dfa",
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_16_ppo_process_long001_registration.json": "a3dc5bcb97a83cdd4c1fb5dfb957c700a8d10a532e08dafc6c31ea60d5b2e15c",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_16_ppo_long_r2/train.py": "eb81bc0c6635b9db82c6c428fc7a55ae7b318acf4aa30f005485ce47a4c3fddb",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_16_ppo_long_r2/reward.py": "cf419ffa4fce8f5c5a09b32f2151147be1710e09448728c950f596abbb602dfa",
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_16_ppo_process_long150k_registration.json": "7c75aa234556cd3459a8c76e9b6680608aaddea0c8975d4c3cb53e1c17bbffe9",
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_16_ppo_process_long150k_reward_redesign_pause.json": "e7cf4906c38e72064a7e9dba1abe6e4c2c650a45f528abee0f1951b8c9d247bf",
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_16_ppo_process_long150k_inverse_exclusions.json": "cd2e9951960ca630a097b3c66cefa88e7cf08ad90c8c0bb1a24e989613f70be5",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_bridge_dense_reward_r1/reward.py": "2de448a70bd72c0bd098bf6892d3f46330dd305e0d428ab9b1ad6981b11a1e39",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_bridge_dense_reward_r1/audit.py": "9ddbc7c00b20df0e4a2c98ba0cad7c6c8f9480a3f3c7dbd978501c3627df3b73",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_bridge_dense_reward_r1/audit_body.pyfrag": "78b41ccbc8cce5335ebd99310bb5c5d147bfdfab720248911e78e94e2ff6bf0f",
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_dense_reward_audit001_registration.json": "9003e55f11a996a236fabba07c417e5e746b229d6ae5c401562e654727c6131d",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_bridge_dense_reward_r2/train.py": "e44d363d75c051880a606703134dadf87652b3517b7ef59bc26fcbd201640be0",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_bridge_dense_reward_r2/reward.py": "60efc17eff8a32334f9ddf6825122dad969eb648fff02ae2aa9a24c858d5e4cb",
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_dense_reward_bridge_only001_registration.json": "0c907aad5623757ea160614c6dfa1fc03be1cdbdce967f8e729eca80e13ff2a2",
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_dense_ppo_short001_registration.json": "37aeccee7a36435d3fb43be3416ed329a3d2e5faca96139d63bc871f54f1efed",
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_dense_ppo_smoke001_registration.json": "0a10c28682b8260d0ac8679ab55824e299a08ab7fa29da881e091cbdd3eee902",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_bridge_dense_reward_r2/smoke.py": "c0f3b21dadfc8823bd93fddaff29cb21121d463242f0618a22f05ff7a4140814",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_dense_reward_audit001/paired_complete.json": "74dbda544f0d2f240bf5b67ac3609a5a21e1d80f80b81d2eeb4184fb75e6a331",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_dense_ppo_smoke001/01-01-pp/smoke.json": "8912a145fb9cc6520183ad03a6426d60f0a5ebdbe2ed43b5e2a8ae590f2cc290",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_dense_ppo_smoke001/01-05-pp/smoke.json": "2bb8aa939659fbe2462fee07f3a371c30e9d5807637390dd1adc7b3e732e2d72",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_dense_ppo_smoke001/05-01-pp/smoke.json": "963a6735bde9dc87feee0ab87676e9d645b5547a340775a85590c59359042235",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_dense_ppo_smoke001/05-05-pp/smoke.json": "657f2500814904bd354f8e015d446fc4e16c90aaa37ef57ad4339f9f5cfc7eba",
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_01_fast002_frozen_skill.json": "336b948a18711bfc5d11f6ba2b5bae1ab87407ddead9e49b88f6b165d6f1dd4d",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_bridge_fast01_reward_r1/train.py": "2b06d46d393b7b1560944fc6fd4b2819ba53253410960cf94eec169e90db94b4",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_bridge_fast01_reward_r1/reward.py": "127ae8f63f61a3cdfdae9158c622df0ecc37eff35901a3c4c772ec693e90fc17",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_01_fast_r2/retime.py": "1c85362c68c3a5d6178a7dabe4675f6eab5aeb6a817c94aec8f80acbf3f6909d",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_01_fast_r2/fast_tail.py": "bf7518a2598320648dffa25acd3b30350cab69e532ab74deb64cab699321f881",
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_dense_ppo_short_gpu7_001_registration.json": "b30e8dd0f57811fbcd1461a5299d761f30802437890855430daa2fc7f3f6b8b8",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_dense_ppo_short_gpu7_001/01-01-pp/status.json": "3b3360f6d14c9e5c85f89fdf6997d8bd3df9602052875dfdcae8d8a4d9b626de",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_dense_ppo_short_gpu7_001/01-01-mm/status.json": "8355dae42380f8fc7024fb7130c33f09fd0edccd6b8b141f0d1b752dbc9edcee",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_dense_ppo_short_gpu7_001/01-05-pp/status.json": "0f479a974427c419129893b820567a3d97ebbd8ec22a4ff7a32f8d978ad2bcdf",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_dense_ppo_short_gpu7_001/01-05-pm/status.json": "2b49147e47a201181f15dfa60792197740c0cfb69b12bf626271a7ee8cb5bb9d",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_dense_ppo_short_gpu7_001/01-05-mp/status.json": "318a5ce6a3edb1782c04314bead6597b4dbb7594adcfbbf2b692ee021f1009ba",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_dense_ppo_short_gpu7_001/01-05-mm/status.json": "326649809096fcf12253513c58d0b2c791262f5c256d9d41f47723d33841fb57",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_dense_ppo_short_gpu7_001/05-01-pp/status.json": "4e05d53193c0e5a16019b7c169cb0c128de5b7782722e1fa99f5a053aff69ebf",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_dense_ppo_short_gpu7_001/05-01-pm/status.json": "b13a52bc83a27ca5fa3c14ab74013f1430c88303caa6f89cb56e1b70ceb1d252",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_dense_ppo_short_gpu7_001/05-01-mp/status.json": "329a0eccb93f63a4424bf7061dfa58d1492c23cf4c684018726f144f85b2b1a6",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_dense_ppo_short_gpu7_001/05-01-mm/status.json": "d4e481c00b08a70b4699e54f853d355fde87c965d1beeb4397abefffe5bf3381",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_dense_ppo_short_gpu7_001/05-05-pp/status.json": "60694a43c79f539fdf89c38bacdbe057ba2de7fe8aaf98cbc2b50f147ae2e9d4",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_dense_ppo_short_gpu7_001/05-05-mm/status.json": "2304b315860336cc9cf55aaf219c7f767154c1f6143645aa1b9cfa39156348ff",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_01_fast002_plus/01_01_exit.npz": "6ce85b72719c8e8613d14b30a6832c10ac584808230a84aacc9bd1e003055797",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_perturb001/01p/pose_plus/result.json": "6039203af6abae6400c7cd555f4964de590f638006c5afce28f18adb0ebbce0c",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_perturb001/01p/pose_plus/00_perturbed_source.npz": "48a60aa821749f0bf666dabf2113ed9d21cf600cd792407bea8d164711b4cdfb",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_perturb001/01p/pose_minus/result.json": "dc862456ec9fc2529b6990b36ce6a9f8b9dc44175001748087392fce3f8d1a97",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_perturb001/01p/pose_minus/00_perturbed_source.npz": "ff7e11768fb1a038c4443b9778b3eeb7ca01ed461bff977a5f5b201f38b9a18e",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_01_fast002_minus/01_01_exit.npz": "837d149f8318a0f68ed7ce91aa05327339908fc698d26a45674ab97295e19cde",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_perturb001/01m/pose_plus/result.json": "b808932534cfc21bafb2ea93ab6d5c056f8240f43bf6c51e6a94cea5c2da82db",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_perturb001/01m/pose_plus/00_perturbed_source.npz": "4474c1484d1593bf470b1e84f776006548e8ede2c34d38f582bedb8ab3dd4c35",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_perturb001/01m/pose_minus/result.json": "46de3dfac092dca2c3c4d24426191b5ea832e6d65a3f44cd19b2cd596ebe4d4e",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_perturb001/01m/pose_minus/00_perturbed_source.npz": "168ee076ebb6c360f5576e56cd7f7ffd1267ec56d0a1a8caf08a635b1665c868",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_next05_ports001/01_to_05/pp/01_05_entrance.npz": "ab5377d73ec910899c5fb53137a20e98ea1c41f06e9622db5a8d24a834c68ce4",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_next05_ports001/01_to_05/pp/result.json": "cfa2bb80ba7fd59e6a6c9bfcd18eb301ed411d69a8176e79384ef2babbc70a93",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_next05_ports001/01_to_05/pp/trace.npz": "76130ab48cc6aee5fc65db42f40ba3045f929c9ce000f95e1f62f088e45b4ed8",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_next05_ports001/01_to_05/pm/01_05_entrance.npz": "c75ff7a0f9ecb55d73628baf255d523b1d54dd8f743e274f4e4ce1e6539acc48",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_next05_ports001/01_to_05/pm/result.json": "25d1ebaa7694ec391b465de277c465218d4cbbe404b3d4cf788ba701870da8ed",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_next05_ports001/01_to_05/pm/trace.npz": "1aedae651db14864bc7cda8cf3de94f39ee6fe7d84091a8aa0829f96df2d9aee",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_next05_ports001/01_to_05/mp/01_05_entrance.npz": "78d4e9ead46bf4d70555f5d3b6c78a0c4dada7230ce5a4100e50b6976e68612b",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_next05_ports001/01_to_05/mp/result.json": "7baa7dca71f42a279eea28f12efaeb9067983ae1707ed40770b71b7af257cbd3",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_next05_ports001/01_to_05/mp/trace.npz": "9062f72177be03f359bcd3e0f4897767eea8aa9538e8f0159fb2a46d38601626",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_next05_ports001/01_to_05/mm/01_05_entrance.npz": "4f910e0045e7d55b3e6c1a493c7344eaed4da7598528330af2958b4f69c72592",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_next05_ports001/01_to_05/mm/result.json": "1484d9a3d7d8028ef9cc0530bbe990453fd98722eb30d7a7f0b7be447cb43599",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_next05_ports001/01_to_05/mm/trace.npz": "aa63153d9a5ba2e32492e179fd58adba25e3c331b4c9207514bbe77a5c2eda1c",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_fast01_ppo_short001_registration.json": "ed4bce42a2730e56aa655ee84634c172dd3492987426dd598e504b8d7eda6c26",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_rule_probe007/verified_reference_index.json": "ecc3308bfaa2e6ea65c662f9140dca92d25bbb9983482a3105b316eeceaabbba",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_entry_reward_ab001_raw/01-05-mm/status.json": "3f0594680f1f70d7ddc30fb80285eee34211bac39e90ac41a5edb8a7d36ac180",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_entry_reward_ab001_smooth/01-05-mm/status.json": "9d5f181cda012caf6191477e6afd8ffdee75655276b85630b7da11b00430db18",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_entry_reward_followup001/01-05-mp/status.json": "808af8dffc282b0fd6a85b8aba83e7e71d263a22cf87a0e6ba72778a6024ecf9",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_entry_reward_followup001/01-05-pm/status.json": "2b0cd4e2d7629b6e561cbdfae3d714e813097d30af74c9913866a1e1fe8b1dca",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_entry_reward_followup001/01-05-pp/status.json": "11affc11787364c580738baec89b358a73ffad1320a61df947a66239bd5811c4",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_flip_reward_short001/01-01-pp/status.json": "056e6fdd8e0faaf5a89ea0f5190103f8ca13e74eb9218fbdbe3f98c46282fc97",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_flip_reward_short001/05-01-mm/status.json": "cbe689587a2209ed4de3b596f0c1ab21adc628a37f6cf9a1485e6749bf6383fe",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_05_phase_reward_smoke001/05-05-mm/status.json": "1e8d30c701bb075915e55b623fef57744995aa575cb5219ca32d93fbb7ee26d6",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_fast01_05_phase_reward_smoke001/05-05-pp/status.json": "c1f960b64931c72a471103a87e07fb87eb3c917a8e32ed4eab2ac8bcb25b887a",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/signed_bridge_sparse_long_r1/reference.py": "db01305d26b03dcb95bf76e0d6e9e17e45ce13d8b03c2dca5e54c126d60f7742",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/signed_bridge_sparse_long_r1/smoke.py": "51c04e636859304787b13bac0c1b395b1910d00fd8574913c68f76f154a6fb94",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/signed_bridge_sparse_long_r1/reward.py": "b894dc8c4d46ae4d48a510497604d44919e03072497bef2008e629dcaadaa48e",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/signed_bridge_sparse_long_r1/train.py": "882c60529190457cf476cb8cf3c4be4a1271af49bf6dfd228e628a57424db8c6",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_bridge_sparse_long_smoke001_registration.json": "b9b32c10fcfecadcc68f31d88c5ead080ffbbb88216a19d7632e7f16d35d7bca",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_short_results_before_gpu3_long001/summary.json": "ab53df5f5e711d42423ee026f77995b6b9f7b0760b2043f79bb8c2317177ed77",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_smoke001/01-01-pp/status.json": "4a6ae95530922692c906b6c67d9d01d680dd8a1e0e622369a0be7aef12603359",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_smoke001/01-05-pp/status.json": "5d1ace17718eb94578c1889f0ae695ab05b1546376123d6897c343138542d5b7",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_smoke001/01-05-pm/status.json": "7726aac2020fba7b401153da27f8bf5658773c893bdd62864a331f07c559fb86",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_smoke001/01-05-mp/status.json": "22160722eb27e550047ea150b0f457e8011ff5379785b95de081b2c222aa9709",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_smoke001/01-05-mm/status.json": "fc191db310e3e10923103c37faca8b2e3d1ddf1622bf34b3fe5cb4a2026698bf",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_smoke001/05-01-pp/status.json": "ae72052cf722e45bf7050ee6da146c6b61a6d6c0df28165cb87afb918b574393",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_smoke001/05-01-pm/status.json": "3f83d0fd9dbc2b4d38cd25be2ba44bff8a1d85f7ce17e690d0d59a8622d3e699",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_smoke001/05-01-mp/status.json": "ee4aa6db2afc5efcf79aae2b5fdb168f11170f3a22acbecdc70172dc888d5ab8",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_smoke001/05-01-mm/status.json": "37f8d423e9468d09d708074c15a4c54e7f28292b3a9fe1db2958aa498a73a795",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_smoke001/05-05-pp/status.json": "ba30c90a5012b53c9d4dcdadba7f49d58b762833e5c0cec684c5569ea205b9b0",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_smoke001/05-05-mm/status.json": "6d729334214d11ed0a809a91ce3a42498b8dcbe31e6213f39f931e88d0993517",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_bridge_sparse_long_gpu7_001_registration.json": "b9a6a32582975c9c6003f78d4410e9ed88d28f1ca8059f4891893cc41f83a09e",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/signed_bridge_sparse_long_r2/reference.py": "db01305d26b03dcb95bf76e0d6e9e17e45ce13d8b03c2dca5e54c126d60f7742",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/signed_bridge_sparse_long_r2/reward.py": "b894dc8c4d46ae4d48a510497604d44919e03072497bef2008e629dcaadaa48e",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/signed_bridge_sparse_long_r2/train.py": "942b66c2696c30ff9f83a780452b043a8153d11b06a4b17a286058906ef05e55",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_gpu7_001/01-01-pp/latest.zip": "3fbb3245d10282ebea3a85e7d71ec81aa3649d83f7459fc6ee0646c491096508",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_gpu7_001/01-01-pp/status.json": "b279fb2f6cdc0643958cb9d68864767b02ed34601953ae996d022073f64b1db8",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_gpu7_001/01-05-pp/status.json": "b7bc2d290285f732632da1916b0ae1b6ffe0d9cc12f1c1c55c2ad2e5a4296bba",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_gpu7_001/01-05-pm/status.json": "e1e19df210529c6a446ad5c90e8b12f003ea202a4d408f3e7a4d53fac8558038",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_gpu7_001/01-05-mp/status.json": "ca93db313d369d2b7fbf36741936a8ba613eb06ca92ca1da7d0eb18bdf9beb2e",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_gpu7_001/01-05-mm/status.json": "577b38694773f0d022cdb36565d25f426ed05312a1395a272e4e6fe10858e086",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_gpu7_001/05-01-pp/status.json": "200aadb3a0680b2be93815b48922366b1fcef0ba84f3d0c93b7a2d8a45ea69c6",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_gpu7_001/05-01-pm/latest.zip": "24f5d2d74c86c45dca0b6786ccffad7b0e8adc19ccd44b4d3d08a781c0e227a7",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_gpu7_001/05-01-pm/status.json": "66cb3e08c875a18b708bcc54e4cc39a1fccd7d16ce22e7e88255039c096007c3",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_gpu7_001/05-01-mp/status.json": "7a0b370e95802e15369a10b80d062e202499281addffea2c7190a85309e0aa1f",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_gpu7_001/05-01-mm/status.json": "deb915001b1c4e9d8c5da94fcabdf51f3df73335c0da91b430c3c73520bca07c",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_gpu7_001/05-05-pp/status.json": "25220807f136fd9243f073ba13c305febb1726d29bea074dcfd936c7acd86e4b",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_gpu7_001/05-05-mm/status.json": "6315458716fc81732c7c6680a24765027b65b606143b68d90ffbc5096944ef9c",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_bridge_sparse_long_gpu7_002_registration.json": "cdd0bbdd288d86951bc941b095eef90c15c55e4ed3dda2225c0c35228bdc6c1f",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/signed_live_eleven_r1/verify.py": "9457db8038b4d37619612983ead7002075b4e9cae926ff4061c7e350a14ad130",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_01_fast002_registration.json": "c68afa328e84b235b75be1f89e486645976ab2dd75b92e22976ac56ccc4183a6",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/direct_01_entry_cont100k001/deterministic_entry_100000.npz": "70bcc56fa843cb788baaeee39b583106ea4c9c0c81099854fe5ec6993ccec548",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/direct_01_carry_validate002/carry_end_snapshot.npz": "f054532ef129d3a459f74b8b03f767cc6946bcfc9681e01e3fe2580655c73182",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_05_arc_probe003_registration.json": "367f2cd0342f5482bbf6eebbd1b7a0539051a6b5a3357996081bd47a528e2683",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/standard_01_05_rule_baseline001/00_05_entrance.npz": "f7564b3440d138fc8e37a2a1a9895020c517014b51befd46ad1f40bc8f68ad74",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_ports_probe001_registration.json": "be83c6eec9d9f585779322a4caa965b17db730da6b8e3420ce66232829860520",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_gpu7_002/01-01-pp/policy_080000.zip": "9e559cd37f2cf77a136943bb853aca3da6fb98ae6028584794acdc48086ca77d",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_gpu7_002/01-05-pp/latest.zip": "6b178ed91286d36a5da27f7dbdad2bd221f8646dbf7222b18f74f202eb752e65",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_gpu7_002/01-05-pm/policy_020000.zip": "cc09c138da1adaee0bb5907f3a834bd4bbd7d654462af42067d4312c34b83b48",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_gpu7_002/01-05-mp/latest.zip": "2ff201b21226979e9e6e890d74a64a75baad0e411ff818d76c8a9826686ed84b",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_gpu7_002/01-05-mm/latest.zip": "1333786948928c137f1aa1662cdf2eeebbe2ed36a69d609d6d8a56f6671ca910",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_gpu7_002/05-01-pp/policy_000000.zip": "a19f265740e2f5750a137d86d2d170859cf72d0aace7e4764bc408d5b0584c54",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_gpu7_002/05-01-pm/policy_030000.zip": "e7c55b3bb78fbd04269937ad5194339bed0084d5c96a565217662b06c071693e",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_gpu7_002/05-01-mp/policy_000000.zip": "a77580d047a63e1de11bcd92c6b6103e7e0fb73cd750b0695f4fd73b6b79e540",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_gpu7_002/05-01-mm/policy_100000.zip": "07c9cd57abc273373e5ffec0b0f0fd1442b5905e040b87532de62382a16684e0",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_gpu7_002/05-05-pp/policy_000000.zip": "5ef79894f4a1de8e9202a1739a2e22c1b5e0049c3cc2a30babaa00a887ad8d4c",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_gpu7_002/05-05-mm/policy_000000.zip": "4111ea0ba524911898ea845bafe8d8da364217df26e60fffdbdce0e3ab1a985b",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_live_eleven001_registration.json": "d071ce3ff05ccac69a6f05d7c637e04954d2870907d810f7dedc5f3655c72cff",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/signed_live_chain_r1/chain.py": "b2ec4d9c4c4d4f8a816c8f75c4eadb913145c362a50ad0fd45aa581208ce025a",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_live_eleven001/verified_results.json": "c679e4db26688cf8fe9f93c10e8283eb6505d611e34ae1f18c81480541d961b7",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_live_chain_eight001_registration.json": "1cca0625ecb7dd477df727524e0da73b3be417432bfc00698c3adca2cebd3781",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/signed_live_chain_r1/chain_r2.py": "d8209428af01a4094db8321ae9eb179e73b15f8d2cd5678f45607b4841f77c1b"
+  },
+  "mode": "audit",
+  "preflight_nominal_same_source_scores": {
+    "01-01-pp": [
+      {
+        "mode": "zero",
+        "full": true,
+        "prior_discounted": 3.459063361693202,
+        "expected_with_terminal_margin": 3.459063361693202,
+        "terminal_margin": 0.0
+      },
+      {
+        "mode": "toward",
+        "full": true,
+        "prior_discounted": 3.6272103774172018,
+        "expected_with_terminal_margin": 3.6272103774172018,
+        "terminal_margin": 0.0
+      },
+      {
+        "mode": "away",
+        "full": false,
+        "prior_discounted": -1.1747099536576864,
+        "expected_with_terminal_margin": -1.1747099536576864,
+        "terminal_margin": 0.0
+      }
+    ],
+    "01-01-pm": [
+      {
+        "mode": "zero",
+        "full": false,
+        "prior_discounted": -1.1747099536576864,
+        "expected_with_terminal_margin": -1.154494220371358,
+        "terminal_margin": 0.030799999999999984
+      },
+      {
+        "mode": "toward",
+        "full": false,
+        "prior_discounted": -1.1747099536576864,
+        "expected_with_terminal_margin": -1.088071096716279,
+        "terminal_margin": 0.132
+      },
+      {
+        "mode": "away",
+        "full": false,
+        "prior_discounted": -1.1747099536576864,
+        "expected_with_terminal_margin": -1.1747099536576864,
+        "terminal_margin": 0.0
+      }
+    ],
+    "01-01-mp": [
+      {
+        "mode": "zero",
+        "full": true,
+        "prior_discounted": 3.4588165709254457,
+        "expected_with_terminal_margin": 3.4588165709254457,
+        "terminal_margin": 0.0
+      },
+      {
+        "mode": "toward",
+        "full": true,
+        "prior_discounted": 3.60849990396168,
+        "expected_with_terminal_margin": 3.60849990396168,
+        "terminal_margin": 0.0
+      },
+      {
+        "mode": "away",
+        "full": false,
+        "prior_discounted": -1.1747099536576862,
+        "expected_with_terminal_margin": -1.1747099536576862,
+        "terminal_margin": 0.0
+      }
+    ],
+    "01-01-mm": [
+      {
+        "mode": "zero",
+        "full": false,
+        "prior_discounted": -1.1747099536576866,
+        "expected_with_terminal_margin": -1.0836078828738431,
+        "terminal_margin": 0.1388
+      },
+      {
+        "mode": "toward",
+        "full": false,
+        "prior_discounted": -1.1747099536576864,
+        "expected_with_terminal_margin": -1.1127500438450435,
+        "terminal_margin": 0.0944
+      },
+      {
+        "mode": "away",
+        "full": false,
+        "prior_discounted": -1.1747099536576862,
+        "expected_with_terminal_margin": -1.1747099536576862,
+        "terminal_margin": 0.0
+      }
+    ],
+    "01-05-pp": [
+      {
+        "mode": "zero",
+        "full": true,
+        "prior_discounted": 3.9989123437500007,
+        "expected_with_terminal_margin": 3.9989123437500007,
+        "terminal_margin": 0.0
+      },
+      {
+        "mode": "toward",
+        "full": true,
+        "prior_discounted": 3.9982127100758875,
+        "expected_with_terminal_margin": 3.9982127100758875,
+        "terminal_margin": 0.0
+      },
+      {
+        "mode": "away",
+        "full": true,
+        "prior_discounted": 3.9982073053818423,
+        "expected_with_terminal_margin": 3.9982073053818423,
+        "terminal_margin": 0.0
+      }
+    ],
+    "01-05-pm": [
+      {
+        "mode": "zero",
+        "full": true,
+        "prior_discounted": 3.9989123437500007,
+        "expected_with_terminal_margin": 3.9989123437500007,
+        "terminal_margin": 0.0
+      },
+      {
+        "mode": "toward",
+        "full": true,
+        "prior_discounted": 3.9982127100758875,
+        "expected_with_terminal_margin": 3.9982127100758875,
+        "terminal_margin": 0.0
+      },
+      {
+        "mode": "away",
+        "full": true,
+        "prior_discounted": 3.9982073053818423,
+        "expected_with_terminal_margin": 3.9982073053818423,
+        "terminal_margin": 0.0
+      }
+    ],
+    "01-05-mp": [
+      {
+        "mode": "zero",
+        "full": true,
+        "prior_discounted": 3.9989123437499994,
+        "expected_with_terminal_margin": 3.9989123437499994,
+        "terminal_margin": 0.0
+      },
+      {
+        "mode": "toward",
+        "full": true,
+        "prior_discounted": 3.9982203194267925,
+        "expected_with_terminal_margin": 3.9982203194267925,
+        "terminal_margin": 0.0
+      },
+      {
+        "mode": "away",
+        "full": true,
+        "prior_discounted": 3.9982189620871877,
+        "expected_with_terminal_margin": 3.9982189620871877,
+        "terminal_margin": 0.0
+      }
+    ],
+    "01-05-mm": [
+      {
+        "mode": "zero",
+        "full": true,
+        "prior_discounted": 3.9989123437499994,
+        "expected_with_terminal_margin": 3.9989123437499994,
+        "terminal_margin": 0.0
+      },
+      {
+        "mode": "toward",
+        "full": true,
+        "prior_discounted": 3.9982203194267925,
+        "expected_with_terminal_margin": 3.9982203194267925,
+        "terminal_margin": 0.0
+      },
+      {
+        "mode": "away",
+        "full": true,
+        "prior_discounted": 3.9982189620871877,
+        "expected_with_terminal_margin": 3.9982189620871877,
+        "terminal_margin": 0.0
+      }
+    ],
+    "05-01-pp": [
+      {
+        "mode": "zero",
+        "full": false,
+        "prior_discounted": -1.1747099536576866,
+        "expected_with_terminal_margin": -1.1045209933230522,
+        "terminal_margin": 0.1069375
+      },
+      {
+        "mode": "toward",
+        "full": false,
+        "prior_discounted": -1.1747099536576866,
+        "expected_with_terminal_margin": -1.1121687008655667,
+        "terminal_margin": 0.09528571428571429
+      },
+      {
+        "mode": "away",
+        "full": false,
+        "prior_discounted": -1.1747099536576862,
+        "expected_with_terminal_margin": -1.1747099536576862,
+        "terminal_margin": 0.0
+      }
+    ],
+    "05-01-pm": [
+      {
+        "mode": "zero",
+        "full": true,
+        "prior_discounted": 3.4419669312569017,
+        "expected_with_terminal_margin": 3.4419669312569017,
+        "terminal_margin": 0.0
+      },
+      {
+        "mode": "toward",
+        "full": true,
+        "prior_discounted": 3.611771259743011,
+        "expected_with_terminal_margin": 3.611771259743011,
+        "terminal_margin": 0.0
+      },
+      {
+        "mode": "away",
+        "full": false,
+        "prior_discounted": -1.1747099536576862,
+        "expected_with_terminal_margin": -1.1747099536576862,
+        "terminal_margin": 0.0
+      }
+    ],
+    "05-01-mp": [
+      {
+        "mode": "zero",
+        "full": false,
+        "prior_discounted": -1.1747099536576864,
+        "expected_with_terminal_margin": -1.1034533646347806,
+        "terminal_margin": 0.10856410256410257
+      },
+      {
+        "mode": "toward",
+        "full": false,
+        "prior_discounted": -1.1747099536576866,
+        "expected_with_terminal_margin": -1.0941116136124072,
+        "terminal_margin": 0.12279687500000001
+      },
+      {
+        "mode": "away",
+        "full": false,
+        "prior_discounted": -1.1747099536576864,
+        "expected_with_terminal_margin": -1.1747099536576864,
+        "terminal_margin": 0.0
+      }
+    ],
+    "05-01-mm": [
+      {
+        "mode": "zero",
+        "full": true,
+        "prior_discounted": 3.4588165709254457,
+        "expected_with_terminal_margin": 3.4588165709254457,
+        "terminal_margin": 0.0
+      },
+      {
+        "mode": "toward",
+        "full": true,
+        "prior_discounted": 3.6264629091868503,
+        "expected_with_terminal_margin": 3.6264629091868503,
+        "terminal_margin": 0.0
+      },
+      {
+        "mode": "away",
+        "full": false,
+        "prior_discounted": -1.1747099536576864,
+        "expected_with_terminal_margin": -1.1747099536576864,
+        "terminal_margin": 0.0
+      }
+    ],
+    "05-05-pp": [
+      {
+        "mode": "zero",
+        "full": true,
+        "prior_discounted": 0.736045157471417,
+        "expected_with_terminal_margin": 0.736045157471417,
+        "terminal_margin": 0.0
+      },
+      {
+        "mode": "toward",
+        "full": false,
+        "prior_discounted": -0.09818841391740472,
+        "expected_with_terminal_margin": -0.09818841391740472,
+        "terminal_margin": 0.0
+      },
+      {
+        "mode": "away",
+        "full": false,
+        "prior_discounted": -0.09818841391740453,
+        "expected_with_terminal_margin": -0.09818841391740453,
+        "terminal_margin": 0.0
+      }
+    ],
+    "05-05-pm": [
+      {
+        "mode": "zero",
+        "full": true,
+        "prior_discounted": 4.022912343750001,
+        "expected_with_terminal_margin": 4.022912343750001,
+        "terminal_margin": 0.0
+      },
+      {
+        "mode": "toward",
+        "full": false,
+        "prior_discounted": -1.575864564869697,
+        "expected_with_terminal_margin": -1.575864564869697,
+        "terminal_margin": 0.0
+      },
+      {
+        "mode": "away",
+        "full": true,
+        "prior_discounted": 4.0221941881307055,
+        "expected_with_terminal_margin": 4.0221941881307055,
+        "terminal_margin": 0.0
+      }
+    ],
+    "05-05-mp": [
+      {
+        "mode": "zero",
+        "full": true,
+        "prior_discounted": 4.02291234375,
+        "expected_with_terminal_margin": 4.02291234375,
+        "terminal_margin": 0.0
+      },
+      {
+        "mode": "toward",
+        "full": true,
+        "prior_discounted": 4.02220573780343,
+        "expected_with_terminal_margin": 4.02220573780343,
+        "terminal_margin": 0.0
+      },
+      {
+        "mode": "away",
+        "full": true,
+        "prior_discounted": 4.022193825003521,
+        "expected_with_terminal_margin": 4.022193825003521,
+        "terminal_margin": 0.0
+      }
+    ],
+    "05-05-mm": [
+      {
+        "mode": "zero",
+        "full": true,
+        "prior_discounted": 0.7678882118579815,
+        "expected_with_terminal_margin": 0.7678882118579815,
+        "terminal_margin": 0.0
+      },
+      {
+        "mode": "toward",
+        "full": false,
+        "prior_discounted": -0.1059800602280206,
+        "expected_with_terminal_margin": -0.1059800602280206,
+        "terminal_margin": 0.0
+      },
+      {
+        "mode": "away",
+        "full": false,
+        "prior_discounted": -0.10598006022802078,
+        "expected_with_terminal_margin": -0.10598006022802078,
+        "terminal_margin": 0.0
+      }
+    ]
+  },
+  "change": "R5 one-time process rewards and unchanged terminal physical acceptance. Fresh optimizer and initial actor. Ongoing CPU audit is preserved.",
+  "prior_failed": {
+    "run": "signed_16_ppo_short002",
+    "failure": "pre-sampling SB3 callback model binding",
+    "decisions": 0,
+    "training_physics": 0
+  },
+  "eval_every": 10000,
+  "authorization": "Run with locally approved resources using this portable bundle.",
+  "predecessor_decisions": 9375,
+  "predecessor_output": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_16_ppo_process_long001",
+  "scope": "Exactly one physical rollout per paired arm. Log actual 10 ms snapshots and independently rescore old and new reward. Window and acceptance are unchanged.",
+  "launch_source": "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_16_ppo_long_r2/train.py",
+  "old_reward": "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_16_ppo_long_r2/reward.py",
+  "train_source": "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/signed_bridge_sparse_long_r2/train.py",
+  "reward_revision": "Front-loaded 300 ms pose and physical terms within same .30 process cap, additional terminal bridge pose cap .22, preserved +4/-2/-4 and original native gates. Fast01 used only by fixed flip tail.",
+  "fast01_module": "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_01_fast_r2",
+  "fast01_parameters": {
+    "speed_fraction": 0.9,
+    "minimum_scale": 0.24,
+    "hold_scale": 0.36,
+    "arm_settle_s": 0.1,
+    "finger_settle_s": 0.1,
+    "arm_ramp_fraction": 0.22
+  },
+  "audit_fraction": 0.1,
+  "excluded": [
+    "01-01-mm",
+    "01-01-pm",
+    "01-01-mp",
+    "05-05-pm",
+    "05-05-mp"
+  ],
+  "acceptance": "One initialization. Intermediate turn exits may carry residual motion and up to 5-degree lattice alignment for relative decode. Native joint, collision, workspace, all 100 ms next entry gates, and strict final 3-degree decode retained. Validated relative moves, not necessarily solved for this scramble.",
+  "repair": "Audit JSON excludes SB3 terminal observation and encodes NumPy values. Keep usable optimizer checkpoints and deduct prior exact or conservative sampled decisions. Whole updates only.",
+  "changed_scramble": "R2 B U' L F2 D B' R U2 F'",
+  "upstream": {
+    "01-01-pp": {
+      "face": "U",
+      "source": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/direct_01_entry_cont100k001/deterministic_entry_100000.npz",
+      "output": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_01_fast002_plus",
+      "max_steps": 26000,
+      "history": "R U F' L2 D B R' U2 F D' D",
+      "skill": "01+"
+    },
+    "01-05-pp": {
+      "face": "U",
+      "source": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/direct_01_entry_cont100k001/deterministic_entry_100000.npz",
+      "output": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_01_fast002_plus",
+      "max_steps": 26000,
+      "history": "R U F' L2 D B R' U2 F D' D",
+      "skill": "01+"
+    },
+    "01-05-pm": {
+      "face": "U",
+      "source": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/direct_01_entry_cont100k001/deterministic_entry_100000.npz",
+      "output": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_01_fast002_plus",
+      "max_steps": 26000,
+      "history": "R U F' L2 D B R' U2 F D' D",
+      "skill": "01+"
+    },
+    "01-05-mp": {
+      "face": "F",
+      "source": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/direct_01_carry_validate002/carry_end_snapshot.npz",
+      "output": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_01_fast002_minus",
+      "max_steps": 26000,
+      "history": "R U F' L2 D B R' U2 F D' D",
+      "skill": "01-"
+    },
+    "01-05-mm": {
+      "face": "F",
+      "source": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/direct_01_carry_validate002/carry_end_snapshot.npz",
+      "output": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_01_fast002_minus",
+      "max_steps": 26000,
+      "history": "R U F' L2 D B R' U2 F D' D",
+      "skill": "01-"
+    },
+    "05-01-pp": {
+      "face": "R",
+      "source": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/standard_01_05_rule_baseline001/00_05_entrance.npz",
+      "output": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_05_arc_probe003",
+      "max_steps": 80000,
+      "skill": "05+"
+    },
+    "05-01-pm": {
+      "face": "R",
+      "source": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/standard_01_05_rule_baseline001/00_05_entrance.npz",
+      "output": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_05_arc_probe003",
+      "max_steps": 80000,
+      "skill": "05+"
+    },
+    "05-01-mp": {
+      "face": "R",
+      "source": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/standard_01_05_rule_baseline001/00_05_entrance.npz",
+      "output": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_ports_probe001_05_minus",
+      "max_steps": 12500,
+      "skill": "05-"
+    },
+    "05-01-mm": {
+      "face": "R",
+      "source": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/standard_01_05_rule_baseline001/00_05_entrance.npz",
+      "output": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_ports_probe001_05_minus",
+      "max_steps": 12500,
+      "skill": "05-"
+    },
+    "05-05-pp": {
+      "face": "R",
+      "source": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/standard_01_05_rule_baseline001/00_05_entrance.npz",
+      "output": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_05_arc_probe003",
+      "max_steps": 80000,
+      "skill": "05+"
+    },
+    "05-05-mm": {
+      "face": "R",
+      "source": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/standard_01_05_rule_baseline001/00_05_entrance.npz",
+      "output": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_ports_probe001_05_minus",
+      "max_steps": 12500,
+      "skill": "05-"
+    }
+  },
+  "edges": [
+    "05-05-pp",
+    "05-01-pm",
+    "01-05-mm",
+    "05-01-mp",
+    "01-05-pm",
+    "05-05-mm",
+    "05-01-mp"
+  ],
+  "skills": [
+    "05+",
+    "05+",
+    "01-",
+    "05-",
+    "01+",
+    "05-",
+    "05-",
+    "01+"
+  ],
+  "scramble": "R2 B U' L F2 D B' R U2 F'",
+  "first_entrance": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/standard_01_05_rule_baseline001/00_05_entrance.npz",
+  "exit_alignment_deg": 5.0,
+  "sign_draw": {
+    "seed": 10081591586634229323,
+    "eligible": 64,
+    "draws": 1
+  },
+  "predecessor": {
+    "path": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_live_chain_eight001",
+    "physics": 0,
+    "error": "duplicate repeated edge initialization before first physics step"
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "model": "/data/swj/dexterous_rubik/sda1/dexterous_rubik/runs/v15_speedup_v1/p0_baseline/rollouts/diagnostic_001/model.mjb",
+  "initial": "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/assets/calibration/middle-layer-brace.npz",
+  "backend": "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue",
+  "run": "standard_01_R_to_D_physical002",
+  "attempt": 2,
+  "experiment": "Four-port fixed rule baseline",
+  "output": "/data/swj/dexterous_rubik/sda1/dexterous_rubik/runs/v15_speedup_v1/standard_01_R_to_D_physical002",
+  "plan": {
+    "scramble": "B2 D' R2",
+    "solution": "R2 D B2",
+    "shortest_htm": 3,
+    "shortest_candidates": [
+      "R2 D B2"
+    ],
+    "expanded": [
+      "R'",
+      "R'",
+      "D",
+      "B",
+      "B"
+    ],
+    "final_work_face": "L",
+    "start_facelets": "DDUUUUUUUBBBLRRLRRFFRFFBRRBDDDDDUDDURLLRLLFFFLBBFBBFLL",
+    "steps_facelets": [
+      "DDFUUFUULBRRBRRBLLFFUFFURRUDDRDDBDDBRLLRLLFFFUBBUBBDLL",
+      "DDDUUUUUURRLRRLBBBFFFFFFRRLDDUDDUDDURLLRLLFFFBBBBBBRLL",
+      "DDDUUUUUURRLRRLRRLFFFFFFFFFDDDDDDUUURLLRLLRLLBBBBBBBBB",
+      "LLLUUUUUURRURRURRUFFFFFFFFFDDDDDDRRRDLLDLLDLLBBBBBBBBB",
+      "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB"
+    ],
+    "goal_facelets": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB",
+    "mechanical_initial_source": "six_face_r1_P08_Rprime_002",
+    "half_turn_realization": "R prime twice matches R2"
+  },
+  "entry": "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/standard_01_05_chain_r1/turn_entry_snapshot.npz",
+  "snapshot_module": "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/direct_01_entry_r7_cont100k001",
+  "budget": {
+    "physics_cap": 85000,
+    "gpu": 0,
+    "cpu_threads": 1,
+    "training_decisions": 0,
+    "host_memory_gib": 3
+  },
+  "acceptance": "Validate workspace-constrained carry in physics from exact 01 entrance, followed by live D regrasp and native D turn. Reuse prior D finger target only as a motor setpoint. Preserve previous workspace failure.",
+  "identity": {
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/standard_01_05_chain_r1/baseline.py": "09c75092ae8b6a1e940c74530e8197625bd194225b14e2f62ed0997e5c4658f4",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/standard_01_05_chain_r1/turn_entry_snapshot.npz": "7240ca17e3e2a55b984135901de65b1263a5c768998d39d9fcc46afb35d36890",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/standard_01_05_chain_r1/solve_plan.json": "cb54ecb2cd49be3a0a384e7c7bc791eb90e1a285fd1f097b01bee0ce778ec64f",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/standard_01_05_chain_r1/result.json": "e9c839bfb5dec60fe1d15fbe2dd344262025c9486bc3ce5edcf655b69b7adae4",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/runs/v15_speedup_v1/p0_baseline/rollouts/diagnostic_001/model.mjb": "9c042391ff27b3e07b5c97344cd48fdeb61ce9dd31dd5623f60dc1ccb3b11047",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/assets/calibration/middle-layer-brace.npz": "e581ae5837179ee3b4010e00144c8fca759010a73215e7e022c2f28922585c31",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/direct_01_entry_r7_cont100k001/snapshot_io.py": "abc87939072762f7008a38e0579e909be59f7da5f7b147e7a2e3973f313e3fa8",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/assets/calibration/opposed_grasps.json": "c24d3c1d9c1f251fdc917959f57606823871e59ae3d8a2b3d6348768dd05ea79",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/__init__.py": "cc8963b1f4243693cf67da0a4ba1390a9bc694100f0e9980fdd1b028eae79407",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/arm_tracking.py": "c5be92ae5801d60be272f0e977dc75d349dbbec8669061d1dc8b911f9f45df0e",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/calibrate.py": "be9b13252cc97da2cd4630fdab71104a5034f137ef0c40371f9091b5578afc45",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/chest.py": "be3d4e5128fee2a46ea98207ec1ba72b4b53de1f60a8dc3d2ea29c20c1d6d712",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/cli.py": "159914211464af00b08f58716c9ea122eb0cc2bc703a8eabf5f31f70c9023b7e",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/contact_transfer.py": "74aedb958a451853a40969a4ff0c4b518dc2fe61ed39bb6d7d0e44cadbfdf309",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/control.py": "ab665cec2ea0ba30e1ff1bca7ddbffcf5bb7a6607a3260eb3780adf4aeb0d848",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/cube.py": "25a4d19c6f40196f88b8ec9fac31aad58a9318bd9c78968ed099721a74b18354",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/fast.py": "0d274eab1a10483736e56f336d093163fc4c5c83fafcd7ff95ba4829cbb8ee28",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/mission.py": "7d7c8af85bb608e43831a86117dd0e1788538a610530bca37e13bc49a73659fc",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/model.py": "f301cc7288e5ca11afadee9c7e1d8cefec9810ca37d633f6c9bf2a02061bdfc5",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/passive.py": "c8768cb2b2de0b29ccdeeb32bba2ceae86c8c582c315551542f626a99c9da1cd",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/planning.py": "4f98eff0527ec07c5c0c8436a79513463d366ab0f5213157406f23a78a4d1b75",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/posture.py": "d3865c379738851c3bb2c444cc032b341867b1379716c50d0f387ce2cfd6938e",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/posture_audit.py": "7f3287154b44a7266bf55449f6c68c4988d16c709e0fa5f74a6fefd4b1932f8b",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/render.py": "19c0aaf3548d1db8f0071d505819c012ef3230b0989809ad95159c88d1ceaa4f",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/simulation.py": "55c9f8fcbe4cb58169f5b0ca3b11d4e594f3a2d3e4f19892ce3f2f406520044a",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/slices.py": "7b35e4e5eb81e61943a8104232d28ae9e48d9cf983c04d1919897ecbc5691792",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/standard_01_geometry_r1/physical.py": "bfabf9902cc6af95924e6a09b8b172e0050b7eb2becd79bd55cf2be0786bd9dc",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/runs/v15_speedup_v1/standard_01_R_to_D_geo002/result.json": "a823ebdde6a37abd85f4193162a89905c8c572288ffd6bf124c5a53a50514a7d",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/runs/v15_speedup_v1/standard_01_05_rule_baseline001/04_01_entrance.npz": "0a08603c39d992ecefb538e816fb4c015beed3249c3419b335747b406df499ed",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/standard_01_geometry_r1/physical_strict.py": "c3918a722c49db91e70c65a6d17bb83adfa1473d6c565f0c95d74de61a4dcd53",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/runs/v15_speedup_v1/standard_01_R_to_D_geo003/result.json": "95fd9555bcc8ded9297bdd825c2ed16cb9d9351fb20cdc219f9c4fc8f5b5a909",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/runs/v15_speedup_v1/standard_01_R_to_D_physical001/result.json": "0283d76b0660aa9c71ed3e95fdd7f028b285fe02e8d77d2b0f3df5f1b7c29e6e",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/standard_01_geometry_r1/strict_joint_path.py": "eb4abe2e9a6e06a50b2ebe82ad4112a121c03d4ff6454d7816e4ff470732289e",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/standard_01_geometry_r1/D_reference.npz": "81836df34b3ff1c8154f3adc3a220d264f0d97fa31e14d4ac0bd838f046cc360"
+  },
+  "source": "/data/swj/dexterous_rubik/sda1/dexterous_rubik/runs/v15_speedup_v1/standard_01_05_rule_baseline001/04_01_entrance.npz",
+  "selection": {
+    "mode": "parked_geometry_only",
+    "goal_center": [
+      0.3998760489714483,
+      0.07363214495116181,
+      1.5088717987224036
+    ],
+    "goal_R": [
+      [
+        0.6192743132791743,
+        0.782127549971243,
+        0.06910731139747717
+      ],
+      [
+        0.2465201417072549,
+        -0.2772426449570051,
+        0.9286357388932858
+      ],
+      [
+        0.7454710890740446,
+        -0.5580439152909247,
+        -0.3644994430195103
+      ]
+    ],
+    "target_left_arm": [
+      -2.1516499341161235,
+      -0.0320572725948763,
+      -2.2365419227417744,
+      -0.7755649846667793,
+      -2.7150092674491275,
+      -1.3144639903568516,
+      1.62315520435
+    ],
+    "nodes": 116
+  },
+  "closed_hand_reference": "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/standard_01_geometry_r1/D_reference.npz"
+}

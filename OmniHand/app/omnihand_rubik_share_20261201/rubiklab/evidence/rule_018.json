@@ -1,0 +1,80 @@
+{
+  "new_physics_steps": 98273,
+  "physical_full_solve": true,
+  "original_event_failures": 0,
+  "completed_moves": [
+    "D",
+    "F'",
+    "U2",
+    "R",
+    "B'",
+    "D'",
+    "L2",
+    "F",
+    "U'",
+    "R'"
+  ],
+  "state_resets_after_time0": 0,
+  "events": [
+    {
+      "t": 1.8549999999999065,
+      "kind": "completed move",
+      "move": "D",
+      "completed": 1
+    },
+    {
+      "t": 9.811000000000002,
+      "kind": "completed move",
+      "move": "F'",
+      "completed": 2
+    },
+    {
+      "t": 19.325000000000635,
+      "kind": "completed move",
+      "move": "U2",
+      "completed": 3
+    },
+    {
+      "t": 30.529000000014328,
+      "kind": "completed move",
+      "move": "R",
+      "completed": 4
+    },
+    {
+      "t": 41.948999999992935,
+      "kind": "completed move",
+      "move": "B'",
+      "completed": 5
+    },
+    {
+      "t": 52.229999999968975,
+      "kind": "completed move",
+      "move": "D'",
+      "completed": 6
+    },
+    {
+      "t": 62.96599999994395,
+      "kind": "completed move",
+      "move": "L2",
+      "completed": 7
+    },
+    {
+      "t": 75.9709999999987,
+      "kind": "completed move",
+      "move": "F",
+      "completed": 8
+    },
+    {
+      "t": 88.10200000005662,
+      "kind": "completed move",
+      "move": "U'",
+      "completed": 9
+    },
+    {
+      "t": 98.12300000010447,
+      "kind": "completed move",
+      "move": "R'",
+      "completed": 10
+    }
+  ]
+}

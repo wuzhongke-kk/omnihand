@@ -1,0 +1,19 @@
+{
+  "completed_moves": [
+    "D",
+    "F'",
+    "U2",
+    "R",
+    "B'",
+    "D'",
+    "L2",
+    "F",
+    "U'",
+    "R'"
+  ],
+  "new_physics_steps": 87258,
+  "physical_full_solve": true,
+  "original_event_failures": 0,
+  "state_resets_after_time0": 0,
+  "native_speed_compliant": true
+}

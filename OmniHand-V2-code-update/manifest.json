@@ -1,0 +1,25 @@
+{
+  "base_release": "offline-20261201",
+  "files": {
+    "app/omnihand_rubik_share_20261201/rubiklab/cli.py": {
+      "old": "7e38d6abd19989651cacfdbbe11a7b14c11cdf490da43f690cdcd3b47ba2b449",
+      "new": "f928df5ef0f2b39b11713a8d56619227a4243433f52efa925a0f4a75122c0265"
+    },
+    "app/omnihand_rubik_share_20261201/rubiklab/web.py": {
+      "old": "ab0accf862e36ac68205d068c8825a6b7d0f8cbf1ebbc2fcda79be5181ef32e5",
+      "new": "490e42881b499127316188ef3304f592d6f1096bd7ac2630e3e61b06747ecfd1"
+    },
+    "app/omnihand_rubik_share_20261201/rubiklab/progress.py": {
+      "old": null,
+      "new": "60ceadae4869a4a2e09a2113848bd7831368333f6ca81874883881d329dc8c76"
+    },
+    "app/omnihand_rubik_share_20261201/rubiklab/vendor/solver_v2/execute.py": {
+      "old": "9fb47efdd56674c65d3992b7a4f23a1f0ae1f282b0ae5e58701ee9d5c668f95b",
+      "new": "7204b2578ed54e5be0cd4dafcfadea6c9067ba110d4bfb6ecd14fca52a490333"
+    },
+    "app/omnihand_rubik_share_20261201/rubiklab/vendor/solver_v2/branch_trials.py": {
+      "old": null,
+      "new": "070a0062e946b69c71befac8335101cc81a08b4f7cd09a8f561e948a323e3115"
+    }
+  }
+}

@@ -1,0 +1,500 @@
+"""Run the signed skill chain in a single continuously integrated MuJoCo state."""
+import json
+from pathlib import Path
+import sys
+import types
+
+import mujoco
+import numpy as np
+from stable_baselines3 import PPO
+
+from turn_regrasp import prepare_turn_entry
+from flip_support_entry_r2 import prepare_left
+
+registration = Path(sys.argv[1])
+cfg = json.loads(registration.read_text())
+root = Path(cfg['output'])
+trainer = Path(cfg['train_source'])
+sys.path.insert(0,str(trainer.parent))
+
+def save(name,payload):
+    path=root/name
+    tmp=path.with_suffix('.tmp')
+    tmp.write_text(json.dumps(payload,indent=2)+'\n')
+    tmp.replace(path)
+
+def stopped():
+    return (root/'stop_requested.json').exists()
+
+def load(case_key):
+    source=trainer.read_text().split('\nif audit_only:\n')[0]
+    def change(a,b):
+        nonlocal source
+        assert source.count(a)==1,a
+        source=source.replace(a,b)
+    change("""        ns['refresh'](self.m,self.d,raw['integration'])
+        self.c.command[:]=raw['command']
+        self.run.target[:]=self.d.qpos
+        self.run.target[self.c.actq]=self.c.command
+        self.base_target=self.run.target.copy()
+        mujoco.mj_forward(self.m,self.d)""",
+"""        assert (options or {}).get('live')
+        self.base_target=self.run.target.copy()""")
+    change("        self.mission.history=self.meta['chest_history']","        self.start_history=self.mission.history")
+    change("""        self.mission.closed={'r':True,'l':True}
+        self.mission.strength={'r':2.,'l':2.}
+        self.mission.weight={'r':.46,'l':.46}""","        # Keep live support and control from the upstream skill.")
+    change("        self.mission.right_spin=float('nan')","        # Keep live approach orientation.")
+    change("""        if self.run.cube.decode(self.d)[0]!=self.expected: raise RuntimeError('Source grid mismatch')""",
+           """        if self.run.cube.decode(self.d,tolerance_deg=5.)[0]!=self.expected:
+            raise RuntimeError('Live exit has wrong cubie arrangement or exceeds the 5-degree exit decoding limit')""")
+    change("allowed.add(ns['stickers'](self.meta['chest_history']+' '+token))",
+           "allowed.add(ns['stickers'](self.start_history+' '+token))")
+    change("self.mission.approach('r',face,(180.,90.,0.,270.))",
+           "self.mission.approach('r',face,getattr(self,'next_spin_candidates',(180.,90.,0.,270.)))")
+    name='registered_live_'+case_key.replace('-','_')
+    module=types.ModuleType(name)
+    module.__file__=str(trainer)
+    sys.modules[name]=module
+    sys.argv[2:]=[case_key]
+    exec(compile(source,str(trainer),'exec'),module.__dict__)
+    return module
+
+# Read the scrambled facelets through the same MuJoCo decoder used for verification.
+# Read the captured physical entry without constructing a new scramble.
+backend=json.loads(Path(cfg['baseline']).with_name('registration.json').read_text())
+sys.path.insert(0,backend['backend']+'/src')
+from a3_rubik.cube import CubeState
+from autonomous_signed_solver_r3 import plan_from_facelets, plan_registered_route
+from autonomous_signed_solver_r2 import plan_registered_route as reproduce_start_plan
+scratch_model=mujoco.MjModel.from_binary_path(backend['model'])
+scratch=mujoco.MjData(scratch_model)
+scratch_cube=CubeState(scratch_model)
+with np.load(cfg['first_entrance'],allow_pickle=False) as entry:
+    snapshot={k:entry[k] for k in entry.files}
+metadata=json.loads(snapshot['metadata'].item())
+mujoco.mj_setState(scratch_model,scratch,snapshot['integration'],mujoco.mjtState.mjSTATE_INTEGRATION)
+mujoco.mj_kinematics(scratch_model,scratch)
+cfg['initial_work_face']=metadata['face']
+initial_read,angle=scratch_cube.decode(scratch)
+if initial_read is None:
+    raise RuntimeError(f'Cannot decode initial facelets: {angle:.3f} deg')
+symbolic_plan=plan_from_facelets(initial_read,cfg['initial_work_face'])
+plan=reproduce_start_plan(initial_read,cfg['initial_work_face'],None,frozenset(cfg['cases']),
+                           blocked_first=tuple(x for x in ('05+','05-','01+','01-') if x!=('05+' if metadata['clockwise'] else '05-')))
+plan['minimum_proven']=symbolic_plan['minimum_proven']
+baseline_plan=json.loads(Path(cfg['baseline_status']).with_name('solver_plan.json').read_text())
+if plan['skills']!=baseline_plan['skills'] or plan['planned_turns']!=baseline_plan['planned_turns']:
+    raise RuntimeError('Paired comparison plan does not match the original run')
+if not plan['skills'] or not plan['skills'][0].startswith('05'):
+    raise RuntimeError('Current execution entry requires a first layer turn')
+cfg.update(plan)
+def signed_edge(a,b):
+    return f"{a[:2]}-{b[:2]}-{'p' if a[-1]=='+' else 'm'}{'p' if b[-1]=='+' else 'm'}"
+cfg['edges']=[signed_edge(a,b) for a,b in zip(cfg['skills'],cfg['skills'][1:])]
+cfg['preferred_flip_exit_spins']={str(j):[90.,180.,0.,270.] for j,(a,b) in
+    enumerate(zip(cfg['skills'],cfg['skills'][1:]),1) if a.startswith('01') and b=='05-'}
+save('solver_plan.json',dict(plan,edges=cfg['edges'],input_pose_angle_deg=angle,
+     caller_supplied_sequence=False))
+modules={key:load(key) for key in dict.fromkeys(cfg['edges'])}
+first=modules[cfg['edges'][0]]
+base=first.test
+run,mission=base.run,base.mission
+native=first.ns
+from a3_rubik.cube import facelets,move_rotation
+planned_turns=iter(cfg['planned_turns'])
+
+# Ensure a single stop sentinel and global step cap apply even inside native plans.
+previous_advance=mission.ctx.advance
+def guarded_advance(ticks):
+    if stopped():raise native['ExperimentStop']('stop_requested')
+    if round(base.d.time/.001)+ticks>cfg['budget']['physics_cap']:
+        raise native['ExperimentStop']('global_physics_budget')
+    previous_advance(ticks)
+mission.ctx.advance=guarded_advance
+
+native['refresh'](base.m,base.d,snapshot['integration'])
+base.c.command[:]=snapshot['command']
+run.target[:]=snapshot['target']
+base.d.time=0.
+mujoco.mj_forward(base.m,base.d)
+for name in ('history','closed','strength','weight','right_face','right_spin','top'):
+    setattr(mission,name,metadata[name])
+mission.closed_hand={'l':snapshot['close_l'].copy(),'r':snapshot['close_r'].copy()}
+mission.station=snapshot['station'].copy()
+run.steps=0
+run.qtrace=[base.d.qpos.copy()]
+run.trace_steps=[0]
+run.peak_speed=run.peak_penetration=0.
+run.active_stage='first_skill'
+run.first_command_start=0
+run.active_native=None
+run.frozen_root=np.r_[base.d.xpos[run.cube.root],base.d.xquat[run.cube.root]]
+if not np.array_equal(base.d.qpos,scratch.qpos):
+    raise RuntimeError('loaded execution configuration differs from skill entry')
+initial=run.cube.decode(base.d)[0]
+assert initial==cfg['planned_from']==native['stickers'](mission.history)
+
+def relative_expected(action):
+    if run.cube.decode(base.d,tolerance_deg=cfg['exit_alignment_deg'])[0] is None:
+        raise native['ExperimentStop']('upstream exit cubie orientation unresolved')
+    rot=base.d.xmat[run.cube.root].reshape(3,3)
+    items=[dict(c=c,R=np.rint(rot.T@base.d.xmat[b].reshape(3,3))) for b,c in run.cube.items]
+    if action:
+        axis,change=move_rotation(action)
+        for i in items:
+            if axis@(i['R']@i['c'])>.5:i['R']=np.rint(change@i['R'])
+    return facelets(items)[0]
+
+def relaxed_turn_exit(label,history=None,seconds=1.5):
+    if not label.startswith('layer '):
+        return original_expect(label,history=history,seconds=seconds)
+    # Reuse the original bounded contact-only settle fallback, while allowing
+    # a recognizable cubie arrangement with residual angle to pass ownership.
+    if isinstance(history,str) and history.startswith(mission.history+' '):
+        expected=relative_expected_reference
+    else:
+        expected=native['stickers'](history or mission.history)
+    deadline=base.d.time+seconds
+    while True:
+        state,error=run.cube.decode(base.d,tolerance_deg=cfg['exit_alignment_deg'])
+        if state==expected:
+            run.events.append(dict(t=float(base.d.time),kind='live layer exit',actual=state,
+                                   expected=expected,angle_error_deg=error))
+            return
+        if base.d.time>=deadline:
+            raise RuntimeError(f'{label}: relative exit check failed at {error:.3f} deg')
+        mission.hold(.1)
+
+def exit_record(expected):
+    state,align=run.cube.decode(base.d,tolerance_deg=cfg['exit_alignment_deg'])
+    strict=run.cube.decode(base.d)[0]
+    return dict(expected=expected,actual=state,relative_pass=state==expected,angle_deg=align,
+                strict_aligned=strict==expected,speed_ratio=run.speed_ratio,
+                pads_n=run.contacts()[0].tolist(),peak_speed=run.peak_speed,
+                peak_penetration_mm=run.peak_penetration*1000.,global_steps=round(base.d.time/.001))
+
+original_expect=mission.expect
+native_stable=run.stable
+results=[]
+replans=[]
+rejected_edges=set()
+recovered_edges=set()
+global_trace=[]
+failure=None
+
+def capture_trace(start):
+    end=round(base.d.time/.001)
+    for tick,q in zip(run.trace_steps,run.qtrace):
+        if start+tick<=end and (not global_trace or start+tick>global_trace[-1][0]):
+            global_trace.append((start+tick,q.copy()))
+    if not global_trace or end>global_trace[-1][0]:global_trace.append((end,base.d.qpos.copy()))
+
+def publish(state):
+    save('status.json',dict(state=state,initial=initial,entry_snapshot=cfg['first_entrance'],
+        planned_skills=cfg['skills'],replans=replans,completed=sum(bool(x.get('passed')) for x in results),
+        total_physics=round(base.d.time/.001),failure=failure,rows=results,
+        final_facelets=run.cube.decode(base.d)[0],solved=run.cube.decode(base.d)[0]==cfg['solved_facelets']))
+
+def apply_turn_entry(row, face, clockwise, expected, trigger):
+    entry = prepare_turn_entry(
+        run, face, clockwise, expected,
+        retime=first.fixed_fast_01, parameters=cfg['entry_retime'], trigger=trigger,
+    )
+    row.update(native_entry_adapter_ms=entry.elapsed_ms,
+               adapter_peak_speed=entry.peak_speed, adapter_peak_penetration_mm=entry.peak_penetration_mm,
+               adapter_right_spin_deg=entry.wrist_spin_deg, regrasp_trigger=entry.trigger)
+
+
+native_quarter=mission.quarter
+native_execute=mission.execute
+def execute_quarter_time(path, moving, seconds=3., **kwargs):
+    if moving==['r'] and seconds==6.:
+        seconds=cfg['quarter_seconds']
+    return native_execute(path,moving,seconds,**kwargs)
+mission.execute=execute_quarter_time
+def capture_quarter_entry(face, clockwise):
+    planned_path=mission.stroke_path(face,clockwise)
+    entry=dict(index=progress_index,face=face,clockwise=bool(clockwise),history=mission.history,
+               closed=mission.closed.copy(),strength=mission.strength.copy(),weight=mission.weight.copy(),
+               right_face=mission.right_face,right_spin=mission.right_spin,top=mission.top,
+               relaxed_exit=(progress_index<len(cfg['skills'])),
+               original_timestep=float(base.m.opt.timestep), t=float(base.d.time))
+    snapshot=root/f"quarter_{progress_index:02d}_entry.npz"
+    np.savez_compressed(snapshot,integration=native['integration_state'](base.m,base.d),
+                        command=base.c.command.copy(),target=run.target.copy(),station=mission.station.copy(),
+                        close_l=mission.closed_hand['l'].copy(),close_r=mission.closed_hand['r'].copy(),
+                        planned_path=planned_path,metadata=json.dumps(entry, default=lambda value: value.item()))
+    return native_quarter(face,clockwise)
+mission.quarter=capture_quarter_entry
+
+
+first_clockwise=cfg['skills'][0].endswith('+')
+first_face=cfg['initial_work_face']
+first_token=first_face+('' if first_clockwise else "'")
+row=dict(index=1,skill=cfg['skills'][0],operation=first_token,passed=False)
+progress_index=1
+try:
+    assert first_token==next(planned_turns)
+    relative_expected_reference=relative_expected(first_token)
+    mission.expect=relaxed_turn_exit
+    original_stroke_path=mission.stroke_path
+    mission.stroke_path=lambda *args,**kwargs:snapshot['planned_path']
+    try:
+        mission.quarter(first_face,first_clockwise)
+    finally:
+        mission.stroke_path=original_stroke_path
+    mission.expect=original_expect
+    row.update(exit_record(relative_expected_reference))
+    row['passed']=row['relative_pass']
+    results.append(row)
+    capture_trace(0)
+    publish('running')
+    if not row['passed']:raise native['ExperimentStop']('first signed turn relative mismatch')
+    i=2
+    original_plan=list(cfg['skills'])
+    blocked_first=set()
+    while i<=len(cfg['skills']):
+        target=cfg['skills'][i-1]
+        edge=signed_edge(cfg['skills'][i-2],target)
+        progress_index=i
+        if stopped():raise native['ExperimentStop']('stop_requested')
+        if edge not in modules:
+            modules[edge]=load(edge)
+        mod=modules[edge]
+        test=mod.test
+        # The policy wraps the same live controller and integration state.
+        test.run,test.mission,test.m,test.d,test.c=run,mission,base.m,base.d,base.c
+        test.arm=base.c.armq['r']
+        next_skill=cfg['skills'][i] if i<len(cfg['skills']) else None
+        test.next_spin_candidates=(90.,180.,0.,270.) if target.startswith('01') and next_skill=='05-' else (180.,90.,0.,270.)
+        mod.case['face']=mission.right_face
+        face=mission.right_face
+        token=(face+("'" if target.endswith('-') else '')) if target.startswith('05') else None
+        start=round(base.d.time/.001)
+        row=dict(index=i,skill=target,edge=edge,operation=token,working_face=face,passed=False,
+                 start_global_steps=start,checkpoint=cfg['cases'][edge]['verification_checkpoint'])
+        if token and token!=next(planned_turns):
+            raise native['ExperimentStop']('actual logical turn differs from frozen inverse-scramble plan')
+        relative_expected_reference=relative_expected(token)
+        prepared_same_turn = mod.case['edge']=='05_to_05'
+        if prepared_same_turn and cfg['trial']=='same_grip':
+            try:
+                mission.stroke_path(face,target.endswith('+'))
+            except native['PlanningFailure'] as exc:
+                row['same_grip']=dict(accepted=False,reason=str(exc))
+            else:
+                run.steps=0
+                run.qtrace=[base.d.qpos.copy()]
+                run.trace_steps=[0]
+                run.peak_speed=run.peak_penetration=0.
+                run.active_stage='direct_same_grip'
+                try:
+                    run.stable(native['stickers'](mission.history),'dual')
+                    mission.stroke_path(face,target.endswith('+'))
+                except native['PlanningFailure'] as exc:
+                    row['same_grip']=dict(accepted=False,reason=str(exc))
+                    capture_trace(start)
+                else:
+                    row.update(same_grip=dict(accepted=True),checkpoint=None,entry_pass=True)
+                    mission.expect=relaxed_turn_exit if i<len(cfg['skills']) else original_expect
+                    try:
+                        mission.quarter(face,target.endswith('+'))
+                        run.stable(relative_expected_reference,'dual')
+                    finally:
+                        mission.expect=original_expect
+                    row.update(exit_record(relative_expected_reference))
+                    row['passed']=row['strict_aligned']
+                    results.append(row)
+                    capture_trace(start)
+                    publish('running')
+                    if not row['passed']:
+                        raise native['ExperimentStop']('direct same-grip turn grid mismatch')
+                    blocked_first.clear()
+                    i+=1
+                    continue
+        if mod.case['edge']=='01_to_05' or prepared_same_turn:
+            indices=[int(np.flatnonzero(base.c.actq==joint)[0]) for joint in base.c.armq['r']]
+            frozen_goal=test.goal_snapshot['command'][indices]
+            before_error=float(np.linalg.norm(base.d.qpos[base.c.armq['r']]-frozen_goal))
+            row['frozen_wrist_error_rad']=before_error
+            if before_error>.12 or prepared_same_turn:
+                run.steps=0
+                run.qtrace=[base.d.qpos.copy()]
+                run.trace_steps=[0]
+                run.peak_speed=run.peak_penetration=0.
+                run.active_stage='native_turn_entry_regrasp'
+                trigger = 'same_face_repeat' if prepared_same_turn else 'live_wrist_mismatch'
+                apply_turn_entry(row, face, target.endswith('+'), native['stickers'](mission.history), trigger)
+                # Preserve physical state, capture native entry reference for the residual only.
+                capture_trace(start)
+                row['adapter_end_step']=round(base.d.time/.001)
+        recovery_key=(native['stickers'](mission.history),face,cfg['skills'][i-2],target)
+        if i in cfg['support_steps'] or (face=='U' and target=='01-') or recovery_key in recovered_edges:
+            run.steps=0
+            run.qtrace=[base.d.qpos.copy()]
+            run.trace_steps=[0]
+            run.peak_speed=run.peak_penetration=0.
+            run.active_stage='left_support_alignment'
+            try:
+                settings=cfg['u_support_reference'] if face=='U' else cfg.get('support_step_references',{}).get(str(i),cfg['support_reference'])
+                try:
+                    row['support_adapter']=prepare_left(run,settings,first.fixed_fast_01,
+                                                        cfg['support_retime'],native['ExperimentStop'])
+                except native['PlanningFailure'] as exc:
+                    # The native approach rejects all candidates before motion on this error.
+                    grid=native['stickers'](mission.history)
+                    pads,_=run.contacts()
+                    if (recovery_key not in recovered_edges or str(exc)!=f'no native l approach pose for {face}'
+                            or mission.closed['l'] or min(pads[2:])<.5 or run.cube.decode(base.d)[0]!=grid):
+                        raise
+                    row['reference_support_rejected']=str(exc)
+                    with first.fixed_fast_01(mission,cfg['support_retime']):
+                        spin=mission.approach('l',face,(0.,-90.,90.,180.))
+                    run.stable(grid,'dual')
+                    row['support_adapter']=dict(time_ms=round(base.d.time/.001)-start,native_spin_deg=spin)
+            finally:
+                capture_trace(start)
+                row['adapter_end_step']=round(base.d.time/.001)
+        if token in ('F','U') and cfg['skills'][i-2].startswith('01'):
+            prior_goal=mission.grasp_goal
+            def lower_contact_sector(side, work_face, spin):
+                position, rotation=prior_goal(side,work_face,spin)
+                if side=='l':
+                    position=position+mission.frame(work_face)[:,2]*.012
+                return position,rotation
+            time0=round(base.d.time/.001)
+            run.steps=0
+            run.qtrace=[base.d.qpos.copy()]
+            run.trace_steps=[0]
+            run.peak_speed=run.peak_penetration=0.
+            mission.grasp_goal=lower_contact_sector
+            try:
+                with first.fixed_fast_01(mission,cfg['entry_retime']):
+                    mission.release('l')
+                    mission.approach('l',face,(-90.,0.,90.,180.))
+                run.stable(native['stickers'](mission.history),'dual')
+            finally:
+                mission.grasp_goal=prior_goal
+                capture_trace(time0)
+                row['adapter_end_step']=round(base.d.time/.001)
+                row['left_support_ms']=row['adapter_end_step']-time0
+        saved_track = test.track
+        saved_lead = mod.case.get('controlled_lead_ms')
+        if prepared_same_turn:
+            test.track = None
+            mod.case.pop('controlled_lead_ms',None)
+        try:
+            obs,_=test.reset(options={'nominal':True,'live':True})
+        finally:
+            if prepared_same_turn and saved_lead is not None:
+                mod.case['controlled_lead_ms'] = saved_lead
+        if row.get('native_entry_adapter_ms'):
+            test.goal_arm=run.target[base.c.armq['r']].copy()
+            test.nominal_xyz,test.nominal_rot=mission.cube_pose()
+            obs=test.obs()
+        saved_flip_parameters=mod.cfg['fast01_parameters']
+        if target.startswith('01'):
+            mod.cfg['fast01_parameters']=cfg.get('faster_flip_parameters',saved_flip_parameters)
+        model=PPO.load(cfg['cases'][edge]['verification_checkpoint'],device='cpu')
+        info={}
+        done=False
+        if target.startswith('05') and i<len(cfg['skills']):
+            mission.expect=relaxed_turn_exit
+            run.stable=lambda *args,**kwargs:None
+        try:
+            while not done and not stopped():
+                obs,_,done,_,info=test.step(model.predict(obs,deterministic=True)[0])
+        finally:
+            mission.expect=original_expect
+            run.stable=native_stable
+            test.track=saved_track
+            mod.cfg['fast01_parameters']=saved_flip_parameters
+        row.update(exit_record(relative_expected_reference))
+        if target.startswith('01'):
+            row.update(requested_right_spins=list(test.next_spin_candidates),actual_right_spin_deg=mission.right_spin)
+        row.update(entry_pass=info.get('bridge_pass'),entry_stable_ms=info.get('stable_ms'),
+                   bridge_ms=info.get('time_ms'),tail_ms=info.get('tail_physics'),
+                   native_full=info.get('full_skill_pass'),unsafe=info.get('unsafe'),
+                   reason=info.get('reason'),plan_error=info.get('plan_error'),tail_error=info.get('tail_error'),retreat_mm=info.get('retreat_mm'), gate_resets=info.get('gate_resets'),longest_stable_ms=info.get('longest_stable_ms'),bridge_position_mm=info.get('position_mm'), bridge_rotation_deg=info.get('rotation_deg'))
+        row['passed']=bool(done and row['relative_pass'] and row['native_full'] and not row['unsafe'])
+        results.append(row)
+        capture_trace(row.get('adapter_end_step',start))
+        publish('running')
+        if not row['passed']:
+            why=row['tail_error'] or row['plan_error'] or row['reason'] or 'relative skill verification failed'
+            grid=run.cube.decode(base.d)[0]
+            if (row['entry_pass'] or row['tail_ms'] or row['unsafe'] or stopped()
+                    or grid!=native['stickers'](mission.history)):
+                raise native['ExperimentStop'](why)
+            blocked_first.add(target)
+            failed_key=(grid,mission.right_face,cfg['skills'][i-2],target)
+            if cfg['trial']=='online_recovery' and target.startswith('01') and failed_key not in recovered_edges:
+                # Retry the same symbolic edge only after a physical support change.
+                # One recovery per grid, working face and signed edge.
+                retry_regrasp=True
+            else:
+                retry_regrasp=False
+                rejected_edges.add(failed_key)
+            # Only unstarted bridges with a verified, stable cube can change route.
+            # Any reacquisition is physical and must pass the original dual-support gate.
+            results.pop()
+            replan=dict(index=i,rejected=target,why=why,face=mission.right_face,facelets=grid,
+                        failed_attempt=row,blocked_first=sorted(blocked_first))
+            replans.append(replan)
+            metadata={k:getattr(mission,k) for k in ('history','closed','strength','weight','right_face','right_spin','top')}
+            metadata.update(rejected=target,edge=edge,index=i)
+            snapshot_path=root/f'recovery_{i:02d}_{len(replans):02d}.npz'
+            np.savez_compressed(snapshot_path,integration=native['integration_state'](base.m,base.d),
+                                command=base.c.command.copy(),target=run.target.copy(),
+                                station=mission.station.copy(),close_l=mission.closed_hand['l'].copy(),
+                                close_r=mission.closed_hand['r'].copy(),
+                                metadata=json.dumps(metadata,default=lambda value:value.item()))
+            replan['snapshot']=snapshot_path.name
+            recovery_start=round(base.d.time/.001)
+            run.steps=0
+            run.qtrace=[base.d.qpos.copy()]
+            run.trace_steps=[0]
+            try:
+                if min(run.contacts()[0][2:])<.5:
+                    run.stable(grid,'left')
+                    mission.closed['r']=False
+                    spins=(90.,180.,0.,270.) if retry_regrasp else (180.,90.,0.,270.)
+                    mission.right_spin=mission.approach('r',mission.right_face,spins)
+                    replan['right_reacquired_spin_deg']=float(mission.right_spin)
+                run.stable(grid,'dual')
+            finally:
+                capture_trace(recovery_start)
+            if retry_regrasp:
+                recovered_edges.add(failed_key)
+                replan['recovery_steps']=round(base.d.time/.001)-recovery_start
+                replan['retry_after_support_change']=True
+                replan['blocked_first']=[]
+                blocked_first.clear()
+                publish('running')
+                continue
+            update=plan_registered_route(grid,mission.right_face,cfg['skills'][i-2],frozenset(cfg['cases']),
+                                          blocked_first=tuple(sorted(blocked_first)),
+                                          blocked_edges=rejected_edges)
+            cfg['skills']=cfg['skills'][:i-1]+update['skills']
+            planned_turns=iter(update['planned_turns'])
+            replan['new_plan']=update
+            replan['recovery_steps']=round(base.d.time/.001)-recovery_start
+            publish('running')
+            continue
+        blocked_first.clear()
+        i+=1
+    strict_final=run.cube.decode(base.d)[0]
+    if strict_final!=cfg['solved_facelets'] or strict_final!=native['stickers'](mission.history):
+        raise native['ExperimentStop']('final 3 degree grid check failed')
+except Exception as exc:
+    failure=dict(index=progress_index,type=type(exc).__name__,error=str(exc))
+    if not results or results[-1]['index']!=progress_index:
+        row['reason']=str(exc)
+        results.append(row)
+        capture_trace(row.get('adapter_end_step',row.get('start_global_steps',0)))
+finally:
+    publish('stopped' if stopped() else 'failed' if failure else 'complete')
+    save('events.json',run.events)
+    if global_trace:
+        np.savez_compressed(root/'trace.npz',steps=[t for t,_ in global_trace],qpos=np.asarray([q for _,q in global_trace]))

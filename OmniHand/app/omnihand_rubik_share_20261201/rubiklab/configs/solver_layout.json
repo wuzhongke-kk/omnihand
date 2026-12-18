@@ -1,0 +1,34 @@
+{
+  "first_entrances": [
+    {
+      "face": "F",
+      "clockwise": false
+    },
+    {
+      "face": "F",
+      "clockwise": true
+    },
+    {
+      "face": "U",
+      "clockwise": false
+    },
+    {
+      "face": "U",
+      "clockwise": true
+    }
+  ],
+  "solved_facelets": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB",
+  "cases": {
+    "05-01-mp": true,
+    "05-01-pm": true,
+    "01-05-pm": true,
+    "01-05-mm": true,
+    "05-01-pp": true,
+    "05-05-pp": true,
+    "01-05-pp": true,
+    "05-05-mm": true,
+    "01-05-mp": true,
+    "05-01-mm": true,
+    "01-01-pp": true
+  }
+}

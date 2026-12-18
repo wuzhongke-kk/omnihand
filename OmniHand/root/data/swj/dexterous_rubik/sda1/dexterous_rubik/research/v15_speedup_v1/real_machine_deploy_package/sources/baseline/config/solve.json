@@ -1,0 +1,11 @@
+{
+  "name": "smooth-arm-handover",
+  "duration_limit": 180.0,
+  "scene_sha256": "277efe80b360ba0dd78eb839e11d777daed018fd8e872895957107ca15fba7f6",
+  "chest_program": "assets/motion/smooth-arm-handover.npz",
+  "initial_grasp": "assets/calibration/middle-layer-brace.npz",
+  "slice_drift_limit_deg": {
+    "middle": 3.0,
+    "edge": 5.0
+  }
+}

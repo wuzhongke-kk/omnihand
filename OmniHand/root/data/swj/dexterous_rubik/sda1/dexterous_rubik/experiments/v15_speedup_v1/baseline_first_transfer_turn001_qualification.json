@@ -1,0 +1,8 @@
+{
+  "qualification": "first_transfer_and_turn_passed",
+  "raw_status_preserved": "stopped_for_diagnosis",
+  "reason": "Bounded prefix reached11835 with null failure and D/F-prime completion; not a full-solve claim.",
+  "new_physics_steps": 9811,
+  "native_speed_peak": 0.5735066819657488,
+  "original_event_failures": 0
+}

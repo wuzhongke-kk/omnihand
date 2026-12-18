@@ -1,0 +1,19 @@
+{
+  "experiment": "05_to_01 fixed-action physical composition",
+  "run": "direct_05_01_fixed_carry001",
+  "attempt": 1,
+  "budget": {
+    "transition_physics": 1000,
+    "carry_physics": 6800,
+    "wall_seconds": 150,
+    "gpu": 0,
+    "training_steps": 0
+  },
+  "identity": {
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/direct_05_01_reward_r2/fixed_carry.py": "5b93d8ddbdb6dbf240820f9d2475e567d1e874fca1f2e03675924ad12df667b1",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/direct_05_01_reward_r2/turn_to_carry_probe.py": "23fa40dec1ae768ad9818f0ea9eb93c04ba1daaa7a1d96408457758a0d86d058",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/direct_05_01_reward_r2/registration_probe.json": "6325eef0daad2f34ba251ae61b88c19c4c441131ef6804f7810498a7b3e5c70b",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/direct_01_carry_four001/run.py": "71806c1b2504da72b04b74e4adb0690214a85ef8606c4c51fbf90ea4580c0888"
+  },
+  "acceptance": "Fixed-action benchmark with actual U whole-cube carry from live transition terminal. Same 54, native safety, left loaded and right free, 100 ms stable."
+}

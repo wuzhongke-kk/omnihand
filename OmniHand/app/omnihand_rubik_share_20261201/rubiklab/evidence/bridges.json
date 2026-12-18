@@ -1,0 +1,74 @@
+{
+  "01-01-pp": [
+    {
+      "mode": "zero",
+      "reason": "entry_passed",
+      "full_skill_pass": true,
+      "unsafe": false,
+      "time_ms": 1430,
+      "tail_physics": 8300
+    },
+    {
+      "mode": "actor",
+      "reason": "entry_passed",
+      "full_skill_pass": true,
+      "unsafe": false,
+      "time_ms": 570,
+      "tail_physics": 8240
+    }
+  ],
+  "01-05-pm": [
+    {
+      "mode": "zero",
+      "reason": "entry_passed",
+      "full_skill_pass": true,
+      "unsafe": false,
+      "time_ms": 100,
+      "tail_physics": 6500
+    },
+    {
+      "mode": "actor",
+      "reason": "entry_passed",
+      "full_skill_pass": true,
+      "unsafe": false,
+      "time_ms": 100,
+      "tail_physics": 6500
+    }
+  ],
+  "05-01-mm": [
+    {
+      "mode": "zero",
+      "reason": "entry_passed",
+      "full_skill_pass": true,
+      "unsafe": false,
+      "time_ms": 1440,
+      "tail_physics": 7740
+    },
+    {
+      "mode": "actor",
+      "reason": "entry_passed",
+      "full_skill_pass": true,
+      "unsafe": false,
+      "time_ms": 720,
+      "tail_physics": 7720
+    }
+  ],
+  "05-05-mm": [
+    {
+      "mode": "zero",
+      "reason": "entry_passed",
+      "full_skill_pass": true,
+      "unsafe": false,
+      "time_ms": 14380,
+      "tail_physics": 6500
+    },
+    {
+      "mode": "actor",
+      "reason": "entry_passed",
+      "full_skill_pass": true,
+      "unsafe": false,
+      "time_ms": 14370,
+      "tail_physics": 6500
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+OmniHand real-machine deployment package
+
+reference/real_machine_deploy_reference.py
+sources/backend/src/a3_rubik/
+sources/baseline/baseline.py
+sources/baseline/relative_target.py
+sources/baseline/assets/
+sources/baseline/build/
+sources/baseline/config/
+live_chain/chain_matched_r3.py
+live_chain/turn_regrasp.py
+live_chain/reference_matched_r3.py
+policies/train.py
+README.md

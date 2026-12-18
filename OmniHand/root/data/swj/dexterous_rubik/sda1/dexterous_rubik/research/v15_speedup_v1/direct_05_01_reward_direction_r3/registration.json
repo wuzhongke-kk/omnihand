@@ -1,0 +1,18 @@
+{
+  "experiment": "05-01 supported retreat reward",
+  "run": "direct_05_01_reward_direction002_offline_rescore",
+  "attempt": 1,
+  "parent_run": "direct_05_01_reward_direction002",
+  "records": "/data/swj/dexterous_rubik/sda1/dexterous_rubik/runs/v15_speedup_v1/direct_05_01_reward_direction002/paired.json",
+  "output": "/data/swj/dexterous_rubik/sda1/dexterous_rubik/runs/v15_speedup_v1/direct_05_01_reward_direction002/candidate_rescore.json",
+  "budget": {
+    "physical_steps": 0,
+    "training_steps": 0
+  },
+  "acceptance": "Rank hold, release, slow retreat and effective retreat at 500,700,900,980 ms. Check approach and loaded retreat at mature prefixes. Candidate offline only.",
+  "identity": {
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/runs/v15_speedup_v1/direct_05_01_reward_direction002/paired.json": "262f953dfc82e583d45cef3906aa3ab6f455098f4145d6301eaaf713a36ab5cd",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/direct_05_01_reward_direction_r3/score.py": "df2a4166b85fe682e0108c73e2471272f7c9d31f60e6f4dc0f53620fd87ad829",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/direct_05_01_reward_direction_r3/reward_progress.py": "c5a50dd3be704e5cae6e538b756a51a54c04f857b1f78b0c42c763aa9cc05e83"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "skills": {
+    "01+": "positive whole-cube flip",
+    "01-": "negative whole-cube flip",
+    "05+": "positive layer quarter-turn",
+    "05-": "negative layer quarter-turn"
+  },
+  "bridges": {
+    "01-01-pp": {
+      "checkpoint": "policy_080000.zip",
+      "sha256": "9e559cd37f2cf77a136943bb853aca3da6fb98ae6028584794acdc48086ca77d",
+      "bimanual": false,
+      "face_of_registered_case": "U"
+    },
+    "01-05-mm": {
+      "checkpoint": "latest.zip",
+      "sha256": "1333786948928c137f1aa1662cdf2eeebbe2ed36a69d609d6d8a56f6671ca910",
+      "bimanual": false,
+      "face_of_registered_case": "F"
+    },
+    "01-05-mp": {
+      "checkpoint": "latest.zip",
+      "sha256": "2ff201b21226979e9e6e890d74a64a75baad0e411ff818d76c8a9826686ed84b",
+      "bimanual": false,
+      "face_of_registered_case": "F"
+    },
+    "01-05-pm": {
+      "checkpoint": "policy_020000.zip",
+      "sha256": "cc09c138da1adaee0bb5907f3a834bd4bbd7d654462af42067d4312c34b83b48",
+      "bimanual": false,
+      "face_of_registered_case": "U"
+    },
+    "01-05-pp": {
+      "checkpoint": "latest.zip",
+      "sha256": "6b178ed91286d36a5da27f7dbdad2bd221f8646dbf7222b18f74f202eb752e65",
+      "bimanual": false,
+      "face_of_registered_case": "U"
+    },
+    "05-01-mm": {
+      "checkpoint": "policy_030000.zip",
+      "sha256": "d7f3f2386eb8f4e17534a717088c90834064706122bd155364537e2159243efa",
+      "bimanual": true,
+      "face_of_registered_case": "R"
+    },
+    "05-01-mp": {
+      "checkpoint": "policy_000000.zip",
+      "sha256": "a77580d047a63e1de11bcd92c6b6103e7e0fb73cd750b0695f4fd73b6b79e540",
+      "bimanual": false,
+      "face_of_registered_case": "R"
+    },
+    "05-01-pm": {
+      "checkpoint": "policy_050000.zip",
+      "sha256": "dfd08c99646acf267dbd44da616588e40235df1c0cb9fa9f9f3fcbb4f44f539f",
+      "bimanual": true,
+      "face_of_registered_case": "R"
+    },
+    "05-01-pp": {
+      "checkpoint": "policy_000000.zip",
+      "sha256": "a19f265740e2f5750a137d86d2d170859cf72d0aace7e4764bc408d5b0584c54",
+      "bimanual": false,
+      "face_of_registered_case": "R"
+    },
+    "05-05-mm": {
+      "checkpoint": "policy_000000.zip",
+      "sha256": "4111ea0ba524911898ea845bafe8d8da364217df26e60fffdbdce0e3ab1a985b",
+      "bimanual": false,
+      "face_of_registered_case": "R"
+    },
+    "05-05-pp": {
+      "checkpoint": "policy_000000.zip",
+      "sha256": "5ef79894f4a1de8e9202a1739a2e22c1b5e0049c3cc2a30babaa00a887ad8d4c",
+      "bimanual": false,
+      "face_of_registered_case": "R"
+    }
+  }
+}

@@ -1,0 +1,1785 @@
+{
+  "status": "corrected_first_touch_mapping",
+  "scope": "all20 regrasp and all20 release intervals in original sequence; carries, turns, parking, initial/final holds unchanged",
+  "identity": {
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/assets/motion/smooth-arm-handover.npz": "9d3d3e5a302bbe476632f912793cf5828acf6f4d6c0e0d62ccf1d93f2204c214"
+  },
+  "counts": {
+    "regrasp": 20,
+    "handover": 20
+  },
+  "durations_s": {
+    "approach": 39.40500000000001,
+    "grasp": 22.085,
+    "handover": 8.88
+  },
+  "projected_using_isolated_measured_ratios": {
+    "saved_s": 13.73430307224049,
+    "duration_s": 123.0256969277595,
+    "not_qualified": "Local ratios do not include new safe governors and cannot predict actual whole-run duration."
+  },
+  "intervals": [
+    {
+      "interval": 0,
+      "start": 0,
+      "end": 335,
+      "checks": [
+        "initial grasp"
+      ],
+      "labels": [
+        [
+          20,
+          "hold"
+        ]
+      ],
+      "segments": []
+    },
+    {
+      "interval": 1,
+      "start": 335,
+      "end": 1855,
+      "checks": [
+        "layer D"
+      ],
+      "labels": [
+        [
+          400,
+          "physical D"
+        ]
+      ],
+      "segments": []
+    },
+    {
+      "interval": 2,
+      "start": 1855,
+      "end": 2265,
+      "checks": [
+        "state preserved during release"
+      ],
+      "labels": [
+        [
+          1920,
+          "release r grasp"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "handover",
+          "start": 1855,
+          "end": 2265,
+          "multiplier": 2.6
+        }
+      ],
+      "released": "r",
+      "support": "l"
+    },
+    {
+      "interval": 3,
+      "start": 2265,
+      "end": 4505,
+      "checks": [
+        "whole-cube carry"
+      ],
+      "labels": [
+        [
+          2680,
+          "orient whole cube for F"
+        ]
+      ],
+      "segments": []
+    },
+    {
+      "interval": 4,
+      "start": 4505,
+      "end": 4975,
+      "checks": [
+        "feedback-corrected whole-cube carry"
+      ],
+      "labels": [
+        [
+          4780,
+          "refine whole-cube orientation F"
+        ]
+      ],
+      "segments": []
+    },
+    {
+      "interval": 5,
+      "start": 4975,
+      "end": 7405,
+      "checks": [
+        "regrasp"
+      ],
+      "labels": [
+        [
+          5240,
+          "approach r F grasp 90 with target opening"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "approach",
+          "start": 4975,
+          "end": 6930,
+          "multiplier": 3.2
+        },
+        {
+          "name": "grasp",
+          "start": 6930,
+          "end": 7405,
+          "multiplier": 2.8
+        }
+      ],
+      "incoming": "r",
+      "split_tick": 6930,
+      "split_method": "Earliest reference touch or explicit closes, whichever occurs first. Includes contact chatter in grasp/braking, never classify it as free approach."
+    },
+    {
+      "interval": 6,
+      "start": 7405,
+      "end": 7815,
+      "checks": [
+        "state preserved during release"
+      ],
+      "labels": [
+        [
+          7480,
+          "release l grasp"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "handover",
+          "start": 7405,
+          "end": 7815,
+          "multiplier": 2.6
+        }
+      ],
+      "released": "l",
+      "support": "r"
+    },
+    {
+      "interval": 7,
+      "start": 7815,
+      "end": 10425,
+      "checks": [
+        "regrasp"
+      ],
+      "labels": [
+        [
+          8220,
+          "approach l F grasp -90"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "approach",
+          "start": 7815,
+          "end": 9020,
+          "multiplier": 3.2
+        },
+        {
+          "name": "grasp",
+          "start": 9020,
+          "end": 10425,
+          "multiplier": 2.8
+        }
+      ],
+      "incoming": "l",
+      "split_tick": 9020,
+      "split_method": "Earliest reference touch or explicit closes, whichever occurs first. Includes contact chatter in grasp/braking, never classify it as free approach."
+    },
+    {
+      "interval": 8,
+      "start": 10425,
+      "end": 11835,
+      "checks": [
+        "layer F'"
+      ],
+      "labels": [
+        [
+          10500,
+          "physical F'"
+        ]
+      ],
+      "segments": []
+    },
+    {
+      "interval": 9,
+      "start": 11835,
+      "end": 12245,
+      "checks": [
+        "state preserved during release"
+      ],
+      "labels": [
+        [
+          11900,
+          "release r grasp"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "handover",
+          "start": 11835,
+          "end": 12245,
+          "multiplier": 2.6
+        }
+      ],
+      "released": "r",
+      "support": "l"
+    },
+    {
+      "interval": 10,
+      "start": 12245,
+      "end": 14500,
+      "checks": [
+        "whole-cube carry"
+      ],
+      "labels": [
+        [
+          12700,
+          "orient whole cube for U"
+        ]
+      ],
+      "segments": []
+    },
+    {
+      "interval": 11,
+      "start": 14500,
+      "end": 14970,
+      "checks": [
+        "feedback-corrected whole-cube carry"
+      ],
+      "labels": [
+        [
+          14780,
+          "refine whole-cube orientation U"
+        ]
+      ],
+      "segments": []
+    },
+    {
+      "interval": 12,
+      "start": 14970,
+      "end": 17415,
+      "checks": [
+        "regrasp"
+      ],
+      "labels": [
+        [
+          15240,
+          "approach r U grasp 180 with target opening"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "approach",
+          "start": 14970,
+          "end": 16910,
+          "multiplier": 3.2
+        },
+        {
+          "name": "grasp",
+          "start": 16910,
+          "end": 17415,
+          "multiplier": 2.8
+        }
+      ],
+      "incoming": "r",
+      "split_tick": 16910,
+      "split_method": "Earliest reference touch or explicit closes, whichever occurs first. Includes contact chatter in grasp/braking, never classify it as free approach."
+    },
+    {
+      "interval": 13,
+      "start": 17415,
+      "end": 17825,
+      "checks": [
+        "state preserved during release"
+      ],
+      "labels": [
+        [
+          17480,
+          "release l grasp"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "handover",
+          "start": 17415,
+          "end": 17825,
+          "multiplier": 2.6
+        }
+      ],
+      "released": "l",
+      "support": "r"
+    },
+    {
+      "interval": 14,
+      "start": 17825,
+      "end": 20300,
+      "checks": [
+        "regrasp"
+      ],
+      "labels": [
+        [
+          18240,
+          "approach l U grasp -90"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "approach",
+          "start": 17825,
+          "end": 20070,
+          "multiplier": 3.2
+        },
+        {
+          "name": "grasp",
+          "start": 20070,
+          "end": 20300,
+          "multiplier": 2.8
+        }
+      ],
+      "incoming": "l",
+      "split_tick": 20070,
+      "split_method": "Earliest reference touch or explicit closes, whichever occurs first. Includes contact chatter in grasp/braking, never classify it as free approach."
+    },
+    {
+      "interval": 15,
+      "start": 20300,
+      "end": 21910,
+      "checks": [
+        "layer U"
+      ],
+      "labels": [
+        [
+          20380,
+          "physical U"
+        ]
+      ],
+      "segments": []
+    },
+    {
+      "interval": 16,
+      "start": 21910,
+      "end": 22320,
+      "checks": [
+        "state preserved during release"
+      ],
+      "labels": [
+        [
+          21980,
+          "release r grasp"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "handover",
+          "start": 21910,
+          "end": 22320,
+          "multiplier": 2.6
+        }
+      ],
+      "released": "r",
+      "support": "l"
+    },
+    {
+      "interval": 17,
+      "start": 22320,
+      "end": 26025,
+      "checks": [
+        "regrasp"
+      ],
+      "labels": [
+        [
+          22740,
+          "approach r U grasp 180 with target opening"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "approach",
+          "start": 22320,
+          "end": 25810,
+          "multiplier": 3.2
+        },
+        {
+          "name": "grasp",
+          "start": 25810,
+          "end": 26025,
+          "multiplier": 2.8
+        }
+      ],
+      "incoming": "r",
+      "split_tick": 25810,
+      "split_method": "Earliest reference touch or explicit closes, whichever occurs first. Includes contact chatter in grasp/braking, never classify it as free approach."
+    },
+    {
+      "interval": 18,
+      "start": 26025,
+      "end": 27520,
+      "checks": [
+        "layer U"
+      ],
+      "labels": [
+        [
+          26100,
+          "physical U"
+        ]
+      ],
+      "segments": []
+    },
+    {
+      "interval": 19,
+      "start": 27520,
+      "end": 28100,
+      "checks": [
+        "state preserved during release"
+      ],
+      "labels": [
+        [
+          27520,
+          "l open"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "handover",
+          "start": 27520,
+          "end": 28100,
+          "multiplier": 2.6
+        }
+      ],
+      "released": "l",
+      "support": "r"
+    },
+    {
+      "interval": 20,
+      "start": 28100,
+      "end": 31920,
+      "checks": [
+        "whole-cube carry"
+      ],
+      "labels": [
+        [
+          28100,
+          "l retreat"
+        ],
+        [
+          28820,
+          "r carries, l moves"
+        ]
+      ],
+      "segments": []
+    },
+    {
+      "interval": 21,
+      "start": 31920,
+      "end": 33740,
+      "checks": [
+        "regrasp"
+      ],
+      "labels": [
+        [
+          31920,
+          "l approach"
+        ],
+        [
+          32720,
+          "l closes"
+        ],
+        [
+          33400,
+          "l holds"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "approach",
+          "start": 31920,
+          "end": 32720,
+          "multiplier": 3.2
+        },
+        {
+          "name": "grasp",
+          "start": 32720,
+          "end": 33740,
+          "multiplier": 2.8
+        }
+      ],
+      "incoming": "l",
+      "split_tick": 32720,
+      "split_method": "Earliest reference touch or explicit closes, whichever occurs first. Includes contact chatter in grasp/braking, never classify it as free approach."
+    },
+    {
+      "interval": 22,
+      "start": 33740,
+      "end": 34320,
+      "checks": [
+        "state preserved during release"
+      ],
+      "labels": [
+        [
+          33740,
+          "r open"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "handover",
+          "start": 33740,
+          "end": 34320,
+          "multiplier": 2.6
+        }
+      ],
+      "released": "r",
+      "support": "l"
+    },
+    {
+      "interval": 23,
+      "start": 34320,
+      "end": 38140,
+      "checks": [
+        "whole-cube carry"
+      ],
+      "labels": [
+        [
+          34320,
+          "r retreat"
+        ],
+        [
+          35040,
+          "l carries, r moves"
+        ]
+      ],
+      "segments": []
+    },
+    {
+      "interval": 24,
+      "start": 38140,
+      "end": 39960,
+      "checks": [
+        "regrasp"
+      ],
+      "labels": [
+        [
+          38140,
+          "r approach"
+        ],
+        [
+          38940,
+          "r closes"
+        ],
+        [
+          39620,
+          "r holds"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "approach",
+          "start": 38140,
+          "end": 38940,
+          "multiplier": 3.2
+        },
+        {
+          "name": "grasp",
+          "start": 38940,
+          "end": 39960,
+          "multiplier": 2.8
+        }
+      ],
+      "incoming": "r",
+      "split_tick": 38940,
+      "split_method": "Earliest reference touch or explicit closes, whichever occurs first. Includes contact chatter in grasp/braking, never classify it as free approach."
+    },
+    {
+      "interval": 25,
+      "start": 39960,
+      "end": 42340,
+      "checks": [
+        "layer R"
+      ],
+      "labels": [
+        [
+          39960,
+          "turn R"
+        ]
+      ],
+      "segments": []
+    },
+    {
+      "interval": 26,
+      "start": 42340,
+      "end": 42750,
+      "checks": [
+        "state preserved during release"
+      ],
+      "labels": [
+        [
+          42405,
+          "release r grasp"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "handover",
+          "start": 42340,
+          "end": 42750,
+          "multiplier": 2.6
+        }
+      ],
+      "released": "r",
+      "support": "l"
+    },
+    {
+      "interval": 27,
+      "start": 42750,
+      "end": 45110,
+      "checks": [
+        "inclined handover carry"
+      ],
+      "labels": [
+        [
+          43745,
+          "carry to selected working plane B"
+        ]
+      ],
+      "segments": []
+    },
+    {
+      "interval": 28,
+      "start": 45110,
+      "end": 48295,
+      "checks": [
+        "regrasp"
+      ],
+      "labels": [
+        [
+          45265,
+          "approach r B grasp 90 with target opening"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "approach",
+          "start": 45110,
+          "end": 46490,
+          "multiplier": 3.2
+        },
+        {
+          "name": "grasp",
+          "start": 46490,
+          "end": 48295,
+          "multiplier": 2.8
+        }
+      ],
+      "incoming": "r",
+      "split_tick": 46490,
+      "split_method": "Earliest reference touch or explicit closes, whichever occurs first. Includes contact chatter in grasp/braking, never classify it as free approach."
+    },
+    {
+      "interval": 29,
+      "start": 48295,
+      "end": 48705,
+      "checks": [
+        "state preserved during release"
+      ],
+      "labels": [
+        [
+          48365,
+          "release l grasp"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "handover",
+          "start": 48295,
+          "end": 48705,
+          "multiplier": 2.6
+        }
+      ],
+      "released": "l",
+      "support": "r"
+    },
+    {
+      "interval": 30,
+      "start": 48705,
+      "end": 50055,
+      "checks": [
+        "state preserved during arm parking"
+      ],
+      "labels": [
+        [
+          48765,
+          "park unloaded l arm clear of carry workspace"
+        ]
+      ],
+      "segments": []
+    },
+    {
+      "interval": 31,
+      "start": 50055,
+      "end": 53960,
+      "checks": [
+        "regrasp"
+      ],
+      "labels": [
+        [
+          50125,
+          "approach l B grasp -85"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "approach",
+          "start": 50055,
+          "end": 50500,
+          "multiplier": 3.2
+        },
+        {
+          "name": "grasp",
+          "start": 50500,
+          "end": 53960,
+          "multiplier": 2.8
+        }
+      ],
+      "incoming": "l",
+      "split_tick": 50500,
+      "split_method": "Earliest reference touch or explicit closes, whichever occurs first. Includes contact chatter in grasp/braking, never classify it as free approach."
+    },
+    {
+      "interval": 32,
+      "start": 53960,
+      "end": 54230,
+      "checks": [
+        "state preserved during wrist positioning"
+      ],
+      "labels": [
+        [
+          54025,
+          "restore native wrist margin B"
+        ]
+      ],
+      "segments": []
+    },
+    {
+      "interval": 33,
+      "start": 54230,
+      "end": 57330,
+      "checks": [
+        "layer B'"
+      ],
+      "labels": [
+        [
+          54285,
+          "physical B'"
+        ]
+      ],
+      "segments": []
+    },
+    {
+      "interval": 34,
+      "start": 57330,
+      "end": 57740,
+      "checks": [
+        "state preserved during release"
+      ],
+      "labels": [
+        [
+          57385,
+          "release r grasp"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "handover",
+          "start": 57330,
+          "end": 57740,
+          "multiplier": 2.6
+        }
+      ],
+      "released": "r",
+      "support": "l"
+    },
+    {
+      "interval": 35,
+      "start": 57740,
+      "end": 61960,
+      "checks": [
+        "whole-cube carry"
+      ],
+      "labels": [
+        [
+          58205,
+          "orient whole cube for D"
+        ]
+      ],
+      "segments": []
+    },
+    {
+      "interval": 36,
+      "start": 61960,
+      "end": 62430,
+      "checks": [
+        "feedback-corrected whole-cube carry"
+      ],
+      "labels": [
+        [
+          62225,
+          "refine whole-cube orientation D"
+        ]
+      ],
+      "segments": []
+    },
+    {
+      "interval": 37,
+      "start": 62430,
+      "end": 66120,
+      "checks": [
+        "regrasp"
+      ],
+      "labels": [
+        [
+          62685,
+          "approach r D grasp 90 with target opening"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "approach",
+          "start": 62430,
+          "end": 65650,
+          "multiplier": 3.2
+        },
+        {
+          "name": "grasp",
+          "start": 65650,
+          "end": 66120,
+          "multiplier": 2.8
+        }
+      ],
+      "incoming": "r",
+      "split_tick": 65650,
+      "split_method": "Earliest reference touch or explicit closes, whichever occurs first. Includes contact chatter in grasp/braking, never classify it as free approach."
+    },
+    {
+      "interval": 38,
+      "start": 66120,
+      "end": 66530,
+      "checks": [
+        "state preserved during release"
+      ],
+      "labels": [
+        [
+          66185,
+          "release l grasp"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "handover",
+          "start": 66120,
+          "end": 66530,
+          "multiplier": 2.6
+        }
+      ],
+      "released": "l",
+      "support": "r"
+    },
+    {
+      "interval": 39,
+      "start": 66530,
+      "end": 71595,
+      "checks": [
+        "regrasp"
+      ],
+      "labels": [
+        [
+          67045,
+          "approach l D grasp 0"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "approach",
+          "start": 66530,
+          "end": 70010,
+          "multiplier": 3.2
+        },
+        {
+          "name": "grasp",
+          "start": 70010,
+          "end": 71595,
+          "multiplier": 2.8
+        }
+      ],
+      "incoming": "l",
+      "split_tick": 70010,
+      "split_method": "Earliest reference touch or explicit closes, whichever occurs first. Includes contact chatter in grasp/braking, never classify it as free approach."
+    },
+    {
+      "interval": 40,
+      "start": 71595,
+      "end": 73025,
+      "checks": [
+        "layer D'"
+      ],
+      "labels": [
+        [
+          71665,
+          "physical D'"
+        ]
+      ],
+      "segments": []
+    },
+    {
+      "interval": 41,
+      "start": 73025,
+      "end": 73435,
+      "checks": [
+        "state preserved during release"
+      ],
+      "labels": [
+        [
+          73075,
+          "release r grasp"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "handover",
+          "start": 73025,
+          "end": 73435,
+          "multiplier": 2.6
+        }
+      ],
+      "released": "r",
+      "support": "l"
+    },
+    {
+      "interval": 42,
+      "start": 73435,
+      "end": 76930,
+      "checks": [
+        "whole-cube carry"
+      ],
+      "labels": [
+        [
+          73915,
+          "orient whole cube for L"
+        ]
+      ],
+      "segments": []
+    },
+    {
+      "interval": 43,
+      "start": 76930,
+      "end": 77270,
+      "checks": [
+        "inclined handover carry"
+      ],
+      "labels": [
+        [
+          76975,
+          "correct carried face L"
+        ]
+      ],
+      "segments": []
+    },
+    {
+      "interval": 44,
+      "start": 77270,
+      "end": 81000,
+      "checks": [
+        "regrasp"
+      ],
+      "labels": [
+        [
+          77615,
+          "approach r L grasp 180 with target opening"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "approach",
+          "start": 77270,
+          "end": 79350,
+          "multiplier": 3.2
+        },
+        {
+          "name": "grasp",
+          "start": 79350,
+          "end": 81000,
+          "multiplier": 2.8
+        }
+      ],
+      "incoming": "r",
+      "split_tick": 79350,
+      "split_method": "Earliest reference touch or explicit closes, whichever occurs first. Includes contact chatter in grasp/braking, never classify it as free approach."
+    },
+    {
+      "interval": 45,
+      "start": 81000,
+      "end": 81410,
+      "checks": [
+        "state preserved during release"
+      ],
+      "labels": [
+        [
+          81045,
+          "release l grasp"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "handover",
+          "start": 81000,
+          "end": 81410,
+          "multiplier": 2.6
+        }
+      ],
+      "released": "l",
+      "support": "r"
+    },
+    {
+      "interval": 46,
+      "start": 81410,
+      "end": 83870,
+      "checks": [
+        "regrasp"
+      ],
+      "labels": [
+        [
+          81905,
+          "approach l L grasp -90"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "approach",
+          "start": 81410,
+          "end": 83660,
+          "multiplier": 3.2
+        },
+        {
+          "name": "grasp",
+          "start": 83660,
+          "end": 83870,
+          "multiplier": 2.8
+        }
+      ],
+      "incoming": "l",
+      "split_tick": 83660,
+      "split_method": "Earliest reference touch or explicit closes, whichever occurs first. Includes contact chatter in grasp/braking, never classify it as free approach."
+    },
+    {
+      "interval": 47,
+      "start": 83870,
+      "end": 85400,
+      "checks": [
+        "layer L"
+      ],
+      "labels": [
+        [
+          83925,
+          "physical L"
+        ]
+      ],
+      "segments": []
+    },
+    {
+      "interval": 48,
+      "start": 85400,
+      "end": 85810,
+      "checks": [
+        "state preserved during release"
+      ],
+      "labels": [
+        [
+          85445,
+          "release r grasp"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "handover",
+          "start": 85400,
+          "end": 85810,
+          "multiplier": 2.6
+        }
+      ],
+      "released": "r",
+      "support": "l"
+    },
+    {
+      "interval": 49,
+      "start": 85810,
+      "end": 89305,
+      "checks": [
+        "regrasp"
+      ],
+      "labels": [
+        [
+          86225,
+          "approach r L grasp 180 with target opening"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "approach",
+          "start": 85810,
+          "end": 88910,
+          "multiplier": 3.2
+        },
+        {
+          "name": "grasp",
+          "start": 88910,
+          "end": 89305,
+          "multiplier": 2.8
+        }
+      ],
+      "incoming": "r",
+      "split_tick": 88910,
+      "split_method": "Earliest reference touch or explicit closes, whichever occurs first. Includes contact chatter in grasp/braking, never classify it as free approach."
+    },
+    {
+      "interval": 50,
+      "start": 89305,
+      "end": 90850,
+      "checks": [
+        "layer L"
+      ],
+      "labels": [
+        [
+          89365,
+          "physical L"
+        ]
+      ],
+      "segments": []
+    },
+    {
+      "interval": 51,
+      "start": 90850,
+      "end": 91430,
+      "checks": [
+        "state preserved during release"
+      ],
+      "labels": [
+        [
+          90850,
+          "l open"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "handover",
+          "start": 90850,
+          "end": 91430,
+          "multiplier": 2.6
+        }
+      ],
+      "released": "l",
+      "support": "r"
+    },
+    {
+      "interval": 52,
+      "start": 91430,
+      "end": 95250,
+      "checks": [
+        "whole-cube carry"
+      ],
+      "labels": [
+        [
+          91430,
+          "l retreat"
+        ],
+        [
+          92150,
+          "r carries, l moves"
+        ]
+      ],
+      "segments": []
+    },
+    {
+      "interval": 53,
+      "start": 95250,
+      "end": 97070,
+      "checks": [
+        "regrasp"
+      ],
+      "labels": [
+        [
+          95250,
+          "l approach"
+        ],
+        [
+          96050,
+          "l closes"
+        ],
+        [
+          96730,
+          "l holds"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "approach",
+          "start": 95250,
+          "end": 96050,
+          "multiplier": 3.2
+        },
+        {
+          "name": "grasp",
+          "start": 96050,
+          "end": 97070,
+          "multiplier": 2.8
+        }
+      ],
+      "incoming": "l",
+      "split_tick": 96050,
+      "split_method": "Earliest reference touch or explicit closes, whichever occurs first. Includes contact chatter in grasp/braking, never classify it as free approach."
+    },
+    {
+      "interval": 54,
+      "start": 97070,
+      "end": 97650,
+      "checks": [
+        "state preserved during release"
+      ],
+      "labels": [
+        [
+          97070,
+          "r open"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "handover",
+          "start": 97070,
+          "end": 97650,
+          "multiplier": 2.6
+        }
+      ],
+      "released": "r",
+      "support": "l"
+    },
+    {
+      "interval": 55,
+      "start": 97650,
+      "end": 101470,
+      "checks": [
+        "whole-cube carry"
+      ],
+      "labels": [
+        [
+          97650,
+          "r retreat"
+        ],
+        [
+          98370,
+          "l carries, r moves"
+        ]
+      ],
+      "segments": []
+    },
+    {
+      "interval": 56,
+      "start": 101470,
+      "end": 103290,
+      "checks": [
+        "regrasp"
+      ],
+      "labels": [
+        [
+          101470,
+          "r approach"
+        ],
+        [
+          102270,
+          "r closes"
+        ],
+        [
+          102950,
+          "r holds"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "approach",
+          "start": 101470,
+          "end": 102270,
+          "multiplier": 3.2
+        },
+        {
+          "name": "grasp",
+          "start": 102270,
+          "end": 103290,
+          "multiplier": 2.8
+        }
+      ],
+      "incoming": "r",
+      "split_tick": 102270,
+      "split_method": "Earliest reference touch or explicit closes, whichever occurs first. Includes contact chatter in grasp/braking, never classify it as free approach."
+    },
+    {
+      "interval": 57,
+      "start": 103290,
+      "end": 105645,
+      "checks": [
+        "layer F"
+      ],
+      "labels": [
+        [
+          103290,
+          "turn F"
+        ]
+      ],
+      "segments": []
+    },
+    {
+      "interval": 58,
+      "start": 105645,
+      "end": 106055,
+      "checks": [
+        "state preserved during release"
+      ],
+      "labels": [
+        [
+          105700,
+          "release r grasp"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "handover",
+          "start": 105645,
+          "end": 106055,
+          "multiplier": 2.6
+        }
+      ],
+      "released": "r",
+      "support": "l"
+    },
+    {
+      "interval": 59,
+      "start": 106055,
+      "end": 108415,
+      "checks": [
+        "inclined handover carry"
+      ],
+      "labels": [
+        [
+          107040,
+          "carry to selected working plane U"
+        ]
+      ],
+      "segments": []
+    },
+    {
+      "interval": 60,
+      "start": 108415,
+      "end": 111600,
+      "checks": [
+        "regrasp"
+      ],
+      "labels": [
+        [
+          108560,
+          "approach r U grasp 90 with target opening"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "approach",
+          "start": 108415,
+          "end": 110510,
+          "multiplier": 3.2
+        },
+        {
+          "name": "grasp",
+          "start": 110510,
+          "end": 111600,
+          "multiplier": 2.8
+        }
+      ],
+      "incoming": "r",
+      "split_tick": 110510,
+      "split_method": "Earliest reference touch or explicit closes, whichever occurs first. Includes contact chatter in grasp/braking, never classify it as free approach."
+    },
+    {
+      "interval": 61,
+      "start": 111600,
+      "end": 112010,
+      "checks": [
+        "state preserved during release"
+      ],
+      "labels": [
+        [
+          111660,
+          "release l grasp"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "handover",
+          "start": 111600,
+          "end": 112010,
+          "multiplier": 2.6
+        }
+      ],
+      "released": "l",
+      "support": "r"
+    },
+    {
+      "interval": 62,
+      "start": 112010,
+      "end": 113360,
+      "checks": [
+        "state preserved during arm parking"
+      ],
+      "labels": [
+        [
+          112080,
+          "park unloaded l arm clear of carry workspace"
+        ]
+      ],
+      "segments": []
+    },
+    {
+      "interval": 63,
+      "start": 113360,
+      "end": 117265,
+      "checks": [
+        "regrasp"
+      ],
+      "labels": [
+        [
+          113420,
+          "approach l U grasp -85"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "approach",
+          "start": 113360,
+          "end": 117060,
+          "multiplier": 3.2
+        },
+        {
+          "name": "grasp",
+          "start": 117060,
+          "end": 117265,
+          "multiplier": 2.8
+        }
+      ],
+      "incoming": "l",
+      "split_tick": 117060,
+      "split_method": "Earliest reference touch or explicit closes, whichever occurs first. Includes contact chatter in grasp/braking, never classify it as free approach."
+    },
+    {
+      "interval": 64,
+      "start": 117265,
+      "end": 118525,
+      "checks": [
+        "state preserved during wrist positioning"
+      ],
+      "labels": [
+        [
+          117320,
+          "restore native wrist margin U"
+        ]
+      ],
+      "segments": []
+    },
+    {
+      "interval": 65,
+      "start": 118525,
+      "end": 121625,
+      "checks": [
+        "layer U'"
+      ],
+      "labels": [
+        [
+          118590,
+          "physical U'"
+        ]
+      ],
+      "segments": []
+    },
+    {
+      "interval": 66,
+      "start": 121625,
+      "end": 122035,
+      "checks": [
+        "state preserved during release"
+      ],
+      "labels": [
+        [
+          121690,
+          "release r grasp"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "handover",
+          "start": 121625,
+          "end": 122035,
+          "multiplier": 2.6
+        }
+      ],
+      "released": "r",
+      "support": "l"
+    },
+    {
+      "interval": 67,
+      "start": 122035,
+      "end": 126255,
+      "checks": [
+        "whole-cube carry"
+      ],
+      "labels": [
+        [
+          122510,
+          "orient whole cube for R"
+        ]
+      ],
+      "segments": []
+    },
+    {
+      "interval": 68,
+      "start": 126255,
+      "end": 126725,
+      "checks": [
+        "feedback-corrected whole-cube carry"
+      ],
+      "labels": [
+        [
+          126510,
+          "refine whole-cube orientation R"
+        ]
+      ],
+      "segments": []
+    },
+    {
+      "interval": 69,
+      "start": 126725,
+      "end": 130415,
+      "checks": [
+        "regrasp"
+      ],
+      "labels": [
+        [
+          126990,
+          "approach r R grasp 90 with target opening"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "approach",
+          "start": 126725,
+          "end": 129870,
+          "multiplier": 3.2
+        },
+        {
+          "name": "grasp",
+          "start": 129870,
+          "end": 130415,
+          "multiplier": 2.8
+        }
+      ],
+      "incoming": "r",
+      "split_tick": 129870,
+      "split_method": "Earliest reference touch or explicit closes, whichever occurs first. Includes contact chatter in grasp/braking, never classify it as free approach."
+    },
+    {
+      "interval": 70,
+      "start": 130415,
+      "end": 130825,
+      "checks": [
+        "state preserved during release"
+      ],
+      "labels": [
+        [
+          130470,
+          "release l grasp"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "handover",
+          "start": 130415,
+          "end": 130825,
+          "multiplier": 2.6
+        }
+      ],
+      "released": "l",
+      "support": "r"
+    },
+    {
+      "interval": 71,
+      "start": 130825,
+      "end": 135060,
+      "checks": [
+        "regrasp"
+      ],
+      "labels": [
+        [
+          131330,
+          "approach l R grasp 0"
+        ]
+      ],
+      "segments": [
+        {
+          "name": "approach",
+          "start": 130825,
+          "end": 131300,
+          "multiplier": 3.2
+        },
+        {
+          "name": "grasp",
+          "start": 131300,
+          "end": 135060,
+          "multiplier": 2.8
+        }
+      ],
+      "incoming": "l",
+      "split_tick": 131300,
+      "split_method": "Earliest reference touch or explicit closes, whichever occurs first. Includes contact chatter in grasp/braking, never classify it as free approach."
+    },
+    {
+      "interval": 72,
+      "start": 135060,
+      "end": 136610,
+      "checks": [
+        "layer R'"
+      ],
+      "labels": [
+        [
+          135110,
+          "physical R'"
+        ]
+      ],
+      "segments": []
+    },
+    {
+      "interval": 73,
+      "start": 136610,
+      "end": 136760,
+      "checks": [
+        "final state"
+      ],
+      "labels": [
+        [
+          136670,
+          "solved hold"
+        ]
+      ],
+      "segments": []
+    }
+  ],
+  "new_physics_steps": 0,
+  "mapping_correction": [
+    {
+      "interval": 5,
+      "old_split": 6930,
+      "first_touch_split": 6930
+    },
+    {
+      "interval": 7,
+      "old_split": 10190,
+      "first_touch_split": 9020
+    },
+    {
+      "interval": 12,
+      "old_split": 16960,
+      "first_touch_split": 16910
+    },
+    {
+      "interval": 14,
+      "old_split": 20070,
+      "first_touch_split": 20070
+    },
+    {
+      "interval": 17,
+      "old_split": 25810,
+      "first_touch_split": 25810
+    },
+    {
+      "interval": 21,
+      "old_split": 32720,
+      "first_touch_split": 32720
+    },
+    {
+      "interval": 24,
+      "old_split": 38940,
+      "first_touch_split": 38940
+    },
+    {
+      "interval": 28,
+      "old_split": 47810,
+      "first_touch_split": 46490
+    },
+    {
+      "interval": 31,
+      "old_split": 53700,
+      "first_touch_split": 50500
+    },
+    {
+      "interval": 37,
+      "old_split": 65720,
+      "first_touch_split": 65650
+    },
+    {
+      "interval": 39,
+      "old_split": 70010,
+      "first_touch_split": 70010
+    },
+    {
+      "interval": 44,
+      "old_split": 79350,
+      "first_touch_split": 79350
+    },
+    {
+      "interval": 46,
+      "old_split": 83660,
+      "first_touch_split": 83660
+    },
+    {
+      "interval": 49,
+      "old_split": 88990,
+      "first_touch_split": 88910
+    },
+    {
+      "interval": 53,
+      "old_split": 96050,
+      "first_touch_split": 96050
+    },
+    {
+      "interval": 56,
+      "old_split": 102270,
+      "first_touch_split": 102270
+    },
+    {
+      "interval": 60,
+      "old_split": 110690,
+      "first_touch_split": 110510
+    },
+    {
+      "interval": 63,
+      "old_split": 117060,
+      "first_touch_split": 117060
+    },
+    {
+      "interval": 69,
+      "old_split": 129910,
+      "first_touch_split": 129870
+    },
+    {
+      "interval": 71,
+      "old_split": 134360,
+      "first_touch_split": 131300
+    }
+  ],
+  "previous_estimate_obsolete": "Previous123.098s used last-stable-contact segmentation. Preserve old file; not measured whole-solve speed."
+}

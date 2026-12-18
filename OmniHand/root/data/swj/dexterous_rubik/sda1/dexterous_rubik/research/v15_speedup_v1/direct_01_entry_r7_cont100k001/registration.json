@@ -1,0 +1,117 @@
+{
+  "experiment": "01-01 direct entry PPO",
+  "run": "direct_01_entry_short007",
+  "attempt": 8,
+  "backend": "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue",
+  "model": "/data/swj/dexterous_rubik/sda1/dexterous_rubik/runs/v15_speedup_v1/p0_baseline/rollouts/diagnostic_001/model.mjb",
+  "initial": "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/assets/calibration/middle-layer-brace.npz",
+  "output": "/data/swj/dexterous_rubik/sda1/dexterous_rubik/runs/v15_speedup_v1/direct_01_entry_short007",
+  "source": "skill01_exit_F_snapshot.npz",
+  "seed": 261203,
+  "decision_stride": 20,
+  "episode_physical": 5000,
+  "max_decisions": 4096,
+  "max_physical": 81920,
+  "max_wall_seconds": 3000,
+  "gpu": "<local GPU selected at runtime>",
+  "no_rule_gate": true,
+  "source_step": 8401,
+  "goal_step": 14904,
+  "acceptance": "same F-side cube pose <=3mm/3deg and same54; left pads >=0.5 each; right withdrawn >=20mm and cube distance >=3mm with zero right contact for 100ms; original U carry plan succeeds in scratch; PPO ends before second carry",
+  "prior": {
+    "abandoned_rule_preflight_01_physical": 55183,
+    "cancelled_05_physical": 28254,
+    "source_capture_physical": 14904,
+    "ppo_updates": 0,
+    "superseded_full_second_flip_ppo_updates": 8,
+    "superseded_full_second_flip_physical": 39235
+  },
+  "carry_goal_rotation": [
+    [
+      -0.9949963285988067,
+      -0.052971305761543956,
+      -0.08471332150738406
+    ],
+    [
+      0.09991111017225138,
+      -0.5251857818714335,
+      -0.8451021622172317
+    ],
+    [
+      0.00027593304376927197,
+      -0.84933735069524,
+      0.5278503467602795
+    ]
+  ],
+  "carry_goal_center": [
+    0.3995228004456479,
+    0.004690375119290332,
+    1.4561718907528192
+  ],
+  "identity": {
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/direct_01_entry_r7/train.py": "899f20629e4a0868d31b834da2fb6fb8a675cd28c38750b3ba4210c8c548101c",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/direct_01_entry_r7/snapshot_io.py": "abc87939072762f7008a38e0579e909be59f7da5f7b147e7a2e3973f313e3fa8",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/direct_01_entry_r7/skill01_exit_U_snapshot.npz": "ce39aa316fc490f43ed5d208ae6bb899ca476af18084c890f3f548d39be1c448",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/direct_01_entry_r7/skill01_exit_F_snapshot.npz": "6fef442e46b8695110c457ba4d8a70c2e09a7aa9c47a9812024062cd2e1aab83",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/direct_01_entry_r7/result.json": "c8d07b7e7ece1a0189c410f8917cffea1aac2eba9a381564aa37c842c96819fe",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/runs/v15_speedup_v1/p0_baseline/rollouts/diagnostic_001/model.mjb": "9c042391ff27b3e07b5c97344cd48fdeb61ce9dd31dd5623f60dc1ccb3b11047",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/assets/calibration/middle-layer-brace.npz": "e581ae5837179ee3b4010e00144c8fca759010a73215e7e022c2f28922585c31",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/build/manifest.json": "1f81e3c990c5ab0626ada242a348aa90d1d5d8f401a564865b0bfc9230236593",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/__init__.py": "cc8963b1f4243693cf67da0a4ba1390a9bc694100f0e9980fdd1b028eae79407",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/arm_tracking.py": "c5be92ae5801d60be272f0e977dc75d349dbbec8669061d1dc8b911f9f45df0e",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/calibrate.py": "be9b13252cc97da2cd4630fdab71104a5034f137ef0c40371f9091b5578afc45",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/chest.py": "be3d4e5128fee2a46ea98207ec1ba72b4b53de1f60a8dc3d2ea29c20c1d6d712",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/cli.py": "159914211464af00b08f58716c9ea122eb0cc2bc703a8eabf5f31f70c9023b7e",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/contact_transfer.py": "74aedb958a451853a40969a4ff0c4b518dc2fe61ed39bb6d7d0e44cadbfdf309",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/control.py": "ab665cec2ea0ba30e1ff1bca7ddbffcf5bb7a6607a3260eb3780adf4aeb0d848",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/cube.py": "25a4d19c6f40196f88b8ec9fac31aad58a9318bd9c78968ed099721a74b18354",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/fast.py": "0d274eab1a10483736e56f336d093163fc4c5c83fafcd7ff95ba4829cbb8ee28",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/mission.py": "7d7c8af85bb608e43831a86117dd0e1788538a610530bca37e13bc49a73659fc",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/model.py": "f301cc7288e5ca11afadee9c7e1d8cefec9810ca37d633f6c9bf2a02061bdfc5",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/passive.py": "c8768cb2b2de0b29ccdeeb32bba2ceae86c8c582c315551542f626a99c9da1cd",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/planning.py": "4f98eff0527ec07c5c0c8436a79513463d366ab0f5213157406f23a78a4d1b75",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/posture.py": "d3865c379738851c3bb2c444cc032b341867b1379716c50d0f387ce2cfd6938e",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/posture_audit.py": "7f3287154b44a7266bf55449f6c68c4988d16c709e0fa5f74a6fefd4b1932f8b",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/render.py": "19c0aaf3548d1db8f0071d505819c012ef3230b0989809ad95159c88d1ceaa4f",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/simulation.py": "55c9f8fcbe4cb58169f5b0ca3b11d4e594f3a2d3e4f19892ce3f2f406520044a",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/src/a3_rubik/slices.py": "7b35e4e5eb81e61943a8104232d28ae9e48d9cf983c04d1919897ecbc5691792",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_diagnostic_continue/assets/calibration/opposed_grasps.json": "c24d3c1d9c1f251fdc917959f57606823871e59ae3d8a2b3d6348768dd05ea79",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/direct_01_entry_r7/entry_reward.py": "29ab6926af66fd6a2f51e7b559bcd66e93f11c5422780fa9fb5830e4a7a2ad49"
+  },
+  "retreat_target_m": 0.025,
+  "position_gate_m": 0.003,
+  "exploration_std": 0.42,
+  "revision": "Replace rigid pose clipping with monotonic bounded error/(error+gate); leave action, physics, acceptance, terminal rewards and discount frozen.",
+  "previous_short": {
+    "decisions": 4096,
+    "ppo_updates": 16,
+    "episodes": 32,
+    "successes": 0,
+    "physical_steps": 81691
+  },
+  "prior_long001": {
+    "decisions": 50000,
+    "updates": 200,
+    "physical": 997165,
+    "episodes": 430,
+    "sample_passes": 2,
+    "deterministic_passes": 0
+  },
+  "evaluate_at_end": true,
+  "comparison_short004": {
+    "decisions": 4096,
+    "updates": 16,
+    "episodes": 18,
+    "passed": 0,
+    "physical": 81852
+  },
+  "prior_short006": {
+    "decisions": 4096,
+    "updates": 16,
+    "physical": 81839,
+    "episodes": 22,
+    "successes": 0,
+    "deterministic_passes": 0
+  },
+  "launch_allowed": false
+}

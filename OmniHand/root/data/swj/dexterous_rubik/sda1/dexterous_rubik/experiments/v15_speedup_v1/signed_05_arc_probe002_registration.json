@@ -1,0 +1,40 @@
+{
+  "experiment": "signed_05_orientation_arc",
+  "run": "signed_05_arc_probe002",
+  "attempt": 2,
+  "arms": {
+    "05+": {
+      "face": "R",
+      "source": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/standard_01_05_rule_baseline001/00_05_entrance.npz",
+      "output": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_05_arc_probe002",
+      "max_steps": 30000
+    }
+  },
+  "budget": {
+    "physics_cap": 30000,
+    "new_training_decisions": 0,
+    "gpu_count": 0,
+    "cpu_threads": 1,
+    "host_memory_bytes": 1073741824
+  },
+  "physical_acceptance": "On one complete arc, unchanged original workspace/velocity/collision and post-turn stability; exact requested quarter-turn facelet permutation. Restore source integration once, no internal resets.",
+  "identity": {
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_ports_probe001_registration.json": "be83c6eec9d9f585779322a4caa965b17db730da6b8e3420ce66232829860520",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_01_05_ports_r1/probe.py": "4d306904bbf5c277b10e0f00958fc92afdf1a0ed3c35c7d26f10a9ee1e90566f",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_05_arc_r1/arc_body.py": "154c8f058a4c5e319225344cf63dc293b2131a0ffda25de3c3d1d46a9b903538",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_05_arc_r1/probe.py": "dfa92ae12e7949e9fcb4a2bae332efac8b63cf36bfe3499cfb692b6ec2e7cfad",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/standard_01_05_rule_baseline001/00_05_entrance.npz": "f7564b3440d138fc8e37a2a1a9895020c517014b51befd46ad1f40bc8f68ad74",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/standard_01_05_chain_r1/baseline.py": "09c75092ae8b6a1e940c74530e8197625bd194225b14e2f62ed0997e5c4658f4",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/standard_01_05_chain_r1/registration.json": "4e513942d4c33b129fa5095bfd87b4cc783b2fc8c74c6285df8bb5dfb88f04ad",
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_01_05_ports_freeze001_registration.json": "b73bc5f3e16691f3a042c8af85c7b69ae09bdee773500a234651d9f2d5a038ac",
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_05_arc_probe001_registration.json": "f2656fbf3ca3c730bb4c96b94c1dc0f5d739f6395d6a5df0757fd45eedbe3156",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_05_arc_probe001/result.json": "85996c1f0cc4ed592c4986a35ffe3c03346ee9cf7e798dd9f40927f478112968",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_05_arc_r1/probe_native_margin.py": "8dcaafea72c6b88d807a8b158c3d96be5864e45a8daa28c67bb50940109b0cbd"
+  },
+  "prior_closed_physical_steps": 423105,
+  "references": {
+    "position_m": 0.0005,
+    "orientation_original_rad": 0.005
+  },
+  "change": "Apply the unmodified native prepare_stroke fallback. Qualify the same arc using original .005 rad after the preposition. Strict path and all physical safety unchanged."
+}

@@ -1,0 +1,44 @@
+{
+  "package": "OmniHand-Real-Deployment-Minimal",
+  "status": "资产包，不含真机通信实现",
+  "excluded": [
+    "MuJoCo 仿真",
+    "训练代码",
+    "训练检查点 checkpoint_*.pt",
+    "MuJoCo 模型 .mjb",
+    "视频和历史轨迹",
+    "分支试验和实验日志"
+  ],
+  "included": {
+    "solver_source": [
+      "求解源码/autonomous_signed_solver_r3.py",
+      "求解源码/cli.py"
+    ],
+    "solver_config": [
+      "求解配置/skills.json",
+      "求解配置/solver_v2.json"
+    ],
+    "policy_edges": [
+      "01-01-pp",
+      "01-05-mm",
+      "01-05-mp",
+      "01-05-pm",
+      "01-05-pp",
+      "05-01-mm",
+      "05-01-mp",
+      "05-01-pm",
+      "05-01-pp",
+      "05-05-mm",
+      "05-05-pp"
+    ]
+  },
+  "missing_for_real_robot": [
+    "关节映射和标定",
+    "通信驱动",
+    "安全限位和急停",
+    "状态观测转换",
+    "策略指令转换",
+    "魔方识别接口",
+    "控制周期和异常恢复"
+  ]
+}

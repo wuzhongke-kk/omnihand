@@ -1,0 +1,9 @@
+{
+  "qualification": "prefix_passed",
+  "raw_status_preserved": "stopped_for_diagnosis",
+  "reason": "Generic runner labels every non-full run stopped_for_diagnosis; failure is null and both100ms native goals pass, requested end_tick reached. This is independent interpretation, not overwriting raw result.",
+  "physical_s": 6.1260000000003805,
+  "reference_tick": 8216.0,
+  "native_speed_peak": 0.5655619872212703,
+  "extra_settle_s": 0.0
+}

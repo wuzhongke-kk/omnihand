@@ -1,0 +1,22 @@
+{
+  "name": "lookahead-fast-simulation",
+  "duration_limit": 180.0,
+  "arm_path_speed": 1.9,
+  "arm_acceleration": 8.0,
+  "finger_path_speed": 1.7,
+  "natural_ik": true,
+  "operator_phase": 180.0,
+  "arm_command_speed": 1.95,
+  "carry_path_speed": 1.4,
+  "refine_carry": true,
+  "joint_margin_degrees": [
+    2,
+    2,
+    2,
+    2,
+    5,
+    5,
+    5
+  ],
+  "lookahead_grasp": true
+}

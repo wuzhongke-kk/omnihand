@@ -1,0 +1,49 @@
+{
+  "experiment": "signed_bridge_short",
+  "run": "signed_bridges_short001_perturb",
+  "attempt": 1,
+  "output": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001/perturbations",
+  "baseline": "/data/sda1/dexterous_rubik/research/v15_speedup_v1/standard_01_05_chain_r1/baseline.py",
+  "sources": {
+    "05p": {
+      "face": "R",
+      "previous_sign": "+",
+      "next_sign": "-",
+      "source": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_05_arc_probe003/01_05_exit.npz"
+    },
+    "05m": {
+      "face": "R",
+      "previous_sign": "-",
+      "next_sign": "-",
+      "source": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_ports_probe001_05_minus/01_05_exit.npz"
+    },
+    "01p": {
+      "face": "U",
+      "previous_sign": "+",
+      "next_sign": "-",
+      "source": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_ports_probe003_01_plus/01_01_exit.npz"
+    },
+    "01m": {
+      "face": "F",
+      "previous_sign": "-",
+      "next_sign": "-",
+      "source": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_ports_probe003_01_minus/01_01_exit.npz"
+    }
+  },
+  "steps_per_case": 100,
+  "budget": {
+    "physics_cap": 1200,
+    "ppo": 0,
+    "gpu_count": 0
+  },
+  "acceptable": "Preserve original 54-grid and left support. Measure displacement and loads. Include 100 ms time-only control.",
+  "identity": {
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/standard_01_05_chain_r1/baseline.py": "09c75092ae8b6a1e940c74530e8197625bd194225b14e2f62ed0997e5c4658f4",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_bridges_short_r1/perturb.py": "7913567fc07cf26108597ba2a9b62f6a90be1aaf02484e1afe9c02a1de5d4de4",
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_bridges_short001_registration.json": "e3c93fe7e15fa9cf130b9a7e1dfc88ea0f9cf683068883a9d748e09e126aba90",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_05_arc_probe003/01_05_exit.npz": "dfd1c6edc53d0d4ee49ebb6b5b4c4992c89e4fec73435cf48bf4817dfaddb6a6",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_ports_probe001_05_minus/01_05_exit.npz": "47309ff7b24de05f4a31305537d69d6866c79fcb54c37921744f1297fa5fb837",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_ports_probe003_01_plus/01_01_exit.npz": "d0f3483cdd695569c0dfc82d71de81ac3a11ce46ebde9992550f18e62ec33ce3",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_ports_probe003_01_minus/01_01_exit.npz": "5f4c8144473c48d8bb4bdbf8d56a7c148686383ed5afec27e8eb1fb900f9fea4"
+  }
+}

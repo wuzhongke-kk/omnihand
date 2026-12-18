@@ -1,0 +1,37 @@
+{
+  "experiment": "ppo018_l2_f",
+  "run": "ppo018_l2_f_gpu7_003",
+  "attempt": "gpu7_003",
+  "output": "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/ppo018_l2_f_gpu7_003",
+  "authorization": "Run with locally approved resources using this portable bundle.",
+  "base": "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/fgrasp_rl_capture018_f55_registration.json",
+  "runner": "/data/sda1/dexterous_rubik/research/v15_speedup_v1/ppo018_l2_f_r1/runner_r2.py",
+  "source": "/data/sda1/dexterous_rubik/research/v15_speedup_v1/ppo018_l2_f_r1/018_turn_50_snapshot.npz",
+  "entry": "/data/sda1/dexterous_rubik/research/v15_speedup_v1/ppo018_l2_f_r1/f_entry.npz",
+  "physics_python": "/data/swj/dexterous_rubik/env/bin/python",
+  "seed": 202611301,
+  "workers": 4,
+  "batch": 12,
+  "baseline_steps": 11482,
+  "target_steps": 8611,
+  "expected_before": "UUUUUUURRBBBDRRDRRRDDRFFRFFDLLDDBDDBFFFLLFLLFLLLUBBUBB",
+  "expected_after": "UUUUUUFFFUBBRRRRRRRRRFFDFFDDDBDDBDDBFFDLLLLLLLLLUBBUBB",
+  "budget": {
+    "ppo_updates": 16,
+    "physical_steps_upper_bound": 5460000,
+    "wall_s": 14400,
+    "cpu_threads": 4,
+    "gpu": 7,
+    "output_bytes": 536870912
+  },
+  "identity": {
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/fgrasp_rl_capture018_f55_registration.json": "e093144b5d6af85f8893aff3a08058976ae557bba0195a6eea1e79b65dd597cd",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/ppo018_l2_f_r1/018_turn_50_snapshot.npz": "9132989a89db4333873abca314c5a6cea97984578f7aa8d6b6677a51d61fd4ce",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/ppo018_l2_f_r1/f_entry.npz": "da4e66dedb4b6f13a140f60a5506a704ac03874b87cbbeb8be4ef69fd582a2cd",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/ppo018_l2_f_r1/result.json": "2005b993c3a95e826f1bf64fce5b1a02e55cffcdf65f55b1657c0be04f281157",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/ppo018_l2_f_r1/runner_r2.py": "d095ff976d6df7b68b489369a5e1eb0a475d82ada0f462f861471671036c3ffb",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/ppo018_l2_f_r1/train_r3.py": "f1b3355d83443d1673424ca09a28080c250c179ee49b682539372a02753fe110"
+  },
+  "predecessor": "002 zero policy physically turned F in 13221 steps, entry at 11574, missed original 018 wrist ports. Keep its results. User instructed to proceed with PPO updates despite the zero-policy mismatch. 003 admits when zero policy passes native F, scores closeness to original port on native-entry misses, and retains the strict 018 port and F execution criteria for the final five-trial evaluation.",
+  "trainer": "/data/sda1/dexterous_rubik/research/v15_speedup_v1/ppo018_l2_f_r1/train_r3.py"
+}

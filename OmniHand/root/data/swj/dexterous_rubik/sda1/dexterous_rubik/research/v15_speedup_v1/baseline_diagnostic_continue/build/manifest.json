@@ -1,0 +1,509 @@
+{
+  "robot": "A3_ULTRA_T2D0 + OmniHand T2_1 (2025)",
+  "nq": 159,
+  "nv": 138,
+  "nu": 34,
+  "nbody": 134,
+  "fixed_base": true,
+  "controller_dof": 34,
+  "passive_hand_dof": 12,
+  "limits": {
+    "left_shoulder_pitch_joint": {
+      "lower": -2.8797932657906435,
+      "upper": 2.8797932657906435,
+      "effort": 60.0,
+      "velocity": 13.613568165555769
+    },
+    "left_shoulder_roll_joint": {
+      "lower": -0.08726646259971647,
+      "upper": 2.6179938779914944,
+      "effort": 60.0,
+      "velocity": 13.613568165555769
+    },
+    "left_shoulder_yaw_joint": {
+      "lower": -2.792526803190927,
+      "upper": 2.792526803190927,
+      "effort": 24.0,
+      "velocity": 15.707963267948966
+    },
+    "left_elbow_joint": {
+      "lower": -0.9599310885968813,
+      "upper": 1.7453292519943295,
+      "effort": 24.0,
+      "velocity": 15.707963267948966
+    },
+    "left_wrist_roll_joint": {
+      "lower": -2.792526803190927,
+      "upper": 2.792526803190927,
+      "effort": 24.0,
+      "velocity": 15.707963267948966
+    },
+    "left_wrist_pitch_joint": {
+      "lower": -1.6231562043547265,
+      "upper": 1.6231562043547265,
+      "effort": 6.0,
+      "velocity": 12.775810124598491
+    },
+    "left_wrist_yaw_joint": {
+      "lower": -1.6231562043547265,
+      "upper": 1.6231562043547265,
+      "effort": 6.0,
+      "velocity": 12.775810124598491
+    },
+    "right_shoulder_pitch_joint": {
+      "lower": -2.8797932657906404,
+      "upper": 2.8797932657906435,
+      "effort": 60.0,
+      "velocity": 13.613568165555769
+    },
+    "right_shoulder_roll_joint": {
+      "lower": -2.6179938779914944,
+      "upper": 0.08726646259971647,
+      "effort": 60.0,
+      "velocity": 13.613568165555769
+    },
+    "right_shoulder_yaw_joint": {
+      "lower": -2.792526803190927,
+      "upper": 2.792526803190927,
+      "effort": 24.0,
+      "velocity": 15.707963267948966
+    },
+    "right_elbow_joint": {
+      "lower": -0.9599310885968813,
+      "upper": 1.7453292519943295,
+      "effort": 24.0,
+      "velocity": 15.707963267948966
+    },
+    "right_wrist_roll_joint": {
+      "lower": -2.792526803190927,
+      "upper": 2.792526803190927,
+      "effort": 24.0,
+      "velocity": 15.707963267948966
+    },
+    "right_wrist_pitch_joint": {
+      "lower": -1.6231562043547265,
+      "upper": 1.6231562043547265,
+      "effort": 6.0,
+      "velocity": 12.775810124598491
+    },
+    "right_wrist_yaw_joint": {
+      "lower": -1.6231562043547265,
+      "upper": 1.6231562043547265,
+      "effort": 6.0,
+      "velocity": 12.775810124598491
+    },
+    "L_thumb_roll_joint": {
+      "lower": -1.1213740444063567,
+      "upper": 0.029670597283903602,
+      "effort": 0.784,
+      "velocity": 8.729
+    },
+    "L_thumb_abad_joint": {
+      "lower": -0.04537856055185257,
+      "upper": 1.642354826126664,
+      "effort": 0.588,
+      "velocity": 11.636
+    },
+    "L_thumb_mcp_joint": {
+      "lower": -0.8415977653116657,
+      "upper": 0.0,
+      "effort": 1.764,
+      "velocity": 3.879
+    },
+    "L_thumb_pip_joint": {
+      "lower": -1.1344640137963142,
+      "upper": 0.0,
+      "effort": 1.764,
+      "velocity": 3.879,
+      "mimic": {
+        "joint": "L_thumb_mcp_joint",
+        "multiplier": 1.33,
+        "offset": 0.0
+      }
+    },
+    "L_thumb_dip_joint": {
+      "lower": -1.1344640137963142,
+      "upper": 0.0,
+      "effort": 1.764,
+      "velocity": 3.879,
+      "mimic": {
+        "joint": "L_thumb_mcp_joint",
+        "multiplier": 1.3,
+        "offset": 0.0
+      }
+    },
+    "L_index_abad_joint": {
+      "lower": 0.0,
+      "upper": 0.16406094968746698,
+      "effort": 1.863,
+      "velocity": 2.204
+    },
+    "L_index_pip_joint": {
+      "lower": 0.0,
+      "upper": 1.4835298641951802,
+      "effort": 1.764,
+      "velocity": 3.879
+    },
+    "L_index_dip_joint": {
+      "lower": 0.0,
+      "upper": 1.7540558982543013,
+      "effort": 1.764,
+      "velocity": 3.879,
+      "mimic": {
+        "joint": "L_index_pip_joint",
+        "multiplier": 1.097,
+        "offset": 0.0
+      }
+    },
+    "L_middle_pip_joint": {
+      "lower": 0.0,
+      "upper": 1.4835298641951802,
+      "effort": 1.764,
+      "velocity": 3.879
+    },
+    "L_middle_dip_joint": {
+      "lower": 0.0,
+      "upper": 1.7540558982543013,
+      "effort": 1.764,
+      "velocity": 3.879,
+      "mimic": {
+        "joint": "L_middle_pip_joint",
+        "multiplier": 1.097,
+        "offset": 0.0
+      }
+    },
+    "L_ring_abad_joint": {
+      "lower": -0.16929693744344995,
+      "upper": 0.0,
+      "effort": 2.766,
+      "velocity": 1.484
+    },
+    "L_ring_pip_joint": {
+      "lower": 0.0,
+      "upper": 1.4835298641951802,
+      "effort": 1.764,
+      "velocity": 3.879
+    },
+    "L_ring_dip_joint": {
+      "lower": 0.0,
+      "upper": 1.7540558982543013,
+      "effort": 1.764,
+      "velocity": 3.879,
+      "mimic": {
+        "joint": "L_ring_pip_joint",
+        "multiplier": 1.097,
+        "offset": 0.0
+      }
+    },
+    "L_pinky_abad_joint": {
+      "lower": -0.1850049007113989,
+      "upper": 0.0,
+      "effort": 3.393,
+      "velocity": 1.21
+    },
+    "L_pinky_pip_joint": {
+      "lower": 0.0,
+      "upper": 1.4835298641951802,
+      "effort": 1.764,
+      "velocity": 3.879
+    },
+    "L_pinky_dip_joint": {
+      "lower": 0.0,
+      "upper": 1.7540558982543013,
+      "effort": 1.764,
+      "velocity": 3.879,
+      "mimic": {
+        "joint": "L_pinky_pip_joint",
+        "multiplier": 1.097,
+        "offset": 0.0
+      }
+    },
+    "R_thumb_roll_joint": {
+      "lower": -0.029670597283903602,
+      "upper": 1.1213740444063567,
+      "effort": 0.784,
+      "velocity": 8.729
+    },
+    "R_thumb_abad_joint": {
+      "lower": -1.642354826126664,
+      "upper": 0.04537856055185257,
+      "effort": 0.588,
+      "velocity": 11.636
+    },
+    "R_thumb_mcp_joint": {
+      "lower": 0.0,
+      "upper": 0.8415977653116657,
+      "effort": 1.764,
+      "velocity": 3.879
+    },
+    "R_thumb_pip_joint": {
+      "lower": 0.0,
+      "upper": 1.1344640137963142,
+      "effort": 1.764,
+      "velocity": 3.879,
+      "mimic": {
+        "joint": "R_thumb_mcp_joint",
+        "multiplier": 1.33,
+        "offset": 0.0
+      }
+    },
+    "R_thumb_dip_joint": {
+      "lower": 0.0,
+      "upper": 1.1344640137963142,
+      "effort": 1.764,
+      "velocity": 3.879,
+      "mimic": {
+        "joint": "R_thumb_mcp_joint",
+        "multiplier": 1.3,
+        "offset": 0.0
+      }
+    },
+    "R_index_abad_joint": {
+      "lower": -0.16406094968746698,
+      "upper": 0.0,
+      "effort": 1.863,
+      "velocity": 2.204
+    },
+    "R_index_pip_joint": {
+      "lower": 0.0,
+      "upper": 1.4835298641951802,
+      "effort": 1.764,
+      "velocity": 3.879
+    },
+    "R_index_dip_joint": {
+      "lower": 0.0,
+      "upper": 1.7540558982543013,
+      "effort": 1.764,
+      "velocity": 3.879,
+      "mimic": {
+        "joint": "R_index_pip_joint",
+        "multiplier": 1.097,
+        "offset": 0.0
+      }
+    },
+    "R_middle_pip_joint": {
+      "lower": 0.0,
+      "upper": 1.4835298641951802,
+      "effort": 1.764,
+      "velocity": 3.879
+    },
+    "R_middle_dip_joint": {
+      "lower": 0.0,
+      "upper": 1.7540558982543013,
+      "effort": 1.764,
+      "velocity": 3.879,
+      "mimic": {
+        "joint": "R_middle_pip_joint",
+        "multiplier": 1.097,
+        "offset": 0.0
+      }
+    },
+    "R_ring_abad_joint": {
+      "lower": 0.0,
+      "upper": 0.16929693744344995,
+      "effort": 2.766,
+      "velocity": 1.484
+    },
+    "R_ring_pip_joint": {
+      "lower": 0.0,
+      "upper": 1.4835298641951802,
+      "effort": 1.764,
+      "velocity": 3.879
+    },
+    "R_ring_dip_joint": {
+      "lower": 0.0,
+      "upper": 1.7540558982543013,
+      "effort": 1.764,
+      "velocity": 3.879,
+      "mimic": {
+        "joint": "R_ring_pip_joint",
+        "multiplier": 1.097,
+        "offset": 0.0
+      }
+    },
+    "R_pinky_abad_joint": {
+      "lower": 0.0,
+      "upper": 0.1850049007113989,
+      "effort": 3.393,
+      "velocity": 1.21
+    },
+    "R_pinky_pip_joint": {
+      "lower": 0.0,
+      "upper": 1.4835298641951802,
+      "effort": 1.764,
+      "velocity": 3.879
+    },
+    "R_pinky_dip_joint": {
+      "lower": 0.0,
+      "upper": 1.7540558982543013,
+      "effort": 1.764,
+      "velocity": 3.879,
+      "mimic": {
+        "joint": "R_pinky_pip_joint",
+        "multiplier": 1.097,
+        "offset": 0.0
+      }
+    }
+  },
+  "configuration": {
+    "a3_model": "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/mjcf/a3_ultra_t2d0.xml",
+    "a3_urdf": "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/urdf/model.urdf",
+    "omnihand_assets": "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/OmniHand_T2_1/assets",
+    "mounts": {
+      "left": {
+        "pos": [
+          0.048,
+          0,
+          0
+        ],
+        "quat": [
+          0.5,
+          -0.5,
+          0.5,
+          -0.5
+        ]
+      },
+      "right": {
+        "pos": [
+          0.048,
+          0,
+          0
+        ],
+        "quat": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      }
+    },
+    "mount_status": "simulation assumption; separate A3 and OmniHand models do not define an assembled adapter",
+    "coupling": "linear URDF mimic from the supplied OmniHand T2_1 xacro",
+    "fixed_base": true,
+    "fixed_waist_head_legs": true,
+    "timestep": 0.001,
+    "cube_center": [
+      0.4,
+      0,
+      1.43
+    ],
+    "initial_cube_quaternion": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "arm_kp": [
+      500,
+      500,
+      350,
+      350,
+      160,
+      120,
+      120
+    ],
+    "arm_kv": [
+      35,
+      35,
+      25,
+      25,
+      12,
+      8,
+      8
+    ],
+    "arm_command_speed": 1.2,
+    "hand_kp": 30.0,
+    "hand_kv": 0.25,
+    "finger_friction": [
+      1.5,
+      0.004,
+      0.002
+    ],
+    "passive_detent": 0.02,
+    "passive_axis_guide": 0.2,
+    "mimic_solref": [
+      0.002,
+      1
+    ],
+    "mimic_solimp": [
+      0.99,
+      0.99,
+      0.001,
+      0.5,
+      2
+    ],
+    "exact_constraint_diagonal": true
+  },
+  "sources": {
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/mjcf/a3_ultra_t2d0.xml": "aaceda88d1d4288224dca635a5de336e98f1a601b86c822bf3aaf1584bb56c3b",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/urdf/model.urdf": "7559d13b20b9b8116896a95eb0989c8f721c025424e55869a5179e2510f90c8c",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/OmniHand_T2_1/assets/urdf/xacro/const.xacro": "44dd6c84744d387181bf7f82c41b767acaacfc121a47f170d52114d9043d6977",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/OmniHand_T2_1/assets/urdf/xacro/finger.xacro": "b5754b2eb453ae088d4056a2d0dacb9bd9e385dc8f8c197b17e4626e00e62e3c",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/OmniHand_T2_1/assets/urdf/xacro/hand.xacro": "b1a77be3d4e8d23c51d52c4fd4e2fe48d39bf892b9aa90fd4e271fddd6b4f2cf",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/OmniHand_T2_1/assets/urdf/xacro/material.xacro": "fca1bbb3920c91436a854ab4f3edfac96bc85f72263d60f5f62d35b613c61b2f",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/OmniHand_T2_1/assets/urdf/xacro/omnihand_left.xacro": "4ee6de8d1bd13d44991c5385de3f464b284084c8eb609f42488bd47e3cda6a15",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/OmniHand_T2_1/assets/urdf/xacro/omnihand_right.xacro": "3033cf18275ec8a06dbb1dec01efe39a6475f216d141323f89d9ec2a6d897b83",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/D415_in_torso_Link.STL": "9db2825b1fbfa6c10b56c8233650047e2a8bebddd51c49c1f87c448944784ff9",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/D457_in_torso_Link.STL": "cd01bbdbdbc2f4c7c0bd503ba593bfc467e223f1c07c431a948612725a8bfd19",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/head_pitch_Link.STL": "5f23bb1a26e7436753dd5cf8b410efb67443d9e68998b6f124d06404eb20d0f8",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/head_yaw_Link.STL": "1752c3f003e3adf5ab7b342028419fc9cc515d997ba93e39254e489598dfe2fe",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/imu_in_pelvis_Link.STL": "abc3fda9643325e551b85007d0f3072c4299b2d3874504b6594ae601ad52ff80",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/imu_in_torso_Link.STL": "f895a472b6a33e0742d66c585ab6360baef96504b2522ce4b9598fbf4b8f2a02",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/left_ankle_pitch_Link.STL": "c9050125b942b942448e085126bae2c55ff0ae7bf45b40a9b5156c6f876f4c67",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/left_ankle_roll_Link.STL": "80e37cb823d703e36b584325e842e501110aa2c6b2d83eaad865d6a0b6a95770",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/left_elbow_Link.STL": "61b9ca8581fbbc97d4f654c4d09548be92c46022d72fdfb2075b83619845a012",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/left_hand_palm_Link.STL": "6891fe7ec540d70187135ca4b24935308caca67425863be1c0450acfb1c05789",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/left_hip_pitch_Link.STL": "fd4118aadb5349e673158bb567411623594a4a0aad5e45f6fe7a282ad84657f3",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/left_hip_roll_Link.STL": "a1fb76dae3648f88f9faccc481ca9fafbee92fef68ca1afae0863c93fdad5711",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/left_hip_yaw_Link.STL": "614fce16f3b1b4cb6937d0dc3370cbe08aa9427b1fef81fcca3a0305236b3e79",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/left_knee_Link.STL": "5a44c5cff46a8eee52b67eccbe50fdfdb153d5fdcb753b20f29ec80b70f52702",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/left_knee_shell_Link.STL": "63f10d761fa8752bcf4054afd7f250b05b6345d4d2030570fcb8cff6750566a3",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/left_shoulder_pitch_Link.STL": "cfbd0aff0a2a2606ff5d76f295d21deb4c59ed2bb7773c2a20c73cd50382e7a5",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/left_shoulder_roll_Link.STL": "8f4d5afb87e7e99bf514e2f29e9b5505361d2d1796eccad85fd4b03f642c18d4",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/left_shoulder_yaw_Link.STL": "d3747ec7eb12b516cc32253e1a464546eabf6907aefa701375c86ad1e3baedb8",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/left_wrist_pitch_Link.STL": "eb0ecf59d6636f29245df24c561c16c4226712b05538adbab7b247186a07c594",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/left_wrist_roll_Link.STL": "408a268c8db30154f4ccbe739cc8e1baba1cf1f2d1cfae2d22d4a9e25e193ecb",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/left_wrist_yaw_Link.STL": "e6b69e3eb9bb7f14c55568cabf6be8d4ca883afed143774aed626089b8e6919d",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/pelvis_link.STL": "162899b2ba775cbdff24a7ded7908b057aae559326715eae7d6aee220578907f",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/right_ankle_pitch_Link.STL": "52b5a191e5d753687dc1b4f455d5b8ab89d10a36a4d03a5dfc14f17af5060421",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/right_ankle_roll_Link.STL": "e89922f499d521eb761437c794f69fbe288b7cdc81bbad25456b26d178f23138",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/right_elbow_Link.STL": "9f93d63f2e52338a130394d10a4283eaf05b9ba887a7e016499432fff05e1b51",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/right_hand_palm_Link.STL": "fc13dc4b355f936a1af1d8e358aa5f6ff2cf4f99bbe5213b98fcaba410197a2e",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/right_hip_pitch_Link.STL": "47dfd37c80c8a898989f3ed699198518c9969b898d6344b59e34909e40676b78",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/right_hip_roll_Link.STL": "5b97fae6df26f0312cf004693447ec59e3a2adbd64729dc5d776fd11b28d8d9b",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/right_hip_yaw_Link.STL": "95c79979b7a59ae28c202595e78c54fd2dddf4ae4bd4e2b1a4698edeb31505ae",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/right_knee_Link.STL": "a38730630346bd7824f601eebb786040662d4d7e56dbb2276c97b3c8a12ee8d3",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/right_knee_shell_Link.STL": "6e50c44846fa9a5d3f4a5ca97d7f209e2fea3e852fcc33685ff4653d3d865444",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/right_shoulder_pitch_Link.STL": "00d0d7e5875f4bb95a4f8898aa7bbbd9fa5efe72f3024bf1ccf363363486937b",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/right_shoulder_roll_Link.STL": "e6942f99c627322b791f5f718c9be90e28d1f7892585cab69f71e856fa1cbec2",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/right_shoulder_yaw_Link.STL": "f3d0de35358f1d12220e34796688a4b3298b78100214036928f04aa0ccfa3d34",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/right_wrist_pitch_Link.STL": "fef914302ca535f9ec32e45089111b55b8cacdc50ffd3d12cbd54d501c234037",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/right_wrist_roll_Link.STL": "5a510f657a264c7f3a876ba84a9f4e3b65e7fc4a1feec2bee5fab299232e1ed3",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/right_wrist_yaw_Link.STL": "1b96ef7f1618fd7565c7e0f9beeef2e56efe30d078837f89aae68dbb94c24bf6",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/senyun_in_torso_Link.STL": "bc575acc55d8451d2ec28d0c2e6a47808090265cfc63f07a89127e03a8e408c7",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/torso_Link.STL": "aac4aec2ae0db71731d8570c4a62ef1beb3217096533fc5d4caa976617266290",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/torso_shell_Link.STL": "71088af2d9f92a02165512d7949652c7fc35155d2625ac2fa82d0d5b389535e1",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/ultra_head_fisheye_camera_back_Link.STL": "c1da74b3c29261464ef3f04ec429e33ad0d78d281bf805158f63b5d1ce867e90",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/ultra_head_fisheye_camera_left_Link.STL": "2233c12093bff9f6d36af8ae2df13e5d5568656ce5acd63242a9766ffc0ed4f6",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/ultra_head_fisheye_camera_right_Link.STL": "3287f32578cc791ac0bb2bbe92e6f51830abb75934b408675f4e3a1519219c82",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/ultra_head_mid360_Link.STL": "86f7454df9dc851d1a93515436dd2060771f05134d91c009b134f1399f771013",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/ultra_head_pitch_Link.STL": "ec9131ea149e722dc377ca76dad71b71465d9d3ba41289341b851c58be52c9be",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/ultra_head_stereo_camera_Link.STL": "189c4fb114bf1309f1faa4869d86fd0908756177197f9d4f4cf3c04148e8a645",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/waist_roll_Link.STL": "447bc2d680ce58b7d5f8ac4cfedaf22538217ffaed3ce28a1a56eb5667225e0e",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/A3_T2/meshes/waist_yaw_Link.STL": "b302eca1d9426b8de8ce2e9404389b846183a8c8197da717a6922cb5d86dda94",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/OmniHand_T2_1/assets/meshes/finger_abad.STL": "9d1a2d92825713ed1501273ca39bcdf3cbfc4657ca9c2ce7db72cd2929d831ec",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/OmniHand_T2_1/assets/meshes/finger_dip.STL": "595bb13585ef4704336c90b7ddd0ac7910a47d48fecfde2d27484c4847a0426f",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/OmniHand_T2_1/assets/meshes/finger_pip.STL": "ec2162a525fd0432c46cadb34bab3fba5bec75f75ec09e10796f67a332f4de6e",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/OmniHand_T2_1/assets/meshes/l_palm.STL": "1ed7474b0c6b5e568294fae8c63d26a4b8d1605f70f986502600963c2ceb3984",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/OmniHand_T2_1/assets/meshes/l_thumb_roll.STL": "2d3e0a37ae75776d29f443bbdecb7ec005b813859374952fbb66917a2eecbeb3",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/OmniHand_T2_1/assets/meshes/r_palm.STL": "6e5f63838af93da0aec9654de02287fa3d66a5af970cf4cb1177ca20c50ffa0d",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/OmniHand_T2_1/assets/meshes/r_thumb_roll.STL": "78bfe2799a0cec14b1a30ad39a807da37208fb6f1060c95345eec0f9606acc9f",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/OmniHand_T2_1/assets/meshes/thumb_abad.STL": "fa33570023311e0944753be441e5b50af7914f7fe738dc00f2d58f2707539285",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/OmniHand_T2_1/assets/meshes/thumb_dip.STL": "d95c5d23d5969876f575f45cee6113907833ba98478962b2949c7345a14d7690",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/OmniHand_T2_1/assets/meshes/thumb_mcp.STL": "641e576547829f68aff373874fa7b1de9aae26a5e37fd8cf12324acf9b4d1d39",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/models/OmniHand_T2_1/assets/meshes/thumb_pip.STL": "d353c076debc891d3d404fc15f64403f9fc0bab5b941235a8b30274fd8b54291",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/assets/vendor/robogym/LICENSE": "271d45b4b4594ff76b6209c12e7f8d183e8d51ea9ea67e63b97238d62f37335b",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/assets/vendor/robogym/cube.xml": "aa87bb3ebdf12926c2544057325b2d521404cee6adedf0c69e1222cff81626c1",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/baseline_reproduction/assets/vendor/robogym/roundcube.msh": "ef5c3584b1883a0f00dd263c7643a18eedac4e224fefe13eeb3a4c96e188eb65"
+  }
+}

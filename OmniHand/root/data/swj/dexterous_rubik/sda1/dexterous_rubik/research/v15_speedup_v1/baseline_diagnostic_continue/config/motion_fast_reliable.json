@@ -1,0 +1,12 @@
+{
+  "name": "natural-fast-development",
+  "duration_limit": 180.0,
+  "arm_path_speed": 1.6,
+  "arm_acceleration": 6.0,
+  "finger_path_speed": 1.4,
+  "natural_ik": false,
+  "operator_phase": 180.0,
+  "arm_command_speed": 1.7,
+  "carry_path_speed": 1.15,
+  "refine_carry": true
+}

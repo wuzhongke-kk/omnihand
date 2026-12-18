@@ -1,0 +1,26 @@
+{
+  "scramble": "D2 B R2",
+  "solution": "R2 B' D2",
+  "shortest_htm": 3,
+  "shortest_candidates": [
+    "R2 B' D2"
+  ],
+  "expanded": [
+    "R'",
+    "R'",
+    "B'",
+    "D'",
+    "D'"
+  ],
+  "final_work_face": "L",
+  "start_facelets": "RRDUUDUURDLLDRRDRRFFFFFFBBFDDLDDULLUULLULLURRBBBFBBFBB",
+  "steps_facelets": [
+    "RRFUUFUUBLRRLRRDDDFFDFFDBBRDDFDDFLLFULLULLURRUBBUBBLBB",
+    "RRLUUUUUURRDRRDLLDFFFFFFBBBDDDDDDLLRULLULLURRFBBFBBFBB",
+    "UUUUUUUUURRRRRRLLLFFFFFFBBBDDDDDDDDDLLLLLLRRRBBBBBBFFF",
+    "UUUUUUUUURRRRRRFFFFFFFFFLLLDDDDDDDDDLLLLLLBBBBBBBBBRRR",
+    "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB"
+  ],
+  "goal_facelets": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB",
+  "dispatch_note": "Contingency only if R-D geometry is not qualified. Same exact initial posture and exact 05/01 pattern; historical directed transitions R-to-B, B-to-D, D-to-L individually qualified."
+}

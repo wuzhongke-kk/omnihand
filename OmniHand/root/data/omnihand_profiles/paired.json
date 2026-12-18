@@ -1,0 +1,26 @@
+{
+  "output": "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_video_pairs001",
+  "evaluation_config": "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_bridge_video_pairs001_evaluation.json",
+  "trainer": "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_bridge_sparse_long_r2/train.py",
+  "trainer_sha256": "942b66c2696c30ff9f83a780452b043a8153d11b06a4b17a286058906ef05e55",
+  "model": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/p0_baseline/rollouts/diagnostic_001/model.mjb",
+  "models": {
+    "01-01-pp": {
+      "path": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_gpu7_002/01-01-pp/policy_130000.zip",
+      "sha256": "e8c08d249cfdb85c8bcd3fd923e4bc76679e8365be241432cb3b1dd6330d04da"
+    },
+    "01-05-pm": {
+      "path": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_gpu7_002/01-05-pm/policy_030000.zip",
+      "sha256": "d373012b48067a2d98d51eeacb3acb5c5bd5123adf3c4ec9cdbcf6a97987cb17"
+    },
+    "05-01-mm": {
+      "path": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_gpu7_002/05-01-mm/policy_149500.zip",
+      "sha256": "1785033a8cd615e861429285c24023f30a03e04facbe92a58efbd814adc991aa"
+    },
+    "05-05-mm": {
+      "path": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridge_sparse_long_gpu7_002/05-05-mm/policy_010000.zip",
+      "sha256": "21607b6382507e0f8692d2ec69f6ee1871d7a17368e1bb3a2a2f10d61f6d0636"
+    }
+  },
+  "scope": "four deterministic zero residual vs PPO pairs; real continuation through next skill; CPU only"
+}

@@ -1,0 +1,779 @@
+{
+  "stage": "signed reference and four port definitions established, one admission gap",
+  "full_four_direction_admission": false,
+  "latest": {
+    "01+": {
+      "state": "passed",
+      "active_stage": "01+",
+      "reason": null,
+      "physics": 37560,
+      "initial_root_pose": [
+        0.40053021903327884,
+        0.006565752339566972,
+        1.4528184312068544,
+        -0.014354879034651711,
+        0.06694851462882055,
+        0.9493762769538878,
+        -0.30658851673549375
+      ],
+      "resets_after_start": 0,
+      "scramble": "B2 D' R2",
+      "training_decisions": 0,
+      "peak_speed": 0.40584905802107657,
+      "peak_penetration_mm": 0.0,
+      "active_native": "approach l U grasp -90",
+      "gates": [
+        {
+          "stage": "carry",
+          "position_mm": 0.4929020426067643,
+          "angle_deg": 1.0576580357537966,
+          "step": 5600
+        },
+        {
+          "stage": "regrasp",
+          "position_mm": 0.9492609806955468,
+          "angle_deg": 1.7351705600273588,
+          "step": 37560
+        }
+      ],
+      "ports": [
+        {
+          "interface": "01_entrance",
+          "token": "01+",
+          "step": 100,
+          "facelets": "DRDRUDRLBRLLRRFBDLFBUFFURULBBUDDFFFFLBUULUDBDBDFLBLURR",
+          "alignment_deg": 1.1443687313145119,
+          "pads_n": [
+            3.8899149376133266,
+            3.915737783253703,
+            0.0,
+            0.0
+          ],
+          "right_contact": false,
+          "path": "00_01_entrance.npz"
+        },
+        {
+          "interface": "01_exit",
+          "token": "01+",
+          "step": 37560,
+          "facelets": "DRDRUDRLBRLLRRFBDLFBUFFURULBBUDDFFFFLBUULUDBDBDFLBLURR",
+          "alignment_deg": 1.0900588118382266,
+          "pads_n": [
+            2.6253588692086196,
+            2.5859064834407413,
+            2.050581662113758,
+            1.4456139509755945
+          ],
+          "right_contact": true,
+          "path": "01_01_exit.npz"
+        }
+      ],
+      "current_facelets": "DRDRUDRLBRLLRRFBDLFBUFFURULBBUDDFFFFLBUULUDBDBDFLBLURR",
+      "current_alignment_deg": 1.0900588118382266,
+      "solved": false,
+      "first_commands": [
+        {
+          "stage": "01+",
+          "step": 1,
+          "joint": "right_shoulder_yaw_joint",
+          "delta": 7.358985660843587e-07
+        }
+      ],
+      "path": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_ports_probe003_01_plus/result.json",
+      "sha256": "20a0e220ea625ee82c3c8969693cd88d69dfb777b97cab0bf93698be48acb6a6"
+    },
+    "01-": {
+      "state": "passed",
+      "active_stage": "01-",
+      "reason": null,
+      "physics": 31820,
+      "initial_root_pose": [
+        0.3994495995680676,
+        0.004349925219603077,
+        1.4565004882126285,
+        -0.03655906345838309,
+        0.02978732879053102,
+        0.48642203527173905,
+        -0.8724504304111885
+      ],
+      "resets_after_start": 0,
+      "scramble": "B2 D' R2",
+      "training_decisions": 0,
+      "peak_speed": 0.24273354938505853,
+      "peak_penetration_mm": 0.0,
+      "active_native": "approach l F grasp -90",
+      "gates": [
+        {
+          "stage": "carry",
+          "position_mm": 0.453570037615563,
+          "angle_deg": 0.873293825451461,
+          "step": 5600
+        },
+        {
+          "stage": "regrasp",
+          "position_mm": 0.9359280091391486,
+          "angle_deg": 1.3266856723703695,
+          "step": 31820
+        }
+      ],
+      "ports": [
+        {
+          "interface": "01_entrance",
+          "token": "01-",
+          "step": 100,
+          "facelets": "DRDRUDRLBRLLRRFBDLFBUFFURULBBUDDFFFFLBUULUDBDBDFLBLURR",
+          "alignment_deg": 0.8538614688413046,
+          "pads_n": [
+            4.304670989883514,
+            4.288214694542951,
+            0.0,
+            0.0
+          ],
+          "right_contact": false,
+          "path": "00_01_entrance.npz"
+        },
+        {
+          "interface": "01_exit",
+          "token": "01-",
+          "step": 31820,
+          "facelets": "DRDRUDRLBRLLRRFBDLFBUFFURULBBUDDFFFFLBUULUDBDBDFLBLURR",
+          "alignment_deg": 1.1189983935506653,
+          "pads_n": [
+            2.5539319620064402,
+            2.6303308685559377,
+            2.125544063965669,
+            1.570583728227371
+          ],
+          "right_contact": true,
+          "path": "01_01_exit.npz"
+        }
+      ],
+      "current_facelets": "DRDRUDRLBRLLRRFBDLFBUFFURULBBUDDFFFFLBUULUDBDBDFLBLURR",
+      "current_alignment_deg": 1.1189983935506653,
+      "solved": false,
+      "first_commands": [
+        {
+          "stage": "01-",
+          "step": 1,
+          "joint": "left_shoulder_pitch_joint",
+          "delta": 4.276632326050134e-09
+        }
+      ],
+      "path": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_ports_probe003_01_minus/result.json",
+      "sha256": "b3bdc95633ec57a691002cbf4c0410004381d3e7aa3eb00359b015270ee351a5"
+    },
+    "05+": {
+      "state": "failed",
+      "active_stage": "05+",
+      "reason": "r arm path unreachable at 0.938: 0.07 mm / 0.008 rad",
+      "physics": 0,
+      "initial_root_pose": [
+        0.3933206563519319,
+        0.07544839011064951,
+        1.5072571663039398,
+        -0.543457819783806,
+        0.2102078466794119,
+        0.039762290111112535,
+        0.8117174505918655
+      ],
+      "resets_after_start": 0,
+      "scramble": "B2 D' R2",
+      "training_decisions": 0,
+      "peak_speed": 0.0,
+      "peak_penetration_mm": 0.0,
+      "active_native": null,
+      "gates": [],
+      "ports": [],
+      "current_facelets": "DDUUUUUUUBBBLRRLRRFFRFFBRRBDDDDDUDDURLLRLLFFFLBBFBBFLL",
+      "current_alignment_deg": 0.0,
+      "solved": false,
+      "first_commands": [],
+      "path": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_ports_probe001_05_plus/result.json",
+      "sha256": "ae3c1031e86c40b04b7ccbb5b06a8bd378e02220bde7d17df54604577e2c1bf5"
+    },
+    "05-": {
+      "state": "passed",
+      "active_stage": "05-",
+      "reason": null,
+      "physics": 6500,
+      "initial_root_pose": [
+        0.3933206563519319,
+        0.07544839011064951,
+        1.5072571663039398,
+        -0.543457819783806,
+        0.2102078466794119,
+        0.039762290111112535,
+        0.8117174505918655
+      ],
+      "resets_after_start": 0,
+      "scramble": "B2 D' R2",
+      "training_decisions": 0,
+      "peak_speed": 0.11006134561213535,
+      "peak_penetration_mm": 0.0,
+      "active_native": "physical R'",
+      "gates": [],
+      "ports": [
+        {
+          "interface": "05_entrance",
+          "token": "R'",
+          "step": 0,
+          "facelets": "DDUUUUUUUBBBLRRLRRFFRFFBRRBDDDDDUDDURLLRLLFFFLBBFBBFLL",
+          "alignment_deg": 0.0,
+          "pads_n": [
+            1.9550831563343496,
+            2.6578944891814045,
+            4.323052098829764,
+            5.452628747908739
+          ],
+          "right_contact": true,
+          "path": "00_05_entrance.npz"
+        },
+        {
+          "interface": "05_exit",
+          "token": "R'",
+          "step": 6500,
+          "facelets": "DDFUUFUULBRRBRRBLLFFUFFURRUDDRDDBDDBRLLRLLFFFUBBUBBDLL",
+          "alignment_deg": 1.1718700382104188,
+          "pads_n": [
+            1.9523559835127018,
+            1.4977296875161559,
+            2.3036923822989444,
+            1.9398302844954898
+          ],
+          "right_contact": true,
+          "path": "01_05_exit.npz"
+        }
+      ],
+      "current_facelets": "DDFUUFUULBRRBRRBLLFFUFFURRUDDRDDBDDBRLLRLLFFFUBBUBBDLL",
+      "current_alignment_deg": 1.1718700382104188,
+      "solved": false,
+      "first_commands": [
+        {
+          "stage": "05-",
+          "step": 1,
+          "joint": "R_thumb_mcp_joint",
+          "delta": 0.024294687973528212
+        }
+      ],
+      "path": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_ports_probe001_05_minus/result.json",
+      "sha256": "c8f8bcb2977f5df51af46a9ea02545920719d6f82db4d95cb99c333dbd32db96"
+    }
+  },
+  "all_attempts": [
+    {
+      "attempt": 1,
+      "command": "01+",
+      "state": "failed",
+      "active_stage": "01+",
+      "reason": "stop_requested",
+      "physics": 12177,
+      "initial_root_pose": [
+        0.40053021903327884,
+        0.006565752339566972,
+        1.4528184312068544,
+        -0.014354879034651711,
+        0.06694851462882055,
+        0.9493762769538878,
+        -0.30658851673549375
+      ],
+      "resets_after_start": 0,
+      "scramble": "B2 D' R2",
+      "training_decisions": 0,
+      "peak_speed": 0.04539092559237927,
+      "peak_penetration_mm": 0.0,
+      "active_native": "approach r U grasp 180",
+      "gates": [
+        {
+          "stage": "carry",
+          "position_mm": 0.4929020426067643,
+          "angle_deg": 1.0576580357537966,
+          "step": 5600
+        }
+      ],
+      "ports": [
+        {
+          "interface": "01_entrance",
+          "token": "01+",
+          "step": 100,
+          "facelets": "DRDRUDRLBRLLRRFBDLFBUFFURULBBUDDFFFFLBUULUDBDBDFLBLURR",
+          "alignment_deg": 1.1443687313145119,
+          "pads_n": [
+            3.8899149376133266,
+            3.915737783253703,
+            0.0,
+            0.0
+          ],
+          "right_contact": false,
+          "path": "00_01_entrance.npz"
+        }
+      ],
+      "current_facelets": "DRDRUDRLBRLLRRFBDLFBUFFURULBBUDDFFFFLBUULUDBDBDFLBLURR",
+      "current_alignment_deg": 0.8732503242116758,
+      "solved": false,
+      "first_commands": [
+        {
+          "stage": "01+",
+          "step": 1,
+          "joint": "right_shoulder_yaw_joint",
+          "delta": 7.358985660843587e-07
+        }
+      ],
+      "path": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_ports_probe001_01_plus/result.json",
+      "sha256": "e56c19dcbf67a756a1331037fba3e0fca17e22ba0d6e4251a4ec65b53603c7d9"
+    },
+    {
+      "attempt": 1,
+      "command": "01-",
+      "state": "failed",
+      "active_stage": "01-",
+      "reason": "stop_requested",
+      "physics": 12305,
+      "initial_root_pose": [
+        0.3994495995680676,
+        0.004349925219603077,
+        1.4565004882126285,
+        -0.03655906345838309,
+        0.02978732879053102,
+        0.48642203527173905,
+        -0.8724504304111885
+      ],
+      "resets_after_start": 0,
+      "scramble": "B2 D' R2",
+      "training_decisions": 0,
+      "peak_speed": 0.045601269568653444,
+      "peak_penetration_mm": 0.0,
+      "active_native": "approach r F grasp 180",
+      "gates": [
+        {
+          "stage": "carry",
+          "position_mm": 0.453570037615563,
+          "angle_deg": 0.873293825451461,
+          "step": 5600
+        }
+      ],
+      "ports": [
+        {
+          "interface": "01_entrance",
+          "token": "01-",
+          "step": 100,
+          "facelets": "DRDRUDRLBRLLRRFBDLFBUFFURULBBUDDFFFFLBUULUDBDBDFLBLURR",
+          "alignment_deg": 0.8538614688413046,
+          "pads_n": [
+            4.304670989883514,
+            4.288214694542951,
+            0.0,
+            0.0
+          ],
+          "right_contact": false,
+          "path": "00_01_entrance.npz"
+        }
+      ],
+      "current_facelets": "DRDRUDRLBRLLRRFBDLFBUFFURULBBUDDFFFFLBUULUDBDBDFLBLURR",
+      "current_alignment_deg": 1.2506126218977094,
+      "solved": false,
+      "first_commands": [
+        {
+          "stage": "01-",
+          "step": 1,
+          "joint": "left_shoulder_pitch_joint",
+          "delta": 4.276632326050134e-09
+        }
+      ],
+      "path": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_ports_probe001_01_minus/result.json",
+      "sha256": "5d1c99d64383a68819e25b53e840deb4b58da0b22e6f78ff7c82ab85a76de47d"
+    },
+    {
+      "attempt": 1,
+      "command": "05+",
+      "state": "failed",
+      "active_stage": "05+",
+      "reason": "r arm path unreachable at 0.938: 0.07 mm / 0.008 rad",
+      "physics": 0,
+      "initial_root_pose": [
+        0.3933206563519319,
+        0.07544839011064951,
+        1.5072571663039398,
+        -0.543457819783806,
+        0.2102078466794119,
+        0.039762290111112535,
+        0.8117174505918655
+      ],
+      "resets_after_start": 0,
+      "scramble": "B2 D' R2",
+      "training_decisions": 0,
+      "peak_speed": 0.0,
+      "peak_penetration_mm": 0.0,
+      "active_native": null,
+      "gates": [],
+      "ports": [],
+      "current_facelets": "DDUUUUUUUBBBLRRLRRFFRFFBRRBDDDDDUDDURLLRLLFFFLBBFBBFLL",
+      "current_alignment_deg": 0.0,
+      "solved": false,
+      "first_commands": [],
+      "path": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_ports_probe001_05_plus/result.json",
+      "sha256": "ae3c1031e86c40b04b7ccbb5b06a8bd378e02220bde7d17df54604577e2c1bf5"
+    },
+    {
+      "attempt": 1,
+      "command": "05-",
+      "state": "passed",
+      "active_stage": "05-",
+      "reason": null,
+      "physics": 6500,
+      "initial_root_pose": [
+        0.3933206563519319,
+        0.07544839011064951,
+        1.5072571663039398,
+        -0.543457819783806,
+        0.2102078466794119,
+        0.039762290111112535,
+        0.8117174505918655
+      ],
+      "resets_after_start": 0,
+      "scramble": "B2 D' R2",
+      "training_decisions": 0,
+      "peak_speed": 0.11006134561213535,
+      "peak_penetration_mm": 0.0,
+      "active_native": "physical R'",
+      "gates": [],
+      "ports": [
+        {
+          "interface": "05_entrance",
+          "token": "R'",
+          "step": 0,
+          "facelets": "DDUUUUUUUBBBLRRLRRFFRFFBRRBDDDDDUDDURLLRLLFFFLBBFBBFLL",
+          "alignment_deg": 0.0,
+          "pads_n": [
+            1.9550831563343496,
+            2.6578944891814045,
+            4.323052098829764,
+            5.452628747908739
+          ],
+          "right_contact": true,
+          "path": "00_05_entrance.npz"
+        },
+        {
+          "interface": "05_exit",
+          "token": "R'",
+          "step": 6500,
+          "facelets": "DDFUUFUULBRRBRRBLLFFUFFURRUDDRDDBDDBRLLRLLFFFUBBUBBDLL",
+          "alignment_deg": 1.1718700382104188,
+          "pads_n": [
+            1.9523559835127018,
+            1.4977296875161559,
+            2.3036923822989444,
+            1.9398302844954898
+          ],
+          "right_contact": true,
+          "path": "01_05_exit.npz"
+        }
+      ],
+      "current_facelets": "DDFUUFUULBRRBRRBLLFFUFFURRUDDRDDBDDBRLLRLLFFFUBBUBBDLL",
+      "current_alignment_deg": 1.1718700382104188,
+      "solved": false,
+      "first_commands": [
+        {
+          "stage": "05-",
+          "step": 1,
+          "joint": "R_thumb_mcp_joint",
+          "delta": 0.024294687973528212
+        }
+      ],
+      "path": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_ports_probe001_05_minus/result.json",
+      "sha256": "c8f8bcb2977f5df51af46a9ea02545920719d6f82db4d95cb99c333dbd32db96"
+    },
+    {
+      "attempt": 2,
+      "command": "01+",
+      "state": "failed",
+      "active_stage": "01+",
+      "reason": "physics_record_limit",
+      "physics": 26000,
+      "initial_root_pose": [
+        0.40053021903327884,
+        0.006565752339566972,
+        1.4528184312068544,
+        -0.014354879034651711,
+        0.06694851462882055,
+        0.9493762769538878,
+        -0.30658851673549375
+      ],
+      "resets_after_start": 0,
+      "scramble": "B2 D' R2",
+      "training_decisions": 0,
+      "peak_speed": 0.40584905802107657,
+      "peak_penetration_mm": 0.0,
+      "active_native": "approach l U grasp -90",
+      "gates": [
+        {
+          "stage": "carry",
+          "position_mm": 0.4929020426067643,
+          "angle_deg": 1.0576580357537966,
+          "step": 5600
+        }
+      ],
+      "ports": [
+        {
+          "interface": "01_entrance",
+          "token": "01+",
+          "step": 100,
+          "facelets": "DRDRUDRLBRLLRRFBDLFBUFFURULBBUDDFFFFLBUULUDBDBDFLBLURR",
+          "alignment_deg": 1.1443687313145119,
+          "pads_n": [
+            3.8899149376133266,
+            3.915737783253703,
+            0.0,
+            0.0
+          ],
+          "right_contact": false,
+          "path": "00_01_entrance.npz"
+        }
+      ],
+      "current_facelets": "DRDRUDRLBRLLRRFBDLFBUFFURULBBUDDFFFFLBUULUDBDBDFLBLURR",
+      "current_alignment_deg": 1.0549519152551108,
+      "solved": false,
+      "first_commands": [
+        {
+          "stage": "01+",
+          "step": 1,
+          "joint": "right_shoulder_yaw_joint",
+          "delta": 7.358985660843587e-07
+        }
+      ],
+      "path": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_ports_probe002_01_plus/result.json",
+      "sha256": "447b57cdd435614a349324cec25fb38169692a8d85b3e58790bce81cc7b0747c"
+    },
+    {
+      "attempt": 2,
+      "command": "01-",
+      "state": "failed",
+      "active_stage": "01-",
+      "reason": "physics_record_limit",
+      "physics": 26000,
+      "initial_root_pose": [
+        0.3994495995680676,
+        0.004349925219603077,
+        1.4565004882126285,
+        -0.03655906345838309,
+        0.02978732879053102,
+        0.48642203527173905,
+        -0.8724504304111885
+      ],
+      "resets_after_start": 0,
+      "scramble": "B2 D' R2",
+      "training_decisions": 0,
+      "peak_speed": 0.24265411835900258,
+      "peak_penetration_mm": 0.0,
+      "active_native": "approach l F grasp -90",
+      "gates": [
+        {
+          "stage": "carry",
+          "position_mm": 0.453570037615563,
+          "angle_deg": 0.873293825451461,
+          "step": 5600
+        }
+      ],
+      "ports": [
+        {
+          "interface": "01_entrance",
+          "token": "01-",
+          "step": 100,
+          "facelets": "DRDRUDRLBRLLRRFBDLFBUFFURULBBUDDFFFFLBUULUDBDBDFLBLURR",
+          "alignment_deg": 0.8538614688413046,
+          "pads_n": [
+            4.304670989883514,
+            4.288214694542951,
+            0.0,
+            0.0
+          ],
+          "right_contact": false,
+          "path": "00_01_entrance.npz"
+        }
+      ],
+      "current_facelets": "DRDRUDRLBRLLRRFBDLFBUFFURULBBUDDFFFFLBUULUDBDBDFLBLURR",
+      "current_alignment_deg": 1.12673098407169,
+      "solved": false,
+      "first_commands": [
+        {
+          "stage": "01-",
+          "step": 1,
+          "joint": "left_shoulder_pitch_joint",
+          "delta": 4.276632326050134e-09
+        }
+      ],
+      "path": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_ports_probe002_01_minus/result.json",
+      "sha256": "3103e0ee9ffb6e488a744c2a68059e8eb457cad100890d88fda6c5087f116a3a"
+    },
+    {
+      "attempt": 3,
+      "command": "01+",
+      "state": "passed",
+      "active_stage": "01+",
+      "reason": null,
+      "physics": 37560,
+      "initial_root_pose": [
+        0.40053021903327884,
+        0.006565752339566972,
+        1.4528184312068544,
+        -0.014354879034651711,
+        0.06694851462882055,
+        0.9493762769538878,
+        -0.30658851673549375
+      ],
+      "resets_after_start": 0,
+      "scramble": "B2 D' R2",
+      "training_decisions": 0,
+      "peak_speed": 0.40584905802107657,
+      "peak_penetration_mm": 0.0,
+      "active_native": "approach l U grasp -90",
+      "gates": [
+        {
+          "stage": "carry",
+          "position_mm": 0.4929020426067643,
+          "angle_deg": 1.0576580357537966,
+          "step": 5600
+        },
+        {
+          "stage": "regrasp",
+          "position_mm": 0.9492609806955468,
+          "angle_deg": 1.7351705600273588,
+          "step": 37560
+        }
+      ],
+      "ports": [
+        {
+          "interface": "01_entrance",
+          "token": "01+",
+          "step": 100,
+          "facelets": "DRDRUDRLBRLLRRFBDLFBUFFURULBBUDDFFFFLBUULUDBDBDFLBLURR",
+          "alignment_deg": 1.1443687313145119,
+          "pads_n": [
+            3.8899149376133266,
+            3.915737783253703,
+            0.0,
+            0.0
+          ],
+          "right_contact": false,
+          "path": "00_01_entrance.npz"
+        },
+        {
+          "interface": "01_exit",
+          "token": "01+",
+          "step": 37560,
+          "facelets": "DRDRUDRLBRLLRRFBDLFBUFFURULBBUDDFFFFLBUULUDBDBDFLBLURR",
+          "alignment_deg": 1.0900588118382266,
+          "pads_n": [
+            2.6253588692086196,
+            2.5859064834407413,
+            2.050581662113758,
+            1.4456139509755945
+          ],
+          "right_contact": true,
+          "path": "01_01_exit.npz"
+        }
+      ],
+      "current_facelets": "DRDRUDRLBRLLRRFBDLFBUFFURULBBUDDFFFFLBUULUDBDBDFLBLURR",
+      "current_alignment_deg": 1.0900588118382266,
+      "solved": false,
+      "first_commands": [
+        {
+          "stage": "01+",
+          "step": 1,
+          "joint": "right_shoulder_yaw_joint",
+          "delta": 7.358985660843587e-07
+        }
+      ],
+      "path": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_ports_probe003_01_plus/result.json",
+      "sha256": "20a0e220ea625ee82c3c8969693cd88d69dfb777b97cab0bf93698be48acb6a6"
+    },
+    {
+      "attempt": 3,
+      "command": "01-",
+      "state": "passed",
+      "active_stage": "01-",
+      "reason": null,
+      "physics": 31820,
+      "initial_root_pose": [
+        0.3994495995680676,
+        0.004349925219603077,
+        1.4565004882126285,
+        -0.03655906345838309,
+        0.02978732879053102,
+        0.48642203527173905,
+        -0.8724504304111885
+      ],
+      "resets_after_start": 0,
+      "scramble": "B2 D' R2",
+      "training_decisions": 0,
+      "peak_speed": 0.24273354938505853,
+      "peak_penetration_mm": 0.0,
+      "active_native": "approach l F grasp -90",
+      "gates": [
+        {
+          "stage": "carry",
+          "position_mm": 0.453570037615563,
+          "angle_deg": 0.873293825451461,
+          "step": 5600
+        },
+        {
+          "stage": "regrasp",
+          "position_mm": 0.9359280091391486,
+          "angle_deg": 1.3266856723703695,
+          "step": 31820
+        }
+      ],
+      "ports": [
+        {
+          "interface": "01_entrance",
+          "token": "01-",
+          "step": 100,
+          "facelets": "DRDRUDRLBRLLRRFBDLFBUFFURULBBUDDFFFFLBUULUDBDBDFLBLURR",
+          "alignment_deg": 0.8538614688413046,
+          "pads_n": [
+            4.304670989883514,
+            4.288214694542951,
+            0.0,
+            0.0
+          ],
+          "right_contact": false,
+          "path": "00_01_entrance.npz"
+        },
+        {
+          "interface": "01_exit",
+          "token": "01-",
+          "step": 31820,
+          "facelets": "DRDRUDRLBRLLRRFBDLFBUFFURULBBUDDFFFFLBUULUDBDBDFLBLURR",
+          "alignment_deg": 1.1189983935506653,
+          "pads_n": [
+            2.5539319620064402,
+            2.6303308685559377,
+            2.125544063965669,
+            1.570583728227371
+          ],
+          "right_contact": true,
+          "path": "01_01_exit.npz"
+        }
+      ],
+      "current_facelets": "DRDRUDRLBRLLRRFBDLFBUFFURULBBUDDFFFFLBUULUDBDBDFLBLURR",
+      "current_alignment_deg": 1.1189983935506653,
+      "solved": false,
+      "first_commands": [
+        {
+          "stage": "01-",
+          "step": 1,
+          "joint": "left_shoulder_pitch_joint",
+          "delta": 4.276632326050134e-09
+        }
+      ],
+      "path": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_ports_probe003_01_minus/result.json",
+      "sha256": "b3bdc95633ec57a691002cbf4c0410004381d3e7aa3eb00359b015270ee351a5"
+    }
+  ],
+  "accounting": {
+    "new_physics": 152362,
+    "prior_closed": 270743,
+    "cumulative_closed": 423105,
+    "new_ppo": 0
+  },
+  "next_dependency": "Qualify 05+ from a real positive-ready support/operator pose with the same fixed stroke, then admit new bridge training."
+}

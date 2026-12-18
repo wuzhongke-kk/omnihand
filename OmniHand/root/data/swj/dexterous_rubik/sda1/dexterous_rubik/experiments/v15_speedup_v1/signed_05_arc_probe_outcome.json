@@ -1,0 +1,173 @@
+{
+  "experiment": "signed_05_orientation_arc",
+  "status": "05+ passed only with native pregrasp from the tested source",
+  "same_entry_arc_checks": [
+    {
+      "label": "original",
+      "samples": 49,
+      "orientation_tolerance_rad": 0.005,
+      "position_tolerance_m": 0.0005,
+      "passed": false,
+      "reason": "r arm path unreachable at 0.938: 0.07 mm / 0.008 rad",
+      "last_tested_fraction": 0.9375,
+      "last_node": {
+        "position_m": 6.730631422695832e-05,
+        "orientation_rad": 0.007721431698559658,
+        "minimum_joint_margin_rad": 1.000000000139778e-06,
+        "limiting_joint": "right_wrist_pitch_joint",
+        "retry_used": false
+      }
+    },
+    {
+      "label": "dense_strict",
+      "samples": 97,
+      "orientation_tolerance_rad": 0.005,
+      "position_tolerance_m": 0.0005,
+      "passed": false,
+      "reason": "r IK branch discontinuity",
+      "last_tested_fraction": 0.9375,
+      "last_node": {
+        "position_m": 1.532269063477024e-07,
+        "orientation_rad": 1.7933816587347707e-05,
+        "minimum_joint_margin_rad": 1.000000000139778e-06,
+        "limiting_joint": "right_wrist_pitch_joint",
+        "retry_used": true
+      }
+    },
+    {
+      "label": "dense_relaxed",
+      "samples": 97,
+      "orientation_tolerance_rad": 0.01,
+      "position_tolerance_m": 0.0005,
+      "passed": false,
+      "reason": "r IK branch discontinuity",
+      "last_tested_fraction": 0.9479166666666666,
+      "last_node": {
+        "position_m": 1.3965861158601052e-07,
+        "orientation_rad": 1.6356860751725183e-05,
+        "minimum_joint_margin_rad": 1.000010426910336e-06,
+        "limiting_joint": "right_wrist_pitch_joint",
+        "retry_used": true
+      }
+    }
+  ],
+  "native_preposition_result": {
+    "state": "failed",
+    "active_stage": "05+",
+    "reason": "no collision-free native wrist sector for R",
+    "physics": 0,
+    "initial_root_pose": [
+      0.3933206563519319,
+      0.07544839011064951,
+      1.5072571663039398,
+      -0.543457819783806,
+      0.2102078466794119,
+      0.039762290111112535,
+      0.8117174505918655
+    ],
+    "resets_after_start": 0,
+    "scramble": "B2 D' R2",
+    "training_decisions": 0,
+    "peak_speed": 0.0,
+    "peak_penetration_mm": 0.0,
+    "active_native": null,
+    "gates": [],
+    "ports": [],
+    "current_facelets": "DDUUUUUUUBBBLRRLRRFFRFFBRRBDDDDDUDDURLLRLLFFFLBBFBBFLL",
+    "current_alignment_deg": 0.0,
+    "solved": false,
+    "first_commands": []
+  },
+  "native_regrasp_and_turn_result": {
+    "state": "passed",
+    "active_stage": "05+",
+    "reason": null,
+    "physics": 24540,
+    "initial_root_pose": [
+      0.3933206563519319,
+      0.07544839011064951,
+      1.5072571663039398,
+      -0.543457819783806,
+      0.2102078466794119,
+      0.039762290111112535,
+      0.8117174505918655
+    ],
+    "resets_after_start": 0,
+    "scramble": "B2 D' R2",
+    "training_decisions": 0,
+    "peak_speed": 0.10611421748806382,
+    "peak_penetration_mm": 0.0,
+    "active_native": "physical R",
+    "gates": [
+      {
+        "stage": "native_right_regrasp",
+        "step": 15940,
+        "spin_deg": 180.0
+      },
+      {
+        "stage": "native_ready",
+        "step": 15940,
+        "samples": 49
+      }
+    ],
+    "ports": [
+      {
+        "interface": "05_entrance",
+        "token": "R",
+        "step": 15940,
+        "facelets": "DDUUUUUUUBBBLRRLRRFFRFFBRRBDDDDDUDDURLLRLLFFFLBBFBBFLL",
+        "alignment_deg": 0.7328549218242961,
+        "pads_n": [
+          1.9809553393097958,
+          1.514841646175761,
+          2.31216292187023,
+          1.9727615759458468
+        ],
+        "right_contact": true,
+        "path": "00_05_entrance.npz"
+      },
+      {
+        "interface": "05_exit",
+        "token": "R",
+        "step": 24540,
+        "facelets": "DDRUUBUUBLLBRRBRRBFFDFFURRUDDFDDFDDLRLLRLLFFFUBBUBBULL",
+        "alignment_deg": 2.9620646864831377,
+        "pads_n": [
+          2.1042738029165853,
+          1.4654867951629937,
+          2.3185976084565683,
+          1.9920895982578402
+        ],
+        "right_contact": true,
+        "path": "01_05_exit.npz"
+      }
+    ],
+    "current_facelets": "DDRUUBUUBLLBRRBRRBFFDFFURRUDDFDDFDDLRLLRLLFFFUBBUBBULL",
+    "current_alignment_deg": 2.9620646864831377,
+    "solved": false,
+    "first_commands": [
+      {
+        "stage": "05+",
+        "step": 1,
+        "joint": "R_thumb_mcp_joint",
+        "delta": 0.036358811022586146
+      }
+    ]
+  },
+  "measured_signed_R_center_delta_deg": -92.12878301874068,
+  "accounting": {
+    "new_physics_steps": 24540,
+    "prior_physics_steps": 423105,
+    "cumulative_physics_steps": 447645,
+    "new_training_decisions": 0,
+    "gpu_count": 0
+  },
+  "identity": {
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_05_arc_probe001/result.json": "85996c1f0cc4ed592c4986a35ffe3c03346ee9cf7e798dd9f40927f478112968",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_05_arc_probe002/result.json": "7988b9897a04fec2f0b2ee74aea576834a2af61c8d65741124042ade5ca87f32",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_05_arc_probe003/result.json": "1471f000ead7140e69b2b289bc88f36480f272887869f9cc26d969b4c307245d",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_05_arc_probe003/selected_path.npz": "1a44a0f98ecb00f3dca4587cc9d644ea1a86a807bc02c36cde4fe070c2daa105",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_05_arc_probe003/00_05_entrance.npz": "717fb0f7dabc5a436e8d413282e6d036dc0511a7450eeff05324784e93688e87",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_05_arc_probe003/01_05_exit.npz": "dfd1c6edc53d0d4ee49ebb6b5b4c4992c89e4fec73435cf48bf4817dfaddb6a6"
+  }
+}

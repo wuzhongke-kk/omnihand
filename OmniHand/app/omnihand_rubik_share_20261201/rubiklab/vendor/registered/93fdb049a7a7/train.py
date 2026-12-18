@@ -1,0 +1,408 @@
+"""One conditional-direction PPO probe. Physics stays on CPU and weights on GPU."""
+import hashlib
+import json
+from pathlib import Path
+import sys
+import time
+
+import gymnasium as gym
+import mujoco
+import numpy as np
+from scipy.spatial.transform import Rotation
+import torch
+from stable_baselines3 import PPO
+from stable_baselines3.common.callbacks import BaseCallback
+import reward
+
+cfg = json.loads(Path(sys.argv[1]).read_text())
+key = sys.argv[2]
+case = cfg['cases'][key]
+out = Path(cfg['output'])/key
+out.mkdir(exist_ok=False)
+start = time.monotonic()
+for path, sha in cfg['identity'].items():
+    with open(path,'rb') as stream:
+        if hashlib.file_digest(stream,'sha256').hexdigest()!=sha:
+            raise RuntimeError(f'Input identity mismatch: {path}')
+torch.set_num_threads(1)
+audit_only=cfg['mode']=='audit'
+if not audit_only:
+    if not torch.cuda.is_available(): raise RuntimeError('Assigned GPU is unavailable')
+    torch.cuda.set_per_process_memory_fraction(.025)
+base = Path(cfg['baseline'])
+ns = {'__file__':str(base)}
+exec(compile(base.read_text().split('\nrun=Baseline()')[0],str(base),'exec'),ns)
+sys.path.insert(0,cfg['relative_module'])
+from relative_target import relative_delta,signed_goal
+from a3_rubik.cube import FACES,NORMALS
+references = json.loads(Path(cfg['signed_ports']).read_text())['references']
+delta = relative_delta(references['F'],references['U'])
+sign = case['next_sign']
+flip = case['edge'].endswith('_01')
+stride = cfg['stride']
+
+def stopped():
+    return (out/'stop_requested.json').exists() or (out.parent/'stop_requested.json').exists()
+
+def write(name, value):
+    path=out/name
+    temp=path.with_suffix('.tmp')
+    temp.write_text(json.dumps(value,indent=2)+'\n')
+    temp.replace(path)
+
+class Bridge(gym.Env):
+    def __init__(self, output):
+        self.output=output
+        ns['cfg']={**ns['cfg'],'output':str(output),'budget':{'physics_cap':80000}}
+        self.run=ns['Baseline']()
+        self.m,self.d,self.c=self.run.m,self.run.d,self.run.c
+        self.mission=self.run.mission
+        native_advance=self.mission.ctx.advance
+        def guarded_advance(ticks):
+            if stopped(): raise ns['ExperimentStop']('stop_requested')
+            native_advance(ticks)
+        self.mission.ctx.advance=guarded_advance
+        self.raw,self.meta=ns['load_snapshot'](Path(case['source']))
+        self.original=self.raw
+        self.pad_goal=np.ones(4)
+        self.source_info=[]
+        for name in case.get('variants',[]):
+            raw,meta=ns['load_snapshot'](Path(name))
+            if meta['chest_history']==self.meta['chest_history']:
+                self.source_info.append((raw,meta))
+        self.physical=0
+        self.tail_physical=0
+        self.index=0
+        self.track=None
+        if case.get('profile') and case['bridge_ticks']>0:
+            with np.load(case['profile'],allow_pickle=False) as z:
+                selection=z['steps']<case['bridge_ticks']
+                self.time=np.r_[z['steps'][selection],case['bridge_ticks']]
+                endpoint,_=ns['load_snapshot'](Path(case['target']))
+                self.track=np.vstack([z['qpos'][selection],endpoint['qpos64']])[:,self.c.actq]
+                self.bridge_ticks=case['bridge_ticks']
+        if case.get('target'):
+            self.goal_snapshot,_=ns['load_snapshot'](Path(case['target']))
+        else: self.goal_snapshot=self.raw
+        self.arm=self.c.armq['r']
+        self.action_space=gym.spaces.Box(-1.,1.,shape=(9,),dtype=np.float32)
+        self.observation_space=gym.spaces.Box(-np.inf,np.inf,shape=(36,),dtype=np.float32)
+
+    def reset(self,*,seed=None,options=None):
+        super().reset(seed=seed)
+        nominal=bool((options or {}).get('nominal',False))
+        variant=(options or {}).get('variant')
+        raw=self.original
+        if variant is not None:
+            raw=self.source_info[variant][0]
+        elif not nominal and self.index%2 and self.source_info:
+            raw,_=self.source_info[(self.index//2)%len(self.source_info)]
+        self.index+=1
+        ns['refresh'](self.m,self.d,raw['integration'])
+        self.c.command[:]=raw['command']
+        self.run.target[:]=self.d.qpos
+        self.run.target[self.c.actq]=self.c.command
+        self.base_target=self.run.target.copy()
+        mujoco.mj_forward(self.m,self.d)
+        self.run.steps=0
+        self.run.qtrace=[self.d.qpos.copy()]
+        self.run.trace_steps=[0]
+        self.run.peak_speed=self.run.peak_penetration=0.
+        self.run.active_stage='ppo_bridge'
+        self.run.active_native=None
+        self.run.first_command_start=-1
+        self.run.speed_ratio=0.
+        self.mission.history=self.meta['chest_history']
+        self.mission.closed={'r':True,'l':True}
+        self.mission.strength={'r':2.,'l':2.}
+        self.mission.weight={'r':.46,'l':.46}
+        self.mission.station=self.mission.frame(case['face'])
+        self.mission.right_face=case['face']
+        self.mission.right_spin=float('nan')
+        self.mission.closed_hand={s:self.goal_snapshot['qpos64'][self.c.handq[s]].copy() for s in ('l','r')}
+        self.expected=ns['stickers'](self.mission.history)
+        if self.run.cube.decode(self.d)[0]!=self.expected: raise RuntimeError('Source grid mismatch')
+        self.center,self.rotation=self.mission.cube_pose()
+        self.right_start,rot=self.mission.wrist('r')
+        self.arm_start=self.base_target[self.arm].copy()
+        self.right_grip=self.base_target[self.c.handq['r']].copy()
+        self.goal_arm=self.goal_snapshot['command'][[int(np.where(self.c.actq==j)[0][0]) for j in self.arm]]
+        self.bridge_ticks=self.time[-1] if self.track is not None else 0
+        self.ik_ok=True
+        if flip:
+            outward=self.right_start-self.center
+            outward/=np.linalg.norm(outward)
+            self.outward=outward
+            self.goal_arm,e,er=self.c.arm_ik('r',self.right_start+.027*outward,rot,self.d.qpos[self.arm],attempts=3)
+            self.ik_ok=e<=.0025 and er<=.025
+            p0,p1=[self.d.site_xpos[self.m.site(f'r_{f}_grip').id].copy() for f in ('thumb','index')]
+            axis=p0-p1;axis/=max(np.linalg.norm(axis),1.e-9)
+            q,_=self.c.fit_points('r',[p0+.008*axis,p1-.008*axis],self.d.qpos.copy(),arm=False)
+            self.open_grip=q[self.c.handq['r']]
+            self.bridge_ticks=1800
+            self.carry_center,self.carry_rot=signed_goal(self.center,Rotation.from_matrix(self.rotation),delta,sign)
+        self.horizon=int(self.bridge_ticks)+1600
+        self.stable=0
+        self.plan_checks=0
+        self.last_plan=None
+        self.last_plan_step=-200
+        self.safe_reason=None
+        self.geometry=self.action_cost=0.
+        self.action_count=0
+        self.probe_goal=None
+        self.pads,self.right_contact=self.run.contacts()
+        return self.obs(),{}
+
+    def measures(self):
+        xyz,rot=self.mission.cube_pose()
+        wrist,_=self.mission.wrist('r')
+        dx=float(np.linalg.norm(xyz-self.center)*1000)
+        dr=float(Rotation.from_matrix(rot@self.rotation.T).magnitude()*180/np.pi)
+        wrist_err=float(np.linalg.norm(self.d.qpos[self.arm]-self.goal_arm))
+        retreat=float((wrist-self.right_start)@self.outward)*1000 if flip else 0.
+        return dx,dr,wrist_err,retreat
+
+    def obs(self):
+        dx,dr,e,retreat=self.measures()
+        q=self.d.qpos[self.arm]
+        lo,hi=self.c.qbounds(self.arm)
+        velocities=self.d.qvel[self.m.jnt_dofadr[self.c.armj['r']]]
+        return np.r_[q,self.goal_arm-q,velocities*.2,np.minimum(q-lo,hi-q),
+            self.pads/5.,[dx/3.,dr/3.,min(self.run.steps/self.horizon,1.),retreat/25.]].astype(np.float32)
+
+    def potential(self):
+        dx,dr,e,retreat=self.measures()
+        return reward.phi(case['edge'],dx,dr,e,min(self.pads[:2]),min(self.pads[2:]),retreat,self.geometry)
+
+    def enable_left_probe(self,sign):
+        wrist,orientation=self.mission.wrist('l')
+        axis=self.rotation[:,1]
+        q,e,er=self.c.arm_ik('l',wrist+sign*.001*axis,orientation,self.d.qpos[self.c.armq['l']])
+        if e>.0005 or er>.005:
+            return False
+        self.probe_goal=q
+        return True
+
+    def phase_target(self,action):
+        r=self.run
+        r.target[:]=self.base_target
+        if self.track is not None:
+            ticks=min(self.run.steps,self.time[-1])
+            r.target[self.c.actq]=[np.interp(ticks,self.time,self.track[:,i]) for i in range(self.track.shape[1])]
+        if flip:
+            phase=float(np.clip((r.steps-240)/1350,0.,1.))
+            opening=float(np.clip(r.steps/400,0.,1.))
+            r.target[self.arm]=self.arm_start+phase*(self.goal_arm-self.arm_start)
+            r.target[self.c.handq['r']]=self.right_grip+opening*(self.open_grip-self.right_grip)
+            self.mission.strength['r']=max(0.,2.*(1.-opening)+.45*action[8]*(1.-opening))
+            self.mission.weight['r']=.46*(1.-opening)
+            self.mission.weight['l']=.92-self.mission.weight['r']
+        else:
+            self.mission.strength['r']=2.+.45*action[8]
+        r.target[self.arm]+=.035*action[:7]
+        self.mission.strength['l']=2.+.45*action[7]
+        if self.probe_goal is not None:
+            ids=self.c.armq['l']
+            r.target[ids]=self.base_target[ids]+min(1.,r.steps/500.)*(self.probe_goal-self.base_target[ids])
+
+    def plan(self):
+        self.plan_checks+=1
+        if not flip:
+            return self.mission.stroke_path(case['face'],sign=='+')
+        start,rot=self.mission.cube_pose()
+        initial=Rotation.from_matrix(rot)
+        wrist,wrot=self.mission.wrist('l')
+        relative=initial.inv().apply(wrist-start)
+        rel_rot=initial.inv()*Rotation.from_matrix(wrot)
+        arc=(self.carry_rot*initial.inv()).as_rotvec()
+        def pose(t):
+            return start+(self.carry_center-start)*t,Rotation.from_rotvec(arc*t)*initial
+        def goals(t):
+            pos,rotation=pose(t)
+            return {'l':(pos+rotation.apply(relative),(rotation*rel_rot).as_matrix())}
+        def object_goal(t):
+            pos,rotation=pose(t)
+            return pos,rotation.as_matrix()
+        closed=self.mission.closed['r']
+        self.mission.closed['r']=False
+        try: return self.mission.plan(goals,['l'],object_goal=object_goal,samples=41)
+        finally: self.mission.closed['r']=closed
+
+    def step(self,action):
+        before=self.potential()
+        reason=None
+        bridge_pass=False
+        old=self.run.steps
+        self.action_cost+=float(np.square(action).mean())
+        self.action_count+=1
+        for _ in range(stride//10):
+            if stopped():reason='stop_requested';break
+            self.phase_target(action)
+            try:self.mission.advance(10)
+            except (RuntimeError,ns['ExperimentStop']) as err:
+                reason=str(err);break
+            self.pads,self.right_contact=self.run.contacts()
+            grid=self.run.cube.decode(self.d)[0]
+            if grid is not None and grid!=self.expected:
+                reason='unintended_grid_change';break
+            dx,dr,e,retreat=self.measures()
+            healthy=min(self.pads[:2])>=.5 and dx<=3. and dr<=3. and self.run.speed_ratio<=.05 and grid==self.expected
+            ready=(not self.right_contact and retreat>=20.) if flip else (min(self.pads[2:])>=.5 and e<=.12)
+            self.stable=self.stable+10 if healthy and ready else 0
+            if self.stable>=100 and self.run.steps-self.last_plan_step>=200:
+                self.last_plan_step=self.run.steps
+                try:
+                    self.last_plan=self.plan()
+                    self.geometry=1.
+                    bridge_pass=True;reason='entry_passed';break
+                except ns['PlanningFailure'] as ex:
+                    self.safe_reason=str(ex)
+                    self.geometry=reward.score_geometry(self.safe_reason)
+        spent=self.run.steps-old
+        self.physical+=spent
+        if reason is None and self.run.steps>=self.horizon:reason='timeout'
+        dx,dr,e,retreat=self.measures()
+        entered_at=self.run.steps
+        obs=self.obs()
+        final_reason=reason
+        tail_error=None
+        tail_start=self.run.steps
+        full=False
+        if bridge_pass and not stopped():
+            try:
+                self.execute_tail()
+                full=True
+            except (RuntimeError,ValueError,ns['PlanningFailure'],ns['ExperimentStop']) as err:
+                tail_error=str(err)
+                final_reason=tail_error
+        tail=self.run.steps-tail_start
+        self.tail_physical+=tail
+        interrupted=stopped() or final_reason=='stop_requested'
+        unsafe=any(key in (final_reason or '') for key in ('native_joint_limit','robot_penetration','workspace','unintended_grid_change'))
+        actual=self.run.cube.decode(self.d)[0]
+        allowed={None,self.expected}
+        if bridge_pass and not flip:
+            token=case['face']+('' if sign=='+' else "'")
+            allowed.add(ns['stickers'](self.meta['chest_history']+' '+token))
+        if actual not in allowed:
+            unsafe=True
+        term='passed' if full else 'unsafe' if unsafe else 'failed' if reason is not None else None
+        values=reward.terms(before,self.potential(),term,entered_at/self.horizon,self.action_cost/self.action_count,
+                            self.geometry if reason=='timeout' else 0.)
+        if interrupted:
+            values={name:0. for name in values}
+        return obs,sum(values.values()),reason is not None or interrupted,False,dict(reason=reason,bridge_pass=bridge_pass,
+            full_skill_pass=full,tail_error=tail_error,tail_physics=tail,time_ms=entered_at,physical=spent,
+            position_mm=dx,rotation_deg=dr,wrist_error_rad=e,stable_ms=self.stable,retreat_mm=retreat,
+            plan_error=self.safe_reason,terms=values,terminal_label=None if interrupted else term)
+
+    def execute_tail(self):
+        """Use the current integrated state directly after the entry gate."""
+        if not flip:
+            token=case['face']+('' if sign=='+' else "'")
+            fn=self.mission.stroke_path
+            self.mission.stroke_path=lambda *_args,**_kwargs:self.last_plan
+            try:
+                self.mission.quarter(case['face'],sign=='+')
+                self.run.stable(ns['stickers'](self.mission.history))
+            finally: self.mission.stroke_path=fn
+            return 'quarter'
+        start,rot=self.mission.cube_pose()
+        initial=Rotation.from_matrix(rot)
+        arc=(self.carry_rot*initial.inv()).as_rotvec()
+        self.mission.closed['r']=False
+        self.mission.strength['l']=4.
+        self.mission.weight.update(l=.92,r=0.)
+        self.mission.execute(self.last_plan,['l'],seconds=5.)
+        self.run.stable(self.expected,'left')
+        world=initial.apply(NORMALS[FACES.index(case['face'])])
+        face=FACES[int(np.argmax(NORMALS@self.carry_rot.inv().apply(world)))]
+        self.mission.station=self.mission.frame(face)
+        self.mission.right_face=face
+        self.mission.right_spin=self.mission.approach('r',face,(180.,90.,0.,270.))
+        self.mission.regrip_left(face)
+        self.run.stable(self.expected)
+        pos,rot=self.mission.cube_pose()
+        if np.linalg.norm(pos-self.carry_center)>.003 or (self.carry_rot*Rotation.from_matrix(rot).inv()).magnitude()>np.deg2rad(3):
+            raise ns['ExperimentStop']('relative flip target missed after regrasp')
+        return 'flip'
+
+test=Bridge(out/'eval_native')
+history=[]
+
+def evaluate(model, mode, variant=None, tail=True):
+    obs,_=test.reset(options={'nominal':True,'variant':variant})
+    if mode.startswith('left_') and not test.enable_left_probe(1. if mode=='left_plus' else -1.):
+        return dict(mode=mode,variant=variant,reason='probe_left_ik_unavailable',bridge_pass=False,full_skill_pass=False)
+    totals={}
+    phys=test.physical
+    start_tail=test.tail_physical
+    done=False
+    info=dict(reason='stop_requested',bridge_pass=False,full_skill_pass=False)
+    discount=1.
+    discounted=0.
+    while not done and not stopped():
+        if mode=='actor':action=model.predict(obs,deterministic=True)[0]
+        elif mode=='zero' or mode.startswith('left_'):action=np.zeros(9,dtype=np.float32)
+        else:
+            direction=1 if mode=='toward' else -1
+            action=np.r_[direction*np.clip((test.goal_arm-test.d.qpos[test.arm])/.035,-1.,1.),
+                         .25*direction,(-.25 if flip else .25)*direction].astype(np.float32)
+        obs,scalar,done,_,info=test.step(action)
+        discounted+=discount*scalar
+        discount*=reward.GAMMA
+        for name,value in info['terms'].items():totals[name]=totals.get(name,0.)+value
+    return dict(info,mode=mode,variant=variant,reward_terms=totals,reward=sum(totals.values()),
+                discounted_reward=discounted,bridge_physics=test.physical-phys,
+                tail_physics=test.tail_physical-start_tail)
+
+if audit_only:
+    rows=[]
+    probes=['zero','toward','away']
+    if case['edge']=='05_to_01' and sign=='+':
+        probes.extend(['left_plus','left_minus'])
+    for mode in probes:
+        if stopped():break
+        rows.append(evaluate(None,mode))
+        write('reward_direction.json',rows)
+        write('status.json',dict(state='audit_running',cases_done=len(rows),physics=test.physical,tail_physics=test.tail_physical))
+    if test.source_info and not stopped():
+        rows.append(evaluate(None,'zero',variant=0))
+        write('reward_direction.json',rows)
+    write('status.json',dict(state='audit_stopped' if stopped() else 'audit_complete',
+        cases_done=len(rows),physics=test.physical,tail_physics=test.tail_physical,decisions=0,
+        wall_seconds=time.monotonic()-start))
+    raise SystemExit(0)
+
+train=Bridge(out/'train_native')
+model=PPO('MlpPolicy',train,device='cuda',seed=case['seed'],verbose=0,n_steps=128,batch_size=64,n_epochs=4,
+          learning_rate=3e-4,gamma=reward.GAMMA,gae_lambda=.98,policy_kwargs=dict(log_std_init=-.8))
+with torch.no_grad():
+    model.policy.action_net.weight.zero_()
+    model.policy.action_net.bias.zero_()
+class Record(BaseCallback):
+    def status(self,name):
+        write('status.json',dict(state=name,decisions=self.model.num_timesteps,ppo_rollouts=self.model._n_updates//self.model.n_epochs,
+            train_physics=train.physical,train_tail_physics=train.tail_physical,evaluation_physics=test.physical,evaluation_tail_physics=test.tail_physical,wall_seconds=time.monotonic()-start,
+            evaluations=history))
+    def assess(self):
+        count=self.model.num_timesteps
+        rows=[evaluate(self.model,'actor',tail=True)]
+        if test.source_info and not stopped():
+            rows.append(evaluate(self.model,'actor',variant=0,tail=True))
+        history.append(dict(decisions=count,rows=rows))
+        self.model.save(str(out/f'policy_{count:06d}'))
+        self.status('running')
+    def _on_training_start(self):
+        self.status('initial_evaluation')
+    def _on_rollout_start(self):
+        if not stopped() and self.num_timesteps%512==0:self.assess()
+    def _on_step(self):
+        if self.num_timesteps in (1,8,16,32) or self.num_timesteps%64==0:self.status('running')
+        return not stopped()
+
+record=Record()
+model.learn(total_timesteps=cfg['decisions_per_case'],callback=record)
+if not stopped():record.assess()
+model.save(str(out/'latest'))
+record.status('stopped' if stopped() else 'short_complete')

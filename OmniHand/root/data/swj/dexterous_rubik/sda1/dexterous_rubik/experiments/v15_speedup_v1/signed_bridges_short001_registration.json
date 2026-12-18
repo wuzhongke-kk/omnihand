@@ -1,0 +1,97 @@
+{
+  "experiment": "signed_bridge_short",
+  "run": "signed_bridges_short001",
+  "attempt": 1,
+  "output": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_bridges_short001",
+  "baseline": "/data/sda1/dexterous_rubik/research/v15_speedup_v1/standard_01_05_chain_r1/baseline.py",
+  "signed_ports": "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_01_05_ports_freeze001_registration.json",
+  "actor_weights": "/data/swj/dexterous_rubik/sda1/dexterous_rubik/runs/v15_speedup_v1/direct_05_01_joint_long_batch001/direct_05_01_joint_long001/policy_078000.pt",
+  "actor_trainer": "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/direct_05_01_joint_long_r1/train.py",
+  "cases": {
+    "05_to_05": {
+      "pp": {
+        "face": "R",
+        "previous_sign": "+",
+        "next_sign": "+",
+        "source": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_05_arc_probe003/01_05_exit.npz"
+      },
+      "pm": {
+        "face": "R",
+        "previous_sign": "+",
+        "next_sign": "-",
+        "source": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_05_arc_probe003/01_05_exit.npz"
+      },
+      "mp": {
+        "face": "R",
+        "previous_sign": "-",
+        "next_sign": "+",
+        "source": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_ports_probe001_05_minus/01_05_exit.npz"
+      },
+      "mm": {
+        "face": "R",
+        "previous_sign": "-",
+        "next_sign": "-",
+        "source": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_ports_probe001_05_minus/01_05_exit.npz"
+      }
+    },
+    "01_to_05": {
+      "pp": {
+        "face": "U",
+        "previous_sign": "+",
+        "next_sign": "+",
+        "source": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_ports_probe003_01_plus/01_01_exit.npz"
+      },
+      "pm": {
+        "face": "U",
+        "previous_sign": "+",
+        "next_sign": "-",
+        "source": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_ports_probe003_01_plus/01_01_exit.npz"
+      },
+      "mp": {
+        "face": "F",
+        "previous_sign": "-",
+        "next_sign": "+",
+        "source": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_ports_probe003_01_minus/01_01_exit.npz"
+      },
+      "mm": {
+        "face": "F",
+        "previous_sign": "-",
+        "next_sign": "-",
+        "source": "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_ports_probe003_01_minus/01_01_exit.npz"
+      }
+    }
+  },
+  "case_physics_max": 80000,
+  "launch_scope": "Start both rule qualification branches and existing actor transfer in parallel; no optimizer yet. Policy consumer subscribes to actual F/U turn success.",
+  "budget": {
+    "cpu_threads_aggregate": 2,
+    "gpu_count": 0,
+    "max_qualified_turn_physics": 640000,
+    "legacy_transfer_physics_upper": 8000,
+    "max_new_ppodecisions": 0
+  },
+  "approved_followup": {
+    "short_decisions": {
+      "05_to_05": 4096,
+      "01_to_05": 4096,
+      "05_to_01": 0
+    }
+  },
+  "acceptance": "Same physical exit snapshot restored once per test. Preserve no face remapping; exact output stickers. Reuse same native rule; compare direct arc and native regrasp when needed.",
+  "identity": {
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/standard_01_05_chain_r1/baseline.py": "09c75092ae8b6a1e940c74530e8197625bd194225b14e2f62ed0997e5c4658f4",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/standard_01_05_chain_r1/registration.json": "4e513942d4c33b129fa5095bfd87b4cc783b2fc8c74c6285df8bb5dfb88f04ad",
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_05_arc_probe_outcome.json": "8090735deebe193c281639c4d75eb35e73c48efafc16f6b5460e8d0a47a96cd8",
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_01_05_ports_freeze001_registration.json": "b73bc5f3e16691f3a042c8af85c7b69ae09bdee773500a234651d9f2d5a038ac",
+    "/data/sda1/dexterous_rubik/experiments/v15_speedup_v1/signed_01_05_ports_freeze001_outcome.json": "313dfefc771de35e8d368b1e2cd9663983de6d28a790701ba8a7616c40109596",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_bridges_short_r1/qualify.py": "169e53432105b1147a65dd7cec8f357087a2875dfd4ebd798f9071d1df95048d",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/signed_bridges_short_r1/transfer.py": "b01f982be275e7bddc285829d8366e1a3199c01d518325a4dd0936314f0cccdc",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/direct_05_01_joint_long_r1/train.py": "1c64a8c15752211b56ed1927d2f753894830a4234f64d0a4d79cdbc64fe7b6b2",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/runs/v15_speedup_v1/direct_05_01_joint_long_batch001/direct_05_01_joint_long001/policy_078000.pt": "f45c0616ebc9fdf4f194986ac7d0e1721a6ad2261e6c02a1e2a957dce3405bd1",
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/research/v15_speedup_v1/direct_05_01_joint_long_r1/registration.json": "1115ef79eed2a682ef7a6b598f69c46f2b61db67268f192747e7692c87005908",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_05_arc_probe003/01_05_exit.npz": "dfd1c6edc53d0d4ee49ebb6b5b4c4992c89e4fec73435cf48bf4817dfaddb6a6",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_ports_probe001_05_minus/01_05_exit.npz": "47309ff7b24de05f4a31305537d69d6866c79fcb54c37921744f1297fa5fb837",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_ports_probe003_01_plus/01_01_exit.npz": "d0f3483cdd695569c0dfc82d71de81ac3a11ce46ebde9992550f18e62ec33ce3",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/signed_ports_probe003_01_minus/01_01_exit.npz": "5f4c8144473c48d8bb4bdbf8d56a7c148686383ed5afec27e8eb1fb900f9fea4"
+  }
+}
