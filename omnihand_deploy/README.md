@@ -3,10 +3,14 @@
 本目录包含部署源码、11 份策略权重、A3 适配器、仿真资产和测试。
 只需要 `omnihand_deploy/` 目录及对应的 Python 依赖。仓库根目录的旧部署 ZIP 和兼容包无需下载。
 可在 MuJoCo 中连续执行技能，也可以离线核对网络或生成 shadow 目标。
-仿真及离线命令不会向真机发令。包内新增 [A3 状态与单步执行接口](A3_INTEGRATION.md)，
-默认使用 shadow。仅显式选择真机模式并通过底座和传感器检查的 Python 会话可调用 ADU 发布。
+仿真及离线命令不会向真机发令。[A3 主循环与现场接口](A3_INTEGRATION.md) 默认使用 shadow。
+独立入口 `run_a3_omnihand` 管理 ROS、预热、10 ms 调度和规则交接。已启动的 A3 进程可直接调用
+`A3ControlLoop.run(session)`。真机发令需现场绑定、标定、运动授权及底座检查。
+本目录没有提供现场视觉识别器、O10 标定或实机规则轨迹，不能仅凭离线测试判定真机已验收。
 
 ```bash
+python -X utf8 -m omnihand_deploy.run_a3_omnihand --edge 01-05-pm 05-01-mm --warmup-only
+python -X utf8 -m omnihand_deploy.run_a3_omnihand --edge 01-05-pm 05-01-mm --example
 python -X utf8 -m omnihand_deploy.a3_replay --edge 01-05-pm --example
 python -X utf8 -m omnihand_deploy.a3_replay --edge 05-01-mm --example
 ```

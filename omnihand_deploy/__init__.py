@@ -15,6 +15,8 @@ from .executor import Feedback, SingleStepExecutor, StepResult
 from .a3_state import A3Feedback, A3StateAdapter, A3TaskFrame
 from .a3_step import A3SingleStepExecutor, A3StepResult
 from .a3_connection import A3Settings, open_a3_session
+from .a3_loop import A3ControlLoop, A3Site, ExitSample, RuleCommand
+from .a3_preflight import prepare_bridges
 from .tactile import TactileSample, o10_message_to_sample, o10_training_sample
 from .reference_package import (
     DEFAULT_REFERENCE_ROOT,
@@ -43,6 +45,7 @@ from .real_machine_deploy_reference import (
 __all__ = [
     "A3Feedback", "A3StateAdapter", "A3TaskFrame",
     "A3SingleStepExecutor", "A3StepResult", "A3Settings", "open_a3_session",
+    "A3ControlLoop", "A3Site", "ExitSample", "RuleCommand", "prepare_bridges",
     "ActionAdapter",
     "A3Layout",
     "ActionMappingUnavailable",

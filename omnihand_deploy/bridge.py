@@ -99,6 +99,35 @@ class PPOBridge:
         self._left.fill(0.)
         self._left_delta.fill(0.)
 
+    def map_reference(self, reference_target, *, waist, actuator_names=None) -> np.ndarray:
+        """Convert a rule or PPO reference to A3 positions without updating history."""
+        base = np.asarray(reference_target, dtype=np.float64)
+        if base.shape not in {(34,), (37,)} or not np.isfinite(base).all():
+            raise ValueError("reference_target must contain 34 or 37 finite joint targets")
+        held = self._held_waist if self._held_waist is not None else waist
+        if base.size == 34:
+            if held is None:
+                raise ValueError("the first 34D reference requires measured waist [roll, pitch, yaw]")
+            if actuator_names is None and self.hand_to_sdk is not None:
+                raise ValueError("34D references require explicit actuator_names with hand_to_sdk")
+            names = A3Layout.NAMES[:34] if actuator_names is None else tuple(actuator_names)
+            model_hands = sum(name in A3Layout.HAND_ALIASES for name in names)
+            if model_hands not in (0, 20):
+                raise ValueError("mixed SDK and model hand channels")
+            base = map_34_to_a3(
+                base, held, names=names, hand_to_sdk=self.hand_to_sdk if model_hands else None,
+            )
+        else:
+            if actuator_names is not None:
+                raise ValueError("37D references must already follow A3 order")
+            base = base.copy()
+            if held is not None:
+                held = np.asarray(held, dtype=np.float64)
+                if held.shape != (3,) or not np.isfinite(held).all():
+                    raise ValueError("waist must contain finite roll, pitch and yaw")
+                base[34:] = held
+        return base
+
     def propose(
         self,
         inputs: ObservationInputs,
@@ -111,27 +140,7 @@ class PPOBridge:
         decide: bool = True,
     ) -> BridgeProposal:
         """Accept 34 active joints or a full A3 pose. Lock the first valid waist."""
-        base = np.asarray(reference_target, dtype=np.float64)
-        if base.shape not in {(34,), (37,)} or not np.isfinite(base).all():
-            raise ValueError("reference_target must contain 34 or 37 finite joint targets")
-        held = self._held_waist if self._held_waist is not None else waist
-        if base.size == 34:
-            if held is None:
-                raise ValueError("the first 34D reference requires measured waist [roll, pitch, yaw]")
-            base = map_34_to_a3(
-                base, held,
-                names=A3Layout.NAMES[:34] if actuator_names is None else actuator_names,
-                hand_to_sdk=self.hand_to_sdk,
-            )
-        else:
-            if actuator_names is not None:
-                raise ValueError("37D references must already follow A3 order")
-            base = base.copy()
-            if held is not None:
-                held = np.asarray(held, dtype=np.float64)
-                if held.shape != (3,) or not np.isfinite(held).all():
-                    raise ValueError("waist must contain finite roll, pitch and yaw")
-                base[34:] = held
+        base = self.map_reference(reference_target, waist=waist, actuator_names=actuator_names)
         if tactile_sample is not None:
             inputs = replace(
                 inputs,

@@ -7,6 +7,7 @@ from copy import copy
 from dataclasses import dataclass
 from pathlib import Path
 import time
+import numpy as np
 
 from ._a3 import core
 from ._a3.compliance_rpc import DEFAULT_HOST, DEFAULT_PORT
@@ -41,9 +42,44 @@ class A3Settings:
     confirm_token: str = ""
 
 
+def _check_exclusive_topics(node, include_lower):
+    """Before we create publishers, even a same-name publisher is external.
+
+    A3 subscribes to its own command topics for monitoring. Those subscriptions
+    alone are insufficient evidence that the robot is listening.
+    """
+    from ._a3.ros_node import PRIMARY_COMMAND_TOPICS, LEG_COMMAND_TOPIC, NECK_COMMAND_TOPIC
+    topics = (*PRIMARY_COMMAND_TOPICS, NECK_COMMAND_TOPIC, LEG_COMMAND_TOPIC) if include_lower else PRIMARY_COMMAND_TOPICS
+    for topic in topics:
+        if node.get_publishers_info_by_topic(topic):
+            raise SafetyError(f"command publisher already active on {topic}")
+        if not any((item.node_namespace, item.node_name) != (node.get_namespace(), node.get_name())
+                   for item in node.get_subscriptions_info_by_topic(topic)):
+            raise SafetyError(f"no external consumer on {topic}")
+
+
+def activate_a3_publishers(session):
+    """Finish standalone preflight after the site has confirmed the startup posture."""
+    args, node = session.args, session.node
+    if not session.real or session.stopped or session.published_count:
+        raise SafetyError("invalid A3 publisher activation")
+    session._check_running()
+    measured = node.wait_for_feedback_after(time.monotonic(), args.wait_ready_timeout)
+    for group, limit in (("arm", args.max_arm_step), ("hand", args.max_hand_step),
+                         ("waist", args.max_waist_step)):
+        delta = getattr(measured, group) - getattr(session.current, group)
+        if not np.all(np.abs(delta) <= limit):
+            raise SafetyError(f"A3 {group} moved during startup")
+    if args.lock_lower:
+        session.lower_lock = node.lower_lock()
+    _check_exclusive_topics(node, args.lock_lower)
+    session._check_running()
+    node.create_command_publishers(include_lower=args.lock_lower)
+
+
 @contextmanager
 def open_a3_session(args, bridge, *, safety=None, candidate=None, strength_to_hand=None,
-                    plan=None, stop_requested=lambda: False):
+                    plan=None, stop_requested=lambda: False, defer_publishers=False):
     """Use A3 launch settings without starting the PI server or its action loop.
 
     The caller owns rclpy initialization and the 10 ms scheduler. Use an existing
@@ -80,6 +116,13 @@ def open_a3_session(args, bridge, *, safety=None, candidate=None, strength_to_ha
         scope = A3SideScope(settings.active_sides)
         lower_lock = None
         if real:
+            # Give ROS discovery the same settling interval as original A3.
+            for _ in range(10):
+                if stop_requested():
+                    raise SafetyError("stop_requested")
+                node.assert_spin_healthy()
+                time.sleep(.05)
+            _check_exclusive_topics(node, settings.lock_lower)
             if node.publisher_conflicts(include_lower=settings.lock_lower):
                 raise SafetyError("another A3 publisher is active")
             node.verify_consumers(include_lower=settings.lock_lower)
@@ -101,6 +144,6 @@ def open_a3_session(args, bridge, *, safety=None, candidate=None, strength_to_ha
             plan=plan, stop_requested=stop_requested,
         )
         stack.callback(session.stop)
-        if real:
-            node.create_command_publishers(include_lower=settings.lock_lower)
+        if real and not defer_publishers:
+            activate_a3_publishers(session)
         yield session

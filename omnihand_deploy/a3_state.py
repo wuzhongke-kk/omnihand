@@ -40,6 +40,8 @@ class A3TaskFrame:
     tactile: TactileSample | None = None
     tactile_timestamp_ns: int | None = None
     expected_grid: str | None = None
+    # Physical working face at the start of a 05 turn, in the URFDLB frame.
+    working_face: str | None = None
     actuator_names: Sequence[str] | None = None
     left_wrist_jacobian: np.ndarray | None = None
     # Optional maximum over additional sensed joints, e.g. calibrated finger speeds.

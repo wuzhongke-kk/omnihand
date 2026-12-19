@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
 
 import numpy as np
 
@@ -56,6 +57,67 @@ def replay(bridge, rows):
         yield dict(steps=task["steps"], decision=result.decision, proposal=result.proposal.as_dict(),
                    bounded_target=result.command.state().tolist(), limits=result.limits,
                    motion_published=result.motion_published)
+
+
+def loop_example(edges, *, device="cpu", timed=False):
+    """Exercise the scheduler and policies on synthetic feedback, optionally at host speed."""
+    from .a3_loop import A3ControlLoop, A3Site, ExitSample, RuleCommand
+    from .a3_grid import quarter_grid
+    from .action_adapter import StrengthReference
+
+    stamps = []
+
+    class ClockedNode(ReplayNode):
+        def _measured_snapshot(self):
+            if timed:
+                stamp = time.perf_counter_ns()
+                self.row.update(now_ns=stamp, stamps_ns=[stamp] * 3)
+                stamps.append(stamp)
+            return super()._measured_snapshot()
+
+    node = ClockedNode()
+    node.row = next(example())
+    row = node.row
+    pose = Pose.from_state(row["qpose"])
+    cases = load_cases()
+    grid = "".join(color * 9 for color in "URFDLB")
+
+    def sleep(seconds):
+        row["now_ns"] += round(seconds * 1e9)
+        row["stamps_ns"] = [row["now_ns"]] * 3
+
+    def frame(edge, ms, robot, *, tail=False):
+        flip = cases[edge]["edge"].endswith("_01")
+        released = flip and not tail
+        cube = CubeState(**row["task"]["nominal"], cube_grid=grid, timestamp_ns=row["now_ns"])
+        pads = np.array([1., 1., 0., 0.]) if released else np.ones(4)
+        return A3TaskFrame(
+            steps=ms, horizon=1600, reference_target=robot.qpose[:34], goal_arm=robot.right_arm,
+            cube=cube, nominal=cube, expected_grid=grid, working_face="U", retreat_mm=25. if released else 0.,
+            tactile=TactileSample(pads, not released, True, "synthetic"),
+            tactile_timestamp_ns=row["now_ns"], left_wrist_jacobian=np.eye(6, 7),
+        )
+
+    def tail(edge, ms, robot, plan):
+        nonlocal grid
+        if ms == 0:
+            return RuleCommand(frame(edge, ms, robot, tail=True), StrengthReference(2., 2.))
+        if ms == 10 and cases[edge]["edge"].endswith("_05"):
+            grid = quarter_grid(grid, "U", cases[edge]["next_sign"])
+        return ExitSample(frame(edge, ms, robot, tail=True), 0., True)
+
+    site = A3Site(frame=frame, plan=lambda: np.zeros((2, 7)), tail=tail)
+    loop = A3ControlLoop(edges, site, device=device)
+    # Both simulated sensor timestamps and deadlines must use the same epoch.
+    reader = A3StateAdapter(now_ns=time.perf_counter_ns if timed else lambda: row["now_ns"])
+    session = A3SingleStepExecutor(node, loop.first_bridge, current=pose, state_adapter=reader)
+    report = loop.run(session, sleep=time.sleep if timed else sleep)
+    if timed:
+        intervals = np.diff(stamps) / 1e6
+        return dict(report, source="synthetic", clock="perf_counter", motion_published=False,
+                    interval_ms=dict(min=float(intervals.min()), mean=float(intervals.mean()),
+                                     max=float(intervals.max())))
+    return dict(report, source="synthetic", clock="virtual", motion_published=False)
 
 
 def main():
