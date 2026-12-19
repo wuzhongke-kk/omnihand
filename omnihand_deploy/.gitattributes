@@ -1,0 +1,5 @@
+# Preserve the byte-for-byte training assets, including hashed Python and JSON files.
+assets/** -text
+assets/sim2real/model/model.mjb.part* binary
+*.npz binary
+*.zip binary

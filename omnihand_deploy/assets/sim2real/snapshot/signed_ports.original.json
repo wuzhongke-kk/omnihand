@@ -1,0 +1,435 @@
+{
+  "experiment": "signed_01_05_ports",
+  "run": "signed_01_05_ports_freeze001",
+  "attempt": "signed_01_05_ports_freeze001",
+  "scope": "Freeze command semantics and port definitions. Offline evidence only. Dynamic admission remains open.",
+  "historical_direction_audit_018": [
+    {
+      "start": 2,
+      "end": 7,
+      "seconds": [
+        2.102,
+        8.401
+      ],
+      "object_rotvec_deg": [
+        95.01,
+        0.92,
+        0.13
+      ],
+      "internal_grid_preserved": true
+    },
+    {
+      "start": 9,
+      "end": 14,
+      "seconds": [
+        10.038,
+        14.904
+      ],
+      "object_rotvec_deg": [
+        86.26,
+        -0.81,
+        -2.66
+      ],
+      "internal_grid_preserved": true
+    },
+    {
+      "start": 34,
+      "end": 39,
+      "seconds": [
+        42.899,
+        50.896
+      ],
+      "object_rotvec_deg": [
+        103.54,
+        -19.11,
+        25.31
+      ],
+      "internal_grid_preserved": true
+    },
+    {
+      "start": 66,
+      "end": 71,
+      "seconds": [
+        88.922,
+        96.819
+      ],
+      "object_rotvec_deg": [
+        -24.54,
+        -100.66,
+        -19.69
+      ],
+      "internal_grid_preserved": true
+    }
+  ],
+  "historical_turn_grid_audit_018": [
+    {
+      "start": 0,
+      "end": 1,
+      "move": "D",
+      "grid": "passed"
+    },
+    {
+      "start": 7,
+      "end": 8,
+      "move": "F'",
+      "grid": "passed"
+    },
+    {
+      "start": 14,
+      "end": 15,
+      "move": "U",
+      "grid": "passed"
+    },
+    {
+      "start": 24,
+      "end": 25,
+      "move": "R",
+      "grid": "passed"
+    },
+    {
+      "start": 32,
+      "end": 33,
+      "move": "B'",
+      "grid": "passed"
+    },
+    {
+      "start": 39,
+      "end": 40,
+      "move": "D'",
+      "grid": "passed"
+    },
+    {
+      "start": 46,
+      "end": 47,
+      "move": "L",
+      "grid": "passed"
+    },
+    {
+      "start": 56,
+      "end": 57,
+      "move": "F",
+      "grid": "passed"
+    },
+    {
+      "start": 64,
+      "end": 65,
+      "move": "U'",
+      "grid": "passed"
+    },
+    {
+      "start": 71,
+      "end": 72,
+      "move": "R'",
+      "grid": "passed"
+    }
+  ],
+  "workstation_trace_identity": {
+    "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/baseline_all_occurrences018/result.json": "2005b993c3a95e826f1bf64fce5b1a02e55cffcdf65f55b1657c0be04f281157",
+    "/data/sda4/dexterous_rubik/runs/v15_speedup_v1/baseline_all_occurrences018/trace.npz": "4e64ce3609333e7f52e4ec414ff48152f927511d91380bc1c68d65effcb73f49"
+  },
+  "references": {
+    "F": {
+      "snapshot": "/data/sda1/dexterous_rubik/research/v15_speedup_v1/direct_01_entry_r7_cont100k001/skill01_exit_F_snapshot.npz",
+      "cube_center_m": [
+        0.400798782609006,
+        0.005886895267978417,
+        1.4533026274568974
+      ],
+      "cube_world_rotation": [
+        [
+          -0.9915733914121414,
+          0.11401837551209121,
+          -0.06149812589831957
+        ],
+        [
+          0.12779952570872918,
+          0.7832623180295439,
+          -0.6084138578168705
+        ],
+        [
+          -0.021201195061733524,
+          -0.6111464236994004,
+          -0.7912335673664161
+        ]
+      ],
+      "wrist_position_cube_frame_m": [
+        [
+          0.04162241327778575,
+          0.04475150353076628,
+          -0.1601801975062957
+        ],
+        [
+          0.0021338880419857938,
+          -0.18098126304403275,
+          -0.038042986706078766
+        ]
+      ],
+      "wrist_rotation_cube_frame": [
+        [
+          [
+            0.788962760698432,
+            -0.12130403007974294,
+            -0.6023479845716431
+          ],
+          [
+            0.09585527629219069,
+            0.9926149757483256,
+            -0.07434565170268978
+          ],
+          [
+            0.6069180572680757,
+            0.0009177181281190873,
+            0.7947638828956566
+          ]
+        ],
+        [
+          [
+            0.18549552560632201,
+            0.8665050191065162,
+            -0.46342255215218947
+          ],
+          [
+            0.10616868076143211,
+            0.4511736319562139,
+            0.8860985075333413
+          ],
+          [
+            0.9768928401853553,
+            -0.21356826939096876,
+            -0.00830500475226721
+          ]
+        ]
+      ]
+    },
+    "U": {
+      "snapshot": "/data/sda1/dexterous_rubik/research/v15_speedup_v1/direct_01_entry_r7_cont100k001/skill01_exit_U_snapshot.npz",
+      "cube_center_m": [
+        0.3995228004456479,
+        0.004690375119290332,
+        1.4561718907528192
+      ],
+      "cube_world_rotation": [
+        [
+          -0.9949963285988067,
+          -0.052971305761543956,
+          -0.08471332150738406
+        ],
+        [
+          0.09991111017225138,
+          -0.5251857818714335,
+          -0.8451021622172317
+        ],
+        [
+          0.00027593304376927197,
+          -0.84933735069524,
+          0.5278503467602795
+        ]
+      ],
+      "wrist_position_cube_frame_m": [
+        [
+          0.04308420772441548,
+          -0.1501416826645038,
+          -0.06673443037402656
+        ],
+        [
+          0.07129360290626595,
+          0.005763041820278666,
+          0.1671264064581233
+        ]
+      ],
+      "wrist_rotation_cube_frame": [
+        [
+          [
+            0.7892338467304632,
+            -0.09601982808821131,
+            -0.6065394692754523
+          ],
+          [
+            0.6140793632738222,
+            0.1299297903756757,
+            0.7784759374406838
+          ],
+          [
+            0.004058420413669452,
+            -0.9868629297865255,
+            0.16150878315714765
+          ]
+        ],
+        [
+          [
+            -0.9765537551018292,
+            0.11131466487918906,
+            -0.18426016601358036
+          ],
+          [
+            0.18883287198713053,
+            0.8539328023005183,
+            -0.48491330731614024
+          ],
+          [
+            0.10336783761697986,
+            -0.5083382874995936,
+            -0.8549311525546204
+          ]
+        ]
+      ]
+    }
+  },
+  "commands": {
+    "01+": {
+      "start": "F",
+      "target": "U",
+      "world_rotation_delta": [
+        [
+          0.9857818922709887,
+          -0.11710972786990462,
+          0.12049635890293267
+        ],
+        [
+          -0.10697782887530231,
+          0.11558222635223352,
+          0.9875203760331157
+        ],
+        [
+          -0.12957547993256285,
+          -0.9863701438048987,
+          0.10141072137869866
+        ]
+      ],
+      "net_reference_angle_deg": 84.18093011467555,
+      "grid": "unchanged",
+      "evidence": "continuous one-hand transport passed; full regrasp and exit pending"
+    },
+    "01-": {
+      "start": "U",
+      "target": "F",
+      "world_rotation_delta": [
+        [
+          0.9857818922709887,
+          -0.10697782887530231,
+          -0.12957547993256285
+        ],
+        [
+          -0.11710972786990462,
+          0.11558222635223352,
+          -0.9863701438048987
+        ],
+        [
+          0.12049635890293267,
+          0.9875203760331157,
+          0.10141072137869866
+        ]
+      ],
+      "net_reference_angle_deg": 84.18093011467555,
+      "grid": "unchanged",
+      "evidence": "continuous one-hand transport passed; full regrasp and exit pending"
+    },
+    "05+": {
+      "angle_deg": -90,
+      "axis": "live outward normal of working layer",
+      "grid": "one clockwise quarter turn seen from outside",
+      "evidence": "018 signed quarter turns passed; common port replay pending"
+    },
+    "05-": {
+      "angle_deg": 90,
+      "axis": "live outward normal of working layer",
+      "grid": "one counterclockwise quarter turn seen from outside",
+      "evidence": "018 signed quarter turns passed; common port replay pending"
+    }
+  },
+  "state_fields": [
+    "live cube center and rotation",
+    "wrist poses expressed in cube coordinates",
+    "four pad normal forces N",
+    "support role and right hand contact",
+    "joint qpos qvel and active command",
+    "cube linear and angular velocity",
+    "54 logical facelets",
+    "minimum clearance and full directed wrist arc plan where applicable"
+  ],
+  "ports": {
+    "01_in": {
+      "required": [
+        "left single-hand support stable",
+        "right no cube contact and route clear",
+        "current grid valid",
+        "source pose qualified for signed carry"
+      ]
+    },
+    "01_out": {
+      "required": [
+        "signed target pose reached",
+        "right receive and left regrasp completed",
+        "stable dual grasp",
+        "same 54 facelets"
+      ]
+    },
+    "05_in": {
+      "required": [
+        "left supporting grasp and right working grasp stable",
+        "layer aligned",
+        "stroke_path succeeds for full requested signed arc from live state",
+        "valid 54 facelets"
+      ]
+    },
+    "05_out": {
+      "required": [
+        "requested 90 degree turn and exact grid permutation",
+        "stable controlled hold",
+        "export actual turn-end state to either bridge"
+      ]
+    }
+  },
+  "inherited_gates": {
+    "stable_ms": 100,
+    "minimum_qualified_pad_n": 0.5,
+    "native_joint_speed_ratio_while_stable": 0.05,
+    "carry_position_mm": 3,
+    "carry_orientation_deg": 3,
+    "grid_decode_deg": 3,
+    "layer_path_poses": 49,
+    "note": "Existing bridge/carry audit references. Full shared signed port admission still requires dynamic verification, including signed arc and unchanged native safety."
+  },
+  "dynamic_checks": [
+    {
+      "command": "01+",
+      "status": "pending",
+      "gap": "full receiving/regrasp from signed reference port"
+    },
+    {
+      "command": "01-",
+      "status": "pending",
+      "gap": "full receiving/regrasp from signed reference port"
+    },
+    {
+      "command": "05+",
+      "status": "pending",
+      "gap": "native execution from signed interface sample"
+    },
+    {
+      "command": "05-",
+      "status": "pending",
+      "gap": "native execution from signed interface sample"
+    }
+  ],
+  "budget": {
+    "new_physics_steps": 0,
+    "new_training_decisions": 0,
+    "gpu_seconds": 0
+  },
+  "identity": {
+    "/data/swj/dexterous_rubik/sda1/dexterous_rubik/runs/v15_speedup_v1/p0_baseline/rollouts/diagnostic_001/model.mjb": "9c042391ff27b3e07b5c97344cd48fdeb61ce9dd31dd5623f60dc1ccb3b11047",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/direct_01_entry_r7_cont100k001/registration.json": "3106c949364cb8f9c1deeafbbff24cada1efb847e95e78b1c2d5d19ce73c009b",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/direct_01_carry_four001/registration.json": "226635dc34142cd2c9dadc7dbc04e2359b0c33a03dd78809800824a780562e38",
+    "/data/sda1/dexterous_rubik/runs/v15_speedup_v1/direct_01_carry_four001/result.json": "98b5941d23bb92f8104d53f689edcdf8786b819d1c02a500f32f1cbc96a59f3d",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/direct_01_carry_four001/run.py": "71806c1b2504da72b04b74e4adb0690214a85ef8606c4c51fbf90ea4580c0888",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/standard_01_05_chain_r1/baseline.py": "09c75092ae8b6a1e940c74530e8197625bd194225b14e2f62ed0997e5c4658f4",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/standard_01_05_chain_r1/execution_handoff.json": "26e54aefd38b635fb238f01cf2d88d00586d844b75ac9f1a18bf14c2ce3b0ba8",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/direct_01_entry_r7_cont100k001/skill01_exit_F_snapshot.npz": "6fef442e46b8695110c457ba4d8a70c2e09a7aa9c47a9812024062cd2e1aab83",
+    "/data/sda1/dexterous_rubik/research/v15_speedup_v1/direct_01_entry_r7_cont100k001/skill01_exit_U_snapshot.npz": "ce39aa316fc490f43ed5d208ae6bb899ca476af18084c890f3f548d39be1c448"
+  },
+  "prior_closed_cost": {
+    "physics_steps": 270743,
+    "new_training_decisions": 0
+  }
+}

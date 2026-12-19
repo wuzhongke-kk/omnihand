@@ -1,0 +1,8 @@
+{
+  "speed_fraction": 0.9,
+  "minimum_scale": 0.24,
+  "hold_scale": 0.36,
+  "arm_settle_s": 0.1,
+  "finger_settle_s": 0.1,
+  "arm_ramp_fraction": 0.22
+}

@@ -1,0 +1,237 @@
+{
+  "rule_replay": {
+    "state": "passed",
+    "scramble": "B2 D' R2",
+    "physics": 116383,
+    "resets_after_start": 0,
+    "solved": true,
+    "peak_speed": 0.5097855257681003,
+    "peak_penetration_mm": 0.0,
+    "current_facelets": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB",
+    "current_alignment_deg": 1.1174708863468186,
+    "gates": [
+      {
+        "stage": "05_turn_1_R'",
+        "first": 0,
+        "last": 6500,
+        "physics": 6500,
+        "facelets": "DDFUUFUULBRRBRRBLLFFUFFURRUDDRDDBDDBRLLRLLFFFUBBUBBDLL",
+        "angle_deg": 1.1642295964605416,
+        "passed": true
+      },
+      {
+        "stage": "05_to_05_R'_R'",
+        "first": 6500,
+        "last": 34560,
+        "physics": 28060,
+        "facelets": "DDFUUFUULBRRBRRBLLFFUFFURRUDDRDDBDDBRLLRLLFFFUBBUBBDLL",
+        "angle_deg": 0.4902685901091778,
+        "passed": true
+      },
+      {
+        "stage": "05_turn_2_R'",
+        "first": 34560,
+        "last": 41060,
+        "physics": 6500,
+        "facelets": "DDDUUUUUURRLRRLBBBFFFFFFRRLDDUDDUDDURLLRLLFFFBBBBBBRLL",
+        "angle_deg": 1.4564325350091984,
+        "passed": true
+      },
+      {
+        "stage": "05_to_01_R'_D",
+        "first": 41060,
+        "last": 45360,
+        "physics": 4300,
+        "facelets": "DDDUUUUUURRLRRLBBBFFFFFFRRLDDUDDUDDURLLRLLFFFBBBBBBRLL",
+        "angle_deg": 0.8090650492393503,
+        "passed": true
+      },
+      {
+        "stage": "01_flip_D",
+        "first": 45360,
+        "last": 56760,
+        "physics": 11400,
+        "facelets": "DDDUUUUUURRLRRLBBBFFFFFFRRLDDUDDUDDURLLRLLFFFBBBBBBRLL",
+        "angle_deg": 1.039639424490895,
+        "passed": true
+      },
+      {
+        "stage": "01_to_05_D",
+        "first": 56760,
+        "last": 61400,
+        "physics": 4640,
+        "facelets": "DDDUUUUUURRLRRLBBBFFFFFFRRLDDUDDUDDURLLRLLFFFBBBBBBRLL",
+        "angle_deg": 0.7327570562305584,
+        "passed": true
+      },
+      {
+        "stage": "05_turn_3_D",
+        "first": 61400,
+        "last": 68143,
+        "physics": 6743,
+        "facelets": "DDDUUUUUURRLRRLRRLFFFFFFFFFDDDDDDUUURLLRLLRLLBBBBBBBBB",
+        "angle_deg": 2.642939254823493,
+        "passed": true
+      },
+      {
+        "stage": "05_to_01_D_B",
+        "first": 68143,
+        "last": 72443,
+        "physics": 4300,
+        "facelets": "DDDUUUUUURRLRRLRRLFFFFFFFFFDDDDDDUUURLLRLLRLLBBBBBBBBB",
+        "angle_deg": 0.6358189058745518,
+        "passed": true
+      },
+      {
+        "stage": "01_flip_B",
+        "first": 72443,
+        "last": 81663,
+        "physics": 9220,
+        "facelets": "DDDUUUUUURRLRRLRRLFFFFFFFFFDDDDDDUUURLLRLLRLLBBBBBBBBB",
+        "angle_deg": 1.070653064142465,
+        "passed": true
+      },
+      {
+        "stage": "01_to_05_B",
+        "first": 81663,
+        "last": 86343,
+        "physics": 4680,
+        "facelets": "DDDUUUUUURRLRRLRRLFFFFFFFFFDDDDDDUUURLLRLLRLLBBBBBBBBB",
+        "angle_deg": 0.7512881840657373,
+        "passed": true
+      },
+      {
+        "stage": "05_turn_4_B",
+        "first": 86343,
+        "last": 92843,
+        "physics": 6500,
+        "facelets": "LLLUUUUUURRURRURRUFFFFFFFFFDDDDDDRRRDLLDLLDLLBBBBBBBBB",
+        "angle_deg": 0.6838852288837827,
+        "passed": true
+      },
+      {
+        "stage": "05_to_05_B_B",
+        "first": 92843,
+        "last": 96623,
+        "physics": 3780,
+        "facelets": "LLLUUUUUURRURRURRUFFFFFFFFFDDDDDDRRRDLLDLLDLLBBBBBBBBB",
+        "angle_deg": 0.7282819189896949,
+        "passed": true
+      },
+      {
+        "stage": "05_turn_5_B",
+        "first": 96623,
+        "last": 103123,
+        "physics": 6500,
+        "facelets": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB",
+        "angle_deg": 1.1253977374146202,
+        "passed": true
+      },
+      {
+        "stage": "05_to_01_solved_L",
+        "first": 103123,
+        "last": 107423,
+        "physics": 4300,
+        "facelets": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB",
+        "angle_deg": 0.73217760124636,
+        "passed": true
+      },
+      {
+        "stage": "01_flip_solved_L",
+        "first": 107423,
+        "last": 116383,
+        "physics": 8960,
+        "facelets": "UUUUUUUUURRRRRRRRRFFFFFFFFFDDDDDDDDDLLLLLLLLLBBBBBBBBB",
+        "angle_deg": 1.1174708863468186,
+        "passed": true
+      }
+    ],
+    "ports_checked": 16,
+    "release_checks": [
+      {
+        "step": 45360,
+        "kind": "verified release",
+        "retreat_mm": 54.53478319152073,
+        "position_mm": 0.115269758425366,
+        "rotation_deg": 0.186447210531161
+      },
+      {
+        "step": 72443,
+        "kind": "verified release",
+        "retreat_mm": 54.218163745116186,
+        "position_mm": 0.36933492900078957,
+        "rotation_deg": 1.8857773840732839
+      },
+      {
+        "step": 107423,
+        "kind": "verified release",
+        "retreat_mm": 54.06095990172487,
+        "position_mm": 0.17762558889239377,
+        "rotation_deg": 0.3478546586415111
+      }
+    ],
+    "flip_checks": [
+      {
+        "step": 56760,
+        "kind": "verified flip",
+        "face": "D",
+        "position_mm": 2.1371814223213565,
+        "rotation_deg": 0.9169479647057612
+      },
+      {
+        "step": 81663,
+        "kind": "verified flip",
+        "face": "B",
+        "position_mm": 1.1003485716571275,
+        "rotation_deg": 0.8746698384687754
+      },
+      {
+        "step": 116383,
+        "kind": "verified flip",
+        "face": "L",
+        "position_mm": 1.2251941085772753,
+        "rotation_deg": 0.8604134470915661
+      }
+    ],
+    "physics_cap": 180000
+  },
+  "training_reference_checks": [
+    {
+      "edge": "05-01-mp",
+      "mode": "zero_residual",
+      "decisions": 3,
+      "checks": 10,
+      "plans": 1,
+      "stable_ms": 100,
+      "bridge_pass": true,
+      "full_skill_pass": true
+    },
+    {
+      "edge": "01-05-pm",
+      "mode": "trained_full_pass",
+      "decisions": 3,
+      "checks": 10,
+      "plans": 1,
+      "stable_ms": 100,
+      "bridge_pass": true,
+      "full_skill_pass": true
+    },
+    {
+      "edge": "01-01-pp",
+      "mode": "trained_full_pass",
+      "decisions": 22,
+      "checks": 88,
+      "plans": 1,
+      "stable_ms": 100,
+      "bridge_pass": true,
+      "full_skill_pass": true
+    }
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "mujoco": "3.17.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "motion_published": false
+}

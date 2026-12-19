@@ -1,0 +1,31 @@
+{
+  "stride": 40,
+  "cases": {
+    "05-01-mp": {
+      "edge": "05_to_01",
+      "face": "R",
+      "previous_sign": "-",
+      "next_sign": "+",
+      "rule_reference": true,
+      "action_amplitude": 0.35,
+      "action_filter_alpha": 0.25,
+      "verification_kind": "zero_residual",
+      "verification_decisions": 0,
+      "verification_checkpoint": "policies/05-01-mp/policy_000000.zip",
+      "source": "snapshot/05-01-mp/source_01_05_exit.npz"
+    },
+    "01-05-pm": {
+      "edge": "01_to_05",
+      "face": "U",
+      "previous_sign": "+",
+      "next_sign": "-",
+      "action_amplitude": 1.0,
+      "action_filter_alpha": 0.25,
+      "verification_kind": "trained_full_pass",
+      "verification_decisions": 20000,
+      "verification_checkpoint": "policies/01-05-pm/policy_020000.zip",
+      "source": "snapshot/01-05-pm/source_01_01_exit.npz",
+      "target": "snapshot/01-05-pm/target_01_05_entrance.npz"
+    }
+  }
+}

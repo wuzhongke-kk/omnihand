@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+/assets/sim2real/model/model.mjb
+/assets/sim2real/model/.model-*.tmp
